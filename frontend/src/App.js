@@ -222,7 +222,7 @@ function Shell() {
     { to: "/app", label: "Home", icon: Home },
     { to: "/app/subjects", label: "Learn", icon: BookOpen },
     { to: "/app/tutor", label: "Tutor", icon: Brain },
-    { to: "/app/practice", label: "Practice", icon: Target },
+    { to: "/app/prediction", label: "Predict", icon: BarChartBig },
     { to: "/app/profile", label: "Profile", icon: UserRound },
   ]), []);
   const isActive = (to) => (to === "/app" ? location.pathname === "/app" : location.pathname.startsWith(to));
@@ -270,8 +270,7 @@ function Shell() {
             <Route path="/topic/:topicId" element={<TopicDetail />} />
             <Route path="/tutor" element={<TutorHome />} />
             <Route path="/tutor/session/:sessionId" element={<TutorSession />} />
-            <Route path="/practice" element={<Practice />} />
-            <Route path="/exam-intelligence" element={<ExamIntelligence />} />
+            <Route path="/prediction" element={<AiPaperPrediction />} />
             <Route path="/previous-papers" element={<PreviousPapers />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="*" element={<Navigate to="/app" replace />} />
@@ -382,28 +381,22 @@ function Dashboard() {
       <section className="section-block">
         <div className="section-title"><h2>Learning modules</h2></div>
         <div className="module-grid" data-testid="dashboard-modules">
-          <button className="module-card" onClick={() => navigate("/app/tutor")} data-testid="module-tutor">
+          <button className="module-card module-card--primary" onClick={() => navigate("/app/tutor")} data-testid="module-tutor">
             <span className="module-icon module-icon--sky"><Brain size={20} /></span>
             <strong>AI Tutor</strong>
-            <p>Learn any topic through a friendly, step-by-step conversation.</p>
+            <p>Learn any topic through a friendly, step-by-step conversation. Ask doubts, pause, resume.</p>
             <span className="module-cta">Open Tutor <ArrowRight size={14} /></span>
           </button>
-          <button className="module-card" onClick={() => navigate("/app/exam-intelligence")} data-testid="module-exam-intelligence">
+          <button className="module-card module-card--primary" onClick={() => navigate("/app/prediction")} data-testid="module-prediction">
             <span className="module-icon module-icon--amber"><BarChartBig size={20} /></span>
-            <strong>Exam Intelligence</strong>
-            <p>Historical patterns and revision priorities from past papers.</p>
+            <strong>AI Paper Prediction</strong>
+            <p>Evidence-based next-paper predictions from historical patterns. AI predictions — never a guarantee.</p>
             <span className="module-cta">Preview <ArrowRight size={14} /></span>
           </button>
           <button className="module-card" onClick={() => navigate("/app/previous-papers")} data-testid="module-previous-papers">
             <span className="module-icon module-icon--green"><FileText size={20} /></span>
             <strong>Previous Papers</strong>
-            <p>Browse and analyse previous university question papers.</p>
-            <span className="module-cta">Preview <ArrowRight size={14} /></span>
-          </button>
-          <button className="module-card" onClick={() => navigate("/app/practice")} data-testid="module-practice">
-            <span className="module-icon module-icon--muted"><Target size={20} /></span>
-            <strong>Practice Questions</strong>
-            <p>Adaptive practice sessions built from your syllabus.</p>
+            <p>Browse verified previous-year question papers powering the intelligence engine.</p>
             <span className="module-cta">Preview <ArrowRight size={14} /></span>
           </button>
         </div>
@@ -588,7 +581,7 @@ function TopicDetail() {
         <Button onClick={startTutor} disabled={starting} data-testid="topic-start-tutor-button">
           {starting ? <><Loader2 size={16} className="spin" /> Preparing…</> : <>Start with the Tutor <Brain size={16} /></>}
         </Button>
-        <Button variant="outline" onClick={() => toast.info("Practice questions will arrive with the ingestion phase")} data-testid="topic-practice-button">
+        <Button variant="outline" onClick={() => toast.info("Practice generation follows AI Paper Prediction — arriving after ingestion")} data-testid="topic-practice-button">
           Practice <Target size={16} />
         </Button>
       </div>
@@ -771,21 +764,8 @@ function formatAssistant(text) {
 }
 
 // ============================================================================
-// Practice / Profile
+// Profile
 // ============================================================================
-function Practice() {
-  return (
-    <div data-testid="practice-screen">
-      <PageHeading eyebrow="Practice" title="Build confidence, one question at a time." body="Practice tools will be introduced after the academic knowledge foundation is ready." />
-      <div className="empty-panel" data-testid="practice-empty-state">
-        <Target size={24} />
-        <h2>Practice is coming next</h2>
-        <p>Your future practice sessions will adapt to the topics you’re learning and the areas where you need more confidence.</p>
-      </div>
-    </div>
-  );
-}
-
 function Profile() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -848,20 +828,20 @@ function Profile() {
 }
 
 // ============================================================================
-// Exam Intelligence & Previous Papers (placeholders — real analysis in next phase)
+// AI Paper Prediction & Previous Papers (placeholders — real analysis in next phase)
 // ============================================================================
-function ExamIntelligence() {
+function AiPaperPrediction() {
   return (
-    <div data-testid="exam-intelligence-screen">
+    <div data-testid="prediction-screen">
       <PageHeading
-        eyebrow="Exam Intelligence"
-        title="Historical patterns, revision priorities."
-        body="Once your university's previous question papers are ingested, this module will surface frequently tested topics, unit weightage, difficulty trends and revision priorities. We do NOT predict future question papers — we surface evidence."
+        eyebrow="AI Paper Prediction"
+        title="Evidence-based next-paper predictions."
+        body="After your CSD previous question papers and syllabus are ingested, this module will surface topic frequency, unit weightage, question-type recurrence, difficulty trends and recency signals — and rank likely next-paper questions with a clear explanation of the supporting evidence. Every prediction is an AI recommendation based on historical evidence, never a guarantee of the actual future paper."
       />
-      <div className="coming-soon" data-testid="exam-intelligence-placeholder">
+      <div className="coming-soon" data-testid="prediction-placeholder">
         <div className="coming-icon"><BarChartBig size={24} /></div>
-        <h2>Waiting for your syllabus & papers</h2>
-        <p>Upload of official CSD previous question papers and syllabus is the next step. Once ingested, you'll see topic frequency, unit weightage, difficulty trends and recommended revision priorities here.</p>
+        <h2>Waiting for verified syllabus &amp; previous papers</h2>
+        <p>The prediction engine is retrieval-first: it uses the verified Knowledge Engine (syllabus + previous-year papers). Once the CSD Sem-5 corpus is ingested, you'll see High / Medium / Low priority questions with the evidence trail behind each one.</p>
       </div>
     </div>
   );
@@ -872,13 +852,13 @@ function PreviousPapers() {
     <div data-testid="previous-papers-screen">
       <PageHeading
         eyebrow="Previous Papers"
-        title="Browse and analyse past question papers."
-        body="Your CSD previous question papers will appear here once ingested."
+        title="Browse verified past question papers."
+        body="These verified previous-year question papers power the AI Paper Prediction engine. Uploaded and reviewed by the ingestion pipeline."
       />
       <div className="coming-soon" data-testid="previous-papers-placeholder">
         <div className="coming-icon"><FileText size={24} /></div>
         <h2>No papers uploaded yet</h2>
-        <p>In the dedicated ingestion phase we'll add previous university question papers with OCR + question extraction so you can filter, search, and see topic mapping per question.</p>
+        <p>In the dedicated ingestion phase we'll add previous CSD question papers with OCR + question extraction so you can filter, search, and see topic mapping per question.</p>
       </div>
     </div>
   );
