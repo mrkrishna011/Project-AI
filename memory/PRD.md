@@ -65,3 +65,55 @@ Long-term strategy: One College → One Department → One Semester → Pilot St
 ## Risks / Notes
 - Any future rebranding must go through the single `BRAND` object and `/public/brand/` assets.
 - Testing agent has validated all foundation flows (see `/app/test_reports/iteration_1.json`).
+
+---
+
+## P-002 — Backend, Auth, Tutor & Continue Learning (2026-02-16)
+
+### What was implemented
+- **Backend architecture (FastAPI + MongoDB, all endpoints prefixed /api)**
+  - Modular routers: `routes_auth`, `routes_academic`, `routes_tutor`, `routes_learning`.
+  - `PyObjectId` + `BaseDocument` in `db.py`; every id is a real MongoDB ObjectId.
+  - Startup hooks: idempotent index creation + pilot hierarchy seed (never overwrites).
+- **Academic Data API (real data model, ready for ingestion)**
+  - Collections: `universities`, `colleges`, `departments`, `programs`, `semesters`, `subjects`, `units`, `topics` — full parent-child relationships via ObjectId refs.
+  - Placeholder collections (schema documented in `models.py`): `questions`, `question_papers`, `academic_resources`.
+  - Endpoints: `GET /api/academic/tree`, `.../subjects`, `.../subjects/{id}`, `.../topics/{id}`, `.../context`.
+  - Frontend no longer holds any hardcoded academic data — Dashboard/Subjects/Subject/Topic all fetch from API.
+- **Auth (MVP-only, JWT Bearer)**
+  - Endpoints: `POST /api/auth/register`, `/login`, `/logout`, `GET /me`.
+  - bcrypt password hashing, HS256 JWT, 7-day access token, `Authorization: Bearer` header.
+  - Every new student inherits the pilot semester context on registration.
+  - Frontend: `AuthProvider` context, token stored in `localStorage`, `RequireAuth` guard.
+- **AI Tutor (real conversation via Emergent LLM Key)**
+  - `POST /api/tutor/sessions` → creates session + generates first assistant explanation (openai gpt-5.4 via `emergentintegrations.llm.chat.LlmChat`).
+  - `POST /api/tutor/sessions/{id}/messages` → appends user doubt + generates assistant follow-up. History is compacted into a recap prefix for cost + continuity.
+  - System prompt enforces: student-friendly steps, invite doubts, and **do not** claim explanations come from a specific university's official material unless it is provided in the conversation.
+  - Student isolation: sessions and messages are always filtered by `user_id` — a session belonging to another student returns 404.
+- **Continue Learning (per-student)**
+  - `continue_learning` collection: unique per user, upserted on session start and after every tutor message.
+  - `GET /api/me/continue-learning` returns topic/subject names + session pointer + last position.
+  - Dashboard + Tutor home surface it; Resume jumps back into the same session.
+
+### Genuinely functional
+- Real JWT auth with password hashing (verified end-to-end, register/login/me).
+- Full academic tree seeded and served from MongoDB via API.
+- Working multi-turn AI tutor conversation with LLM (verified 3.7k-char explanations, doubts answered).
+- Continue Learning writes/reads correctly across sessions.
+- Frontend fully consumes the API — zero hardcoded academic content in components.
+
+### Still mocked / demo-only
+- **Practice / quiz screen**: placeholder with "coming next" copy.
+- **Password reset**: shows a toast only (no email / reset flow yet).
+- **Academic context "Change" button**: toast informing that context switching arrives with ingestion.
+- **Pilot academic data**: seeded demo hierarchy — 1 university, 3 subjects, 4 topics. Clearly not official; ready to be replaced by the ingestion phase.
+
+### API / DB structure created
+- Users, universities, colleges, departments, programs, semesters, subjects, units, topics, tutor_sessions, tutor_messages, continue_learning, questions (placeholder), question_papers (placeholder), academic_resources (placeholder).
+- Indexes: `users.email` unique, `subjects.semester_id`, `units.subject_id`, `topics.unit_id`, `topics.subject_id`, `tutor_sessions.user_id`, `tutor_messages.session_id`, `continue_learning.user_id` unique.
+
+### Limitations / blockers
+- Tutor uses `send_message()` (non-streaming) for MVP simplicity — a later phase can switch to SSE `stream_message()` for real-time token streaming.
+- LLM model is currently `openai/gpt-5.4` via Emergent LLM Key. Change via `LLM_MODEL_PROVIDER`/`LLM_MODEL_NAME` in `/app/backend/.env`.
+- No admin, faculty, or role system. No rate-limiting beyond JWT expiry.
+- No academic content ingestion pipeline yet (planned for the next phase).

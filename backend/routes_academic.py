@@ -1,0 +1,159 @@
+"""Academic hierarchy routes (read-only for MVP; write comes with the ingestion phase)."""
+from __future__ import annotations
+
+from typing import Optional
+
+from bson import ObjectId
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+
+from auth_utils import get_current_user
+from db import get_db
+from models import Subject, Topic, Unit, User
+
+
+router = APIRouter(prefix="/academic", tags=["academic"])
+
+
+def _oid(v: str, label: str) -> ObjectId:
+    if not v or not ObjectId.is_valid(v):
+        raise HTTPException(status_code=400, detail=f"Invalid {label} id")
+    return ObjectId(v)
+
+
+async def _resolve_context(db, user: User) -> dict:
+    ctx = user.context.model_dump() if user.context else {}
+    out = {}
+    for key, coll in [
+        ("university_id", "universities"),
+        ("college_id", "colleges"),
+        ("department_id", "departments"),
+        ("program_id", "programs"),
+        ("semester_id", "semesters"),
+    ]:
+        val = ctx.get(key)
+        if val and ObjectId.is_valid(val):
+            doc = await db[coll].find_one({"_id": ObjectId(val)})
+            if doc:
+                out[key.replace("_id", "")] = {"id": str(doc["_id"]), "name": doc["name"], "code": doc.get("code")}
+    return out
+
+
+@router.get("/context")
+async def get_context(current: User = Depends(get_current_user)):
+    db = get_db()
+    return await _resolve_context(db, current)
+
+
+@router.get("/tree")
+async def get_tree(current: User = Depends(get_current_user)):
+    """Return the entire hierarchy visible to the current student's context."""
+    db = get_db()
+    ctx = current.context.model_dump() if current.context else {}
+    semester_id = ctx.get("semester_id")
+    if not semester_id:
+        return {"context": await _resolve_context(db, current), "subjects": []}
+
+    subjects = []
+    async for subj in db.subjects.find({"semester_id": ObjectId(semester_id)}).sort("code"):
+        units = []
+        async for unit in db.units.find({"subject_id": subj["_id"]}).sort("order"):
+            topics = []
+            async for topic in db.topics.find({"unit_id": unit["_id"]}):
+                topics.append({
+                    "id": str(topic["_id"]),
+                    "name": topic["name"],
+                    "description": topic.get("description"),
+                    "importance": topic.get("importance"),
+                    "estimated_minutes": topic.get("estimated_minutes", 20),
+                })
+            units.append({
+                "id": str(unit["_id"]),
+                "name": unit["name"],
+                "order": unit["order"],
+                "description": unit.get("description"),
+                "topics": topics,
+            })
+        subjects.append({
+            "id": str(subj["_id"]),
+            "name": subj["name"],
+            "code": subj["code"],
+            "description": subj.get("description"),
+            "color": subj.get("color", "blue"),
+            "units": units,
+        })
+
+    return {"context": await _resolve_context(db, current), "subjects": subjects}
+
+
+@router.get("/subjects")
+async def list_subjects(
+    semester_id: Optional[str] = Query(default=None),
+    current: User = Depends(get_current_user),
+):
+    db = get_db()
+    ctx = current.context.model_dump() if current.context else {}
+    sem = semester_id or ctx.get("semester_id")
+    if not sem:
+        return []
+    docs = await db.subjects.find({"semester_id": _oid(sem, "semester")}).sort("code").to_list(200)
+    return [
+        {"id": str(d["_id"]), "name": d["name"], "code": d["code"], "description": d.get("description"),
+         "color": d.get("color", "blue")}
+        for d in docs
+    ]
+
+
+@router.get("/subjects/{subject_id}")
+async def get_subject(subject_id: str, current: User = Depends(get_current_user)):
+    db = get_db()
+    sid = _oid(subject_id, "subject")
+    subj = await db.subjects.find_one({"_id": sid})
+    if not subj:
+        raise HTTPException(status_code=404, detail="Subject not found")
+    units = []
+    async for unit in db.units.find({"subject_id": sid}).sort("order"):
+        topics = await db.topics.find({"unit_id": unit["_id"]}).to_list(200)
+        units.append({
+            "id": str(unit["_id"]),
+            "name": unit["name"],
+            "order": unit["order"],
+            "description": unit.get("description"),
+            "topics": [
+                {
+                    "id": str(t["_id"]),
+                    "name": t["name"],
+                    "description": t.get("description"),
+                    "importance": t.get("importance"),
+                    "estimated_minutes": t.get("estimated_minutes", 20),
+                }
+                for t in topics
+            ],
+        })
+    return {
+        "id": str(subj["_id"]),
+        "name": subj["name"],
+        "code": subj["code"],
+        "description": subj.get("description"),
+        "color": subj.get("color", "blue"),
+        "units": units,
+    }
+
+
+@router.get("/topics/{topic_id}")
+async def get_topic(topic_id: str, current: User = Depends(get_current_user)):
+    db = get_db()
+    tid = _oid(topic_id, "topic")
+    t = await db.topics.find_one({"_id": tid})
+    if not t:
+        raise HTTPException(status_code=404, detail="Topic not found")
+    subj = await db.subjects.find_one({"_id": t["subject_id"]})
+    unit = await db.units.find_one({"_id": t["unit_id"]})
+    return {
+        "id": str(t["_id"]),
+        "name": t["name"],
+        "description": t.get("description"),
+        "importance": t.get("importance"),
+        "estimated_minutes": t.get("estimated_minutes", 20),
+        "subject": {"id": str(subj["_id"]), "name": subj["name"], "code": subj["code"]} if subj else None,
+        "unit": {"id": str(unit["_id"]), "name": unit["name"]} if unit else None,
+    }
