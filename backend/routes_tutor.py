@@ -170,9 +170,9 @@ async def start_session(payload: StartTutorRequest, current: User = Depends(get_
         reply = await _run_llm(str(session_id), history=[], user_text=first_prompt)
     except HTTPException:
         raise
-    except Exception as exc:  # noqa: BLE001
-        logger.exception("Tutor LLM failed on first turn")
-        raise HTTPException(status_code=502, detail=f"Tutor is temporarily unavailable: {exc}")
+    except Exception:  # noqa: BLE001
+        logger.exception("Tutor LLM failed on first turn (session=%s)", session_id)
+        raise HTTPException(status_code=502, detail="Tutor is temporarily unavailable. Please try again in a moment.")
 
     now = utc_now_iso()
     user_msg = {
@@ -233,9 +233,9 @@ async def send_message(
         reply = await _run_llm(str(sid), history=history, user_text=payload.content.strip())
     except HTTPException:
         raise
-    except Exception as exc:  # noqa: BLE001
-        logger.exception("Tutor LLM failed on follow-up")
-        raise HTTPException(status_code=502, detail=f"Tutor is temporarily unavailable: {exc}")
+    except Exception:  # noqa: BLE001
+        logger.exception("Tutor LLM failed on follow-up (session=%s)", sid)
+        raise HTTPException(status_code=502, detail="Tutor is temporarily unavailable. Please try again in a moment.")
 
     now = utc_now_iso()
     await db.tutor_messages.insert_many([

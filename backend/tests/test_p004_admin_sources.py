@@ -6,13 +6,23 @@ import uuid
 
 import pytest
 import requests
+from dotenv import load_dotenv
+
+# Load backend .env so ADMIN_EMAIL / ADMIN_PASSWORD are available to the test suite
+# without ever being hard-coded in the source tree.
+_ENV_PATH = os.path.join(os.path.dirname(__file__), "..", ".env")
+load_dotenv(_ENV_PATH)
 
 BASE_URL = os.environ.get("REACT_APP_BACKEND_URL", "").rstrip("/")
 assert BASE_URL, "REACT_APP_BACKEND_URL must be set"
 API = f"{BASE_URL}/api"
 
-ADMIN_EMAIL = "olympiadcampus011@gmail.com"
-ADMIN_PASSWORD = "Ki5!Rs1$Hn2&Va1#"
+ADMIN_EMAIL = os.environ.get("ADMIN_EMAIL", "").strip()
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
+assert ADMIN_EMAIL and ADMIN_PASSWORD, (
+    "ADMIN_EMAIL / ADMIN_PASSWORD must be provided via environment (see backend/.env). "
+    "Do NOT hard-code credentials in this test file."
+)
 
 
 def _auth(t):

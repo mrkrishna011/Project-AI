@@ -1,0 +1,32 @@
+{
+  "summary": "Security-fix verification for SEC-001 (hard-coded admin password) and SEC-002 (tutor error leakage) — both fixes CONFIRMED. Grep across /app/backend/**/*.py, /app/frontend/**, /app/memory/**/*.md for the literal admin-password string produced ZERO source-code matches; the only match is /app/backend/.env (line 9, ADMIN_PASSWORD=...) and a stale __pycache__ .pyc (compiled bytecode, not source — will regenerate on next test run). Test file /app/backend/tests/test_p004_admin_sources.py now loads dotenv from ../.env and reads ADMIN_EMAIL/ADMIN_PASSWORD from os.environ with a hard assert if missing (lines 9-25). SEC-002 code inspection of /app/backend/routes_tutor.py confirms lines 173-175 and 236-238 catch generic Exception, call logger.exception(..., session_id) server-side, and raise HTTPException(502, 'Tutor is temporarily unavailable. Please try again in a moment.') — no exception class name, traceback, or path in the client body. Backend regression: 45/45 pytest tests pass in 26.23s including admin login (role=admin), admin RBAC (403 student / 401 unauth), MATH-I sources (2 sorted primary→secondary), CRUD + 409 duplicate + PATCH deactivate + DELETE→404, first-year Sem-1 and Sem-2 4-subject sets, tutor start + follow-up on CSD Sem-5 (real LLM reply, Continue Learning updated). Frontend regression on mobile 390x844: firstyear@example.com login → /app/subjects shows MATH-I/PHY/BEE/PPS-C → MATH-I detail renders data-testid='subject-awaiting-syllabus' AND data-testid='subject-sources' with L2 PRIMARY NPTEL entry. No regressions.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_p004_admin_sources.py",
+    "/app/backend/tests/test_unimind_api.py",
+    "/app/backend/tests/test_onboarding_context.py",
+    "/app/test_reports/pytest/iteration_5_results.xml"
+  ],
+  "action_items": [
+    "Optional housekeeping: purge stale /app/backend/tests/__pycache__/test_p004_admin_sources.cpython-311-pytest-9.1.1.pyc — it still contains the literal password baked in from a prior compile. Not a source-code leak but worth clearing so future grep audits stay clean. `find /app/backend -name '__pycache__' -type d -exec rm -rf {} +`"
+  ],
+  "critical_code_review_comments": [
+    "SEC-001 fix is correct: test uses load_dotenv(../.env) + os.environ.get + hard assert; no fallback default that could re-introduce a literal. Good.",
+    "SEC-002 fix is correct on both tutor code paths (start_session and send_message); both use `except Exception:` then `logger.exception(..., session_id)` then raise 502 with a static generic message. HTTPException is re-raised untouched (preserves upstream 503 'AI Tutor is not configured' which is safe / non-sensitive).",
+    "routes_tutor still has one operator-configuration message that reaches the client: 'AI Tutor is not configured (missing LLM key)' (line 113). This is intentional and non-sensitive but a very strict reviewer might prefer a generic 503 body too. Not blocking.",
+    "Idempotent admin re-seed (seed.seed_admin) will re-hash and update the password only on mismatch — supports rotation without downtime. Verified 45/45 tests still pass.",
+    "Only .env holds ADMIN_PASSWORD. Confirmed via `grep -rn 'Ki5' /app --include='*.py' --include='*.md' --include='*.js'` → only /app/backend/.env."
+  ],
+  "updated_files": [
+    "/app/test_reports/pytest/iteration_5_results.xml",
+    "/app/test_reports/iteration_5.json"
+  ],
+  "success_rate": {"backend": "100% (45/45)", "frontend": "100% (Sem-1 mobile flow verified)"},
+  "test_credentials": "Admin: env-provided (ADMIN_EMAIL/ADMIN_PASSWORD in /app/backend/.env — NOT reproduced here per audit policy). Student: firstyear@example.com / Password123! (CSD Sem 1) used for UI regression.",
+  "seed_data_creation": "No new seed data created. Existing seeded pilot (OU/MREC/CSD Sems 1-8 with first-year subjects + source registry) reused.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "SEC-001 and SEC-002 fixes verified in iteration_5. Test runner needs REACT_APP_BACKEND_URL exported (frontend/.env value) before invoking pytest — the tests intentionally hard-assert to prevent silent misconfig. Keep using env-provided admin creds; NEVER print or commit the literal password. Tutor generic-error path is code-verified; forcing a live LLM failure would require restarting backend with a bogus LLM_MODEL_NAME which is not needed for this run.",
+  "rca of the issue": "N/A — verification-only iteration; no defects observed."
+}
