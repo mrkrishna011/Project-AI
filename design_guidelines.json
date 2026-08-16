@@ -1,0 +1,46 @@
+{
+  "app_name": "UniMind AI",
+  "version": "1.0.0",
+  "description": "AI-powered university/college learning platform foundation phase (P-001)",
+  "context": "MOBILE_APP_AND_WEB",
+  "archetype": "ORGANIC & EARTHY / ACADEMIC FUTURISM",
+  "typography": {
+    "heading_font": "Outfit, sans-serif",
+    "body_font": "Plus Jakarta Sans, sans-serif",
+    "mono_font": "JetBrains Mono, monospace"
+  },
+  "colors": {
+    "primary": "#6366F1",
+    "primary_hover": "#4F46E5",
+    "background_dark": "#0B0F19",
+    "background_light": "#F8FAFC",
+    "surface_dark": "#1E293B",
+    "surface_light": "#FFFFFF",
+    "accent": "#10B981",
+    "warning": "#F59E0B",
+    "text_main": "#0F172A",
+    "text_muted": "#64748B",
+    "border_color": "#E2E8F0"
+  },
+  "visual_enhancers": {
+    "glass_blur": "backdrop-blur-xl bg-white/80 dark:bg-slate-900/80",
+    "border_radius": "rounded-2xl",
+    "shadows": "shadow-[0_8px_30px_rgb(0,0,0,0.04)]"
+  },
+  "image_urls": [
+    {
+      "category": "campus_library",
+      "description": "Modern university campus library or study hall",
+      "url": "https://images.unsplash.com/photo-1761492190275-129cf71ff124?crop=entropy&cs=srgb&fm=jpg&q=85"
+    },
+    {
+      "category": "student_laptop",
+      "description": "Student focused on modern tech learning",
+      "url": "https://images.unsplash.com/photo-1513258496099-48168024aec0?crop=entropy&cs=srgb&fm=jpg&q=85"
+    }
+  ],
+  "accessibility_guidelines": {
+    "apca_contrast": "Ensure minimum 4.5:1 for all standard text and 3:1 for large text",
+    "test_attributes": "All interactive elements must include data-testid attributes (e.g. data-testid='nav-dashboard-link')"
+  }
+}
