@@ -54,12 +54,17 @@ async def list_semesters(department_id: str, current: User = Depends(get_current
     if not dept.get("is_pilot"):
         return {"is_pilot": False, "semesters": []}
 
-    programs = await db.programs.find({"department_id": did}).to_list(20)
-    if not programs:
-        return {"is_pilot": True, "semesters": []}
-    program_ids = [p["_id"] for p in programs]
-    program_id = programs[0]["_id"]  # single-program per department for MVP
-    sem_docs = await db.semesters.find({"program_id": {"$in": program_ids}}).sort("number", 1).to_list(50)
+    # Preferred path: department points to a shared program via shared_program_id.
+    shared_prog_id = dept.get("shared_program_id")
+    if shared_prog_id:
+        program_id = shared_prog_id
+    else:
+        programs = await db.programs.find({"department_id": did}).to_list(20)
+        if not programs:
+            return {"is_pilot": True, "semesters": []}
+        program_id = programs[0]["_id"]
+
+    sem_docs = await db.semesters.find({"program_id": program_id}).sort("number", 1).to_list(50)
     return {
         "is_pilot": True,
         "program_id": str(program_id),

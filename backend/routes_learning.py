@@ -58,7 +58,12 @@ async def update_context(payload: ContextUpdateRequest, current: User = Depends(
         sem = await db.semesters.find_one({"_id": sem_id})
         if not sem:
             raise HTTPException(status_code=404, detail="Semester not found")
-        program = await db.programs.find_one({"_id": sem["program_id"], "department_id": department_id})
+        prog_id = sem["program_id"]
+        # Allow either (a) traditional dept-owned program or (b) shared program pointed to by department.
+        if dept.get("shared_program_id") and dept["shared_program_id"] == prog_id:
+            program = await db.programs.find_one({"_id": prog_id})
+        else:
+            program = await db.programs.find_one({"_id": prog_id, "department_id": department_id})
         if not program:
             raise HTTPException(status_code=400, detail="Semester does not belong to the selected department")
         program_id_str = str(program["_id"])

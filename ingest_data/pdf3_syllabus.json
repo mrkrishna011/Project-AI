@@ -1,0 +1,28 @@
+{
+  "source_pdf": "Syllabus of 1st year of 1 & 2 semester.pdf",
+  "college": "Matrusri Engineering College",
+  "regulation": "R25 (2025-26)",
+  "subjects": [
+    {"code": "U25BSN01CH", "name": "Engineering Chemistry", "short_code": "CHEM", "semester": 1, "credits": 3, "unit_count": 5, "units": ["ELECTROCHEMISTRY", "ENERGY SOURCES", "CORROSION AND WATER CHEMISTRY", "MOLECULAR SPECTROSCOPY", "ENGINEERING MATERIALS"]},
+    {"code": "U25BSN02MT", "name": "Differential Calculus and Vector Calculus", "short_code": "DCVC", "semester": 1, "credits": 4, "unit_count": 5, "units": ["DIFFERENTIAL CALCULUS", "MULTIVARIABLE CALCULUS", "MULTIPLE INTEGRALS AND VECTOR DIFFERENTIATION", "VECTOR INTEGRATION", "SPECIAL FUNCTIONS"]},
+    {"code": "U25ESN01CS", "name": "Programming for Problem Solving using C", "short_code": "PPS-C", "semester": 1, "credits": 3, "unit_count": 5, "units": ["Intro to computers / Algorithms / C basics / Selection / Iteration statements", "Arrays", "Functions / Recursion", "Storage classes / Structures / Pointers", "Strings / Preprocessor directives / File Handling"]},
+    {"code": "U25ESN01EE", "name": "Basic Electrical Engineering", "short_code": "BEE", "semester": 1, "credits": 2, "unit_count": 5, "units": ["DC Circuits", "AC Circuits", "DC Machines", "AC Machines", "Electrical Safety & Installations / Energy consumption"]},
+    {"code": "U25BSN01PH", "name": "Engineering Physics", "short_code": "PHY", "semester": 2, "credits": 3, "unit_count": 5, "units": ["SEMICONDUCTOR PHYSICS AND DEVICES", "MATERIALS IN ENGINEERING", "MODERN OPTICS", "QUANTUM PHYSICS AND QUANTUM COMPUTATION", "NANOTECHNOLOGY"]},
+    {"code": "U25BSN01MT", "name": "Matrices and Ordinary Differential Equations", "short_code": "MODE", "semester": 2, "credits": 4, "unit_count": 5, "units": ["MATRICES", "EIGEN VALUES AND EIGEN VECTORS", "ORDINARY DIFFERENTIAL EQUATIONS OF FIRST ORDER", "LINEAR DIFFERENTIAL EQUATIONS OF HIGHER ORDER", "LAPLACE TRANSFORMS"]},
+    {"code": "U25ESN02CS", "name": "Programming for Problem Solving using Python", "short_code": "PPS-PY", "semester": 2, "credits": 2, "unit_count": 5, "units": ["Basics of Python / Operators / Decision Control Statements", "Functions", "Modules / Strings", "Data Structures / Sets / Dictionaries", "Numpy / Pandas / Matplotlib"]},
+    {"code": "U25HSN01EG", "name": "English (Basic English Language Skills)", "short_code": "ENG", "semester": 2, "credits": 2, "unit_count": 5, "units": ["Reading Good Manners / Prefixes-Suffixes / Articles / Guided Writing", "The Proposal / Compounding / Transitions / Paragraph-writing", "Our House Is on Fire / Synonyms / Tenses / Letter-writing", "The School for Sympathy / Homonyms / Voice / Precis writing", "This Is Just Going To Hurt A Little Bit / Inclusive Language / Narration / Paraphrasing"]}
+  ],
+  "excluded_courses": [
+    {"code": "U25ESN01ME", "name": "Design Thinking", "reason": "design_thinking"},
+    {"code": "U25HSN02EG", "name": "Universal Human Values", "reason": "human_values"},
+    {"code": "U25BSN81CH", "name": "Engineering Chemistry Lab", "reason": "lab"},
+    {"code": "U25BSN81MT", "name": "Computational Mathematics Lab", "reason": "lab"},
+    {"code": "U25ESN81CS", "name": "Programming for Problem Solving using C Lab", "reason": "lab"},
+    {"code": "U25ESN81EE", "name": "Basic Electrical Engineering Lab", "reason": "lab"},
+    {"code": "U25ESN81CE", "name": "Engineering Graphics Lab", "reason": "lab"},
+    {"code": "U25ESN84ME", "name": "Workshop & Digital Fabrication Lab", "reason": "lab"},
+    {"code": "U25BSN81PH", "name": "Engineering Physics Lab", "reason": "lab"},
+    {"code": "U25ESN82CS", "name": "Programming for Problem Solving using Python Lab", "reason": "lab"},
+    {"code": "U25HSN81EG", "name": "English Lab", "reason": "lab"}
+  ]
+}

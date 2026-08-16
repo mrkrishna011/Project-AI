@@ -13,6 +13,7 @@ from pymongo.errors import DuplicateKeyError
 
 from auth_utils import require_admin
 from db import get_db, utc_now_iso
+from ingest import ingest_all
 from models import SubjectSourceCreate, User
 
 
@@ -34,7 +35,9 @@ async def list_all_subjects(current: User = Depends(require_admin)):
     for d in docs:
         sem = await db.semesters.find_one({"_id": d["semester_id"]})
         prog = await db.programs.find_one({"_id": sem["program_id"]}) if sem else None
-        dept = await db.departments.find_one({"_id": prog["department_id"]}) if prog else None
+        dept = None
+        if prog and prog.get("department_id"):
+            dept = await db.departments.find_one({"_id": prog["department_id"]})
         out.append({
             "id": str(d["_id"]),
             "code": d.get("code"),
@@ -125,4 +128,82 @@ def _source_view(d: dict) -> dict:
         "license": d.get("license"),
         "active": bool(d.get("active", True)),
         "created_at": d.get("created_at"),
+    }
+
+
+# --- Ingestion & PYQ endpoints (admin-only) --------------------------------
+
+@router.post("/ingest/pyqs")
+async def admin_run_ingestion(current: User = Depends(require_admin)):
+    """Idempotently ingest the pre-validated PYQ JSONs from /app/ingest_data/.
+
+    Safe to re-run; deduplicates by (subject_short + year + month + course_code + page_start).
+    """
+    return await ingest_all(verification_status="OFFICIAL")
+
+
+@router.get("/question-papers")
+async def admin_list_papers(
+    subject_id: str | None = Query(default=None),
+    regime: str | None = Query(default=None),
+    current: User = Depends(require_admin),
+):
+    db = get_db()
+    q: dict = {}
+    if subject_id and ObjectId.is_valid(subject_id):
+        q["subject_id"] = ObjectId(subject_id)
+    if regime:
+        q["regime"] = regime
+    docs = await db.question_papers_v2.find(q).sort([("year", -1), ("month", -1)]).to_list(500)
+    return [_paper_view(d) for d in docs]
+
+
+@router.get("/question-papers/summary")
+async def admin_papers_summary(current: User = Depends(require_admin)):
+    """Regime-aware paper + question counts, grouped by subject."""
+    db = get_db()
+    subjects = await db.subjects.find({}).sort("code").to_list(200)
+    out = []
+    for s in subjects:
+        agg = await db.question_papers_v2.aggregate([
+            {"$match": {"subject_id": s["_id"]}},
+            {"$group": {
+                "_id": "$regime",
+                "papers": {"$sum": 1},
+                "questions": {"$sum": {"$ifNull": ["$question_count", 0]}},
+            }},
+        ]).to_list(20)
+        by_regime = {a["_id"]: {"papers": a["papers"], "questions": a["questions"]} for a in agg}
+        out.append({
+            "subject_id": str(s["_id"]),
+            "code": s.get("code"),
+            "short_code": s.get("short_code"),
+            "name": s.get("name"),
+            "OU": by_regime.get("Osmania University affiliated", {"papers": 0, "questions": 0}),
+            "AUT": by_regime.get("Matrusri Autonomous", {"papers": 0, "questions": 0}),
+            "REV": by_regime.get("Needs Review", {"papers": 0, "questions": 0}),
+        })
+    return out
+
+
+def _paper_view(d: dict) -> dict:
+    return {
+        "id": str(d["_id"]),
+        "subject_id": str(d["subject_id"]),
+        "subject_name_printed": d.get("subject_name_printed"),
+        "course_code_printed": d.get("course_code_printed"),
+        "year": d.get("year"),
+        "month": d.get("month"),
+        "exam_type": d.get("exam_type"),
+        "exam_session": d.get("exam_session"),
+        "semester": d.get("semester"),
+        "duration_hours": d.get("duration_hours"),
+        "max_marks": d.get("max_marks"),
+        "regime": d.get("regime"),
+        "regime_evidence": d.get("regime_evidence"),
+        "source_page_start": d.get("source_page_start"),
+        "source_page_end": d.get("source_page_end"),
+        "verification_status": d.get("verification_status"),
+        "question_count": d.get("question_count", 0),
+        "branch": d.get("branch"),
     }

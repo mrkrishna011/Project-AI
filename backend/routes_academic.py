@@ -159,6 +159,65 @@ async def get_topic(topic_id: str, current: User = Depends(get_current_user)):
     }
 
 
+@router.get("/subjects/{subject_id}/papers")
+async def list_subject_papers(subject_id: str, current: User = Depends(get_current_user)):
+    """List all question papers for a subject with regime metadata (public read)."""
+    db = get_db()
+    sid = _oid(subject_id, "subject")
+    if not await db.subjects.find_one({"_id": sid}):
+        raise HTTPException(status_code=404, detail="Subject not found")
+    docs = await db.question_papers_v2.find({"subject_id": sid}).sort([("year", -1), ("month", -1)]).to_list(500)
+    return [
+        {
+            "id": str(d["_id"]),
+            "year": d.get("year"),
+            "month": d.get("month"),
+            "exam_type": d.get("exam_type"),
+            "exam_session": d.get("exam_session"),
+            "regime": d.get("regime"),
+            "max_marks": d.get("max_marks"),
+            "duration_hours": d.get("duration_hours"),
+            "question_count": d.get("question_count", 0),
+            "verification_status": d.get("verification_status"),
+        }
+        for d in docs
+    ]
+
+
+@router.get("/subjects/{subject_id}/papers/summary")
+async def subject_papers_summary(subject_id: str, current: User = Depends(get_current_user)):
+    """Regime-split paper + question counts for a single subject (public read)."""
+    db = get_db()
+    sid = _oid(subject_id, "subject")
+    if not await db.subjects.find_one({"_id": sid}):
+        raise HTTPException(status_code=404, detail="Subject not found")
+    agg = await db.question_papers_v2.aggregate([
+        {"$match": {"subject_id": sid}},
+        {"$group": {
+            "_id": "$regime",
+            "papers": {"$sum": 1},
+            "questions": {"$sum": {"$ifNull": ["$question_count", 0]}},
+            "years": {"$addToSet": "$year"},
+        }},
+    ]).to_list(20)
+    result = {
+        "OU": {"papers": 0, "questions": 0, "years": []},
+        "AUT": {"papers": 0, "questions": 0, "years": []},
+        "REV": {"papers": 0, "questions": 0, "years": []},
+        "total_papers": 0, "total_questions": 0,
+    }
+    for a in agg:
+        key = "OU" if a["_id"] == "Osmania University affiliated" else \
+              "AUT" if a["_id"] == "Matrusri Autonomous" else "REV"
+        result[key] = {
+            "papers": a["papers"], "questions": a["questions"],
+            "years": sorted([y for y in a.get("years", []) if y]),
+        }
+        result["total_papers"] += a["papers"]
+        result["total_questions"] += a["questions"]
+    return result
+
+
 @router.get("/subjects/{subject_id}/sources")
 async def list_subject_sources(subject_id: str, current: User = Depends(get_current_user)):
     """Return approved external educational sources for a subject.

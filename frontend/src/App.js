@@ -1052,7 +1052,7 @@ function Onboarding() {
           <p>
             {step === 1 && "We'll tailor the platform to your university's academic context."}
             {step === 2 && `Colleges under ${selection.university?.name}.`}
-            {step === 3 && `Departments at ${selection.college?.name}. Only CSD has pilot academic data right now.`}
+            {step === 3 && `Departments at ${selection.college?.name}. All 7 branches share a common first-year curriculum.`}
             {step === 4 && `Semesters in ${selection.department?.name}. Choose the semester you're currently studying.`}
           </p>
         </div>
@@ -1114,7 +1114,7 @@ function Onboarding() {
               <div className="coming-soon" data-testid="onboarding-non-pilot-notice">
                 <div className="coming-icon"><Sparkles size={22} /></div>
                 <h2>{selection.department?.name} — coming soon</h2>
-                <p>Academic knowledge for this department is being added. You can still explore the platform, but university-specific syllabus and Exam Intelligence are currently available for CSD in this pilot.</p>
+                <p>Academic knowledge for this department is being added. You can still explore the platform; official syllabus and Exam Intelligence for the shared first-year subjects are already live.</p>
               </div>
             )}
           </div>

@@ -17,6 +17,7 @@ from fastapi import APIRouter, FastAPI  # noqa: E402
 from starlette.middleware.cors import CORSMiddleware  # noqa: E402
 
 from db import close_client, get_db  # noqa: E402
+from ingest import ingest_all  # noqa: E402
 from routes_academic import router as academic_router  # noqa: E402
 from routes_admin import router as admin_router  # noqa: E402
 from routes_auth import router as auth_router  # noqa: E402
@@ -68,8 +69,11 @@ async def _startup() -> None:
         await ensure_indexes()
         ctx = await seed_pilot()
         logger.info("Seeded pilot academic context: %s", ctx)
+        ing = await ingest_all()
+        logger.info("Ingested PYQs: papers_created=%s papers_skipped=%s needs_review=%s",
+                    ing.get("papers_created"), ing.get("papers_skipped"), ing.get("needs_review_papers"))
     except Exception:  # noqa: BLE001
-        logger.exception("Startup seed failed")
+        logger.exception("Startup seed/ingest failed")
 
 
 @app.on_event("shutdown")
