@@ -117,3 +117,56 @@ Long-term strategy: One College → One Department → One Semester → Pilot St
 - LLM model is currently `openai/gpt-5.4` via Emergent LLM Key. Change via `LLM_MODEL_PROVIDER`/`LLM_MODEL_NAME` in `/app/backend/.env`.
 - No admin, faculty, or role system. No rate-limiting beyond JWT expiry.
 - No academic content ingestion pipeline yet (planned for the next phase).
+
+---
+
+## P-003 — University/College/Department Selection + Academic Context (2026-02-16)
+
+### What was implemented
+- **Onboarding wizard (mobile-first, 4 steps)**: University → College → Department → Semester with progress indicator, back navigation, and academic-profile summary + confirm.
+- **Pilot data (Osmania → Matrusri)**: Osmania University (OU) → Matrusri Engineering College (MREC, https://matrusri.edu.in/) → 8 departments (CE, ME, EEE, ECE, CSE, IT, CSD, AIML). Only **CSD is `is_pilot=true`** → BTech CSD program → 8 semesters. Sem 5 has 3 illustrative demo subjects (Design Thinking Foundations, Data Structures & Algorithms, Human-Centred Interaction Design) — NOT official syllabus, awaiting ingestion.
+- **Non-pilot departments**: appear in the selector; on selection show a friendly "Academic knowledge for this department is being added" notice and let the student save the context without a semester.
+- **Academic context persistence**: `PUT /api/me/context` validates the university → college → department chain and (for pilot departments) the semester; auto-derives `program_id`; stored on user document under `context`.
+- **Context gate**: RequireAuth force-routes to `/onboarding` whenever `context_complete=false`. Dashboard "Change" button and Profile "Edit" button both re-open the wizard.
+- **Dashboard learning modules**: added AI Tutor, Exam Intelligence, Previous Papers, Practice Questions module cards (real routes: `/app/tutor`, `/app/exam-intelligence`, `/app/previous-papers`, `/app/practice`).
+- **Exam Intelligence & Previous Papers**: placeholder screens with clear "awaiting ingestion" messaging (no fake analytics).
+- **Profile academic block**: shows University/College/Department/Semester with an Edit action.
+
+### Backend endpoints added
+- `GET /api/onboarding/universities`
+- `GET /api/onboarding/universities/{id}/colleges`
+- `GET /api/onboarding/colleges/{id}/departments` (returns `is_pilot`)
+- `GET /api/onboarding/departments/{id}/semesters` (returns `{ is_pilot, semesters, program_id }`)
+- `PUT /api/me/context` (chain-validated + program auto-derivation)
+
+### Data model additions
+- `Department.is_pilot: bool` (default False).
+- `PublicUser.context_complete: bool` (derived; true when university + college + department all resolve, and semester if required by pilot).
+- `ContextUpdateRequest` model.
+- Unique indexes: `universities.code`, `colleges (university_id, code)`, `departments (college_id, code)`, `programs (department_id, code)`, `semesters (program_id, number)`.
+
+### Frontend routes/screens
+- `/onboarding` (top-level, requires auth but not context).
+- `/app/exam-intelligence`, `/app/previous-papers` (module placeholders).
+- Updated: `/app` dashboard (modules grid + real context), `/app/profile` (academic block + edit).
+
+### How University → College → Department is stored
+Every entity has an ObjectId `_id` and points to its parent via a typed FK (`college.university_id`, `department.college_id`, `program.department_id`, `semester.program_id`). Uniqueness indexes prevent duplicates. The student's active context lives on `users.context = { university_id, college_id, department_id, program_id, semester_id }` as string ObjectIds; `context_complete` is computed at read time by verifying each id resolves. Adding a new university/college/department = adding a row; no frontend changes required.
+
+### Assumptions
+- One program per pilot department in this phase (BTech CSD); frontend hides the program layer inside the wizard.
+- Existing "Pilot University" records from earlier phases are kept for backward compatibility with previously-registered dev users.
+
+### Verified (100%)
+- 31/31 pytest backend tests pass (auth, academic, tutor+LLM, continue-learning, onboarding lookups, context update).
+- Frontend E2E: signup→onboarding→dashboard, non-pilot notice, pilot semester flow, dashboard modules, Exam Intelligence/Previous Papers placeholders, Profile academic block, Change/Edit buttons, RequireAuth context gating.
+
+### Intentionally deferred to later phases
+- Syllabus ingestion + previous question paper OCR + question extraction.
+- Actual Exam Intelligence analytics (topic frequency, unit weightage, difficulty trends).
+- Practice/quiz engine.
+- Admin academic-data upload tool.
+- Adding academic data for the other 7 departments of Matrusri and other Osmania colleges.
+
+### Recommended next development step
+**Academic Data Ingestion phase**: upload CSD syllabus + Semester 5 previous question papers → OCR + extraction → map to Unit/Topic → replace the 3 demo subjects with real Sem 5 subjects → surface first real Exam Intelligence signals.

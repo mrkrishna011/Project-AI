@@ -1,8 +1,6 @@
 """Auth routes: register, login, logout, me."""
 from __future__ import annotations
 
-from datetime import datetime, timezone
-
 from bson import ObjectId
 from fastapi import APIRouter, Depends, HTTPException, status
 from pymongo.errors import DuplicateKeyError
@@ -11,7 +9,6 @@ from auth_utils import (
     create_access_token,
     get_current_user,
     hash_password,
-    user_public,
     verify_password,
 )
 from db import get_db, utc_now_iso
@@ -28,19 +25,37 @@ from models import (
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
-async def _default_context(db) -> AcademicContext:
-    """Give every new student the pilot semester context by default."""
-    uni = await db.universities.find_one({"code": "PU"})
-    col = await db.colleges.find_one({"code": "PCE"})
-    dep = await db.departments.find_one({"code": "CS"})
-    prog = await db.programs.find_one({"code": "BSC-CS"})
-    sem = await db.semesters.find_one({"number": 2})
-    return AcademicContext(
-        university_id=str(uni["_id"]) if uni else None,
-        college_id=str(col["_id"]) if col else None,
-        department_id=str(dep["_id"]) if dep else None,
-        program_id=str(prog["_id"]) if prog else None,
-        semester_id=str(sem["_id"]) if sem else None,
+async def _is_context_complete(db, ctx: AcademicContext | None) -> bool:
+    """Complete = university + college + department all point to existing records."""
+    if not ctx:
+        return False
+    ids = [ctx.university_id, ctx.college_id, ctx.department_id]
+    if not all(v and ObjectId.is_valid(v) for v in ids):
+        return False
+    checks = [
+        ("universities", ctx.university_id),
+        ("colleges", ctx.college_id),
+        ("departments", ctx.department_id),
+    ]
+    for coll, val in checks:
+        doc = await db[coll].find_one({"_id": ObjectId(val)})
+        if not doc:
+            return False
+    # semester is optional (non-pilot departments have none), but if given must exist
+    if ctx.semester_id and ObjectId.is_valid(ctx.semester_id):
+        if not await db.semesters.find_one({"_id": ObjectId(ctx.semester_id)}):
+            return False
+    return True
+
+
+async def _to_public_user(db, user: User) -> PublicUser:
+    complete = await _is_context_complete(db, user.context)
+    return PublicUser(
+        id=str(user.id),
+        email=user.email,
+        name=user.name,
+        context=user.context or AcademicContext(),
+        context_complete=complete,
     )
 
 
@@ -48,12 +63,12 @@ async def _default_context(db) -> AcademicContext:
 async def register(payload: RegisterRequest):
     db = get_db()
     email = payload.email.lower().strip()
-    ctx = await _default_context(db)
+    # New students start with no academic context — the onboarding wizard fills it in.
     doc = {
         "email": email,
         "name": payload.name.strip(),
         "password_hash": hash_password(payload.password),
-        "context": ctx.model_dump(),
+        "context": AcademicContext().model_dump(),
         "created_at": utc_now_iso(),
     }
     try:
@@ -63,7 +78,7 @@ async def register(payload: RegisterRequest):
 
     user = User.from_mongo({**doc, "_id": res.inserted_id})
     token = create_access_token(str(user.id), user.email)
-    return AuthResponse(token=token, user=PublicUser(**user_public(user)))
+    return AuthResponse(token=token, user=await _to_public_user(db, user))
 
 
 @router.post("/login", response_model=AuthResponse)
@@ -75,15 +90,15 @@ async def login(payload: LoginRequest):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid email or password")
     user = User.from_mongo(doc)
     token = create_access_token(str(user.id), user.email)
-    return AuthResponse(token=token, user=PublicUser(**user_public(user)))
+    return AuthResponse(token=token, user=await _to_public_user(db, user))
 
 
 @router.post("/logout")
 async def logout(current: User = Depends(get_current_user)):
-    # Stateless JWT — client discards the token. Endpoint kept for symmetry.
     return {"ok": True}
 
 
 @router.get("/me", response_model=PublicUser)
 async def me(current: User = Depends(get_current_user)):
-    return PublicUser(**user_public(current))
+    db = get_db()
+    return await _to_public_user(db, current)

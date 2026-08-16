@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Link, Navigate, useNavigate, useLocation,
 import {
   ArrowRight, ArrowLeft, BookOpen, Brain, Check, ChevronRight, CircleHelp, Clock3, Home,
   Menu, UserRound, Sparkles, Target, BarChart3, Send, LogOut, Loader2, AlertCircle, X, MessageCircle,
+  GraduationCap, Building2, School, FileText, BarChartBig, Search,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,7 +12,7 @@ import { Switch } from "@/components/ui/switch";
 import { toast, Toaster } from "sonner";
 import BRAND from "@/brand";
 import { AuthProvider, useAuth } from "@/auth-context";
-import { academicApi, tutorApi, meApi, apiErrorMessage } from "@/api";
+import { academicApi, tutorApi, meApi, onboardingApi, apiErrorMessage } from "@/api";
 import "@/App.css";
 
 // ============================================================================
@@ -138,6 +139,7 @@ function AuthScreen() {
       return;
     }
     toast.success(mode === "signin" ? "Welcome back to UniMind AI" : "Your account is ready — welcome to UniMind AI");
+    // RequireAuth will redirect to /onboarding if context is incomplete.
     navigate("/app", { replace: true });
   };
 
@@ -190,10 +192,15 @@ function AuthScreen() {
 // ============================================================================
 // App shell (protected)
 // ============================================================================
-function RequireAuth({ children }) {
+function RequireAuth({ children, requireContext = true }) {
   const { user, initializing } = useAuth();
+  const location = useLocation();
   if (initializing || user === null) return <LoadingState label="Preparing your learning space…" testId="app-loading" />;
   if (!user) return <Navigate to="/auth?mode=signin" replace />;
+  // Force onboarding when context is incomplete — except while already on the onboarding screen.
+  if (requireContext && !user.context_complete && !location.pathname.startsWith("/onboarding")) {
+    return <Navigate to="/onboarding" replace />;
+  }
   return children;
 }
 
@@ -201,6 +208,16 @@ function Shell() {
   const location = useLocation();
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [ctxNames, setCtxNames] = useState(null);
+
+  useEffect(() => {
+    if (user?.context_complete) {
+      academicApi.context().then(setCtxNames).catch(() => setCtxNames(null));
+    } else {
+      setCtxNames(null);
+    }
+  }, [user?.context_complete, user?.context?.department_id, user?.context?.semester_id]);
+
   const links = useMemo(() => ([
     { to: "/app", label: "Home", icon: Home },
     { to: "/app/subjects", label: "Learn", icon: BookOpen },
@@ -217,7 +234,10 @@ function Shell() {
     window.location.assign("/");
   };
 
-  const contextSummary = user?.context?.program_id ? "BSc Computer Science · Semester 2" : "Set your academic context";
+  const contextLine1 = ctxNames?.university?.name || "Set your academic context";
+  const contextLine2 = ctxNames
+    ? [ctxNames?.college?.name, ctxNames?.department?.code, ctxNames?.semester?.name].filter(Boolean).join(" · ")
+    : "";
 
   return (
     <div className="app-shell">
@@ -225,8 +245,8 @@ function Shell() {
         <Logo />
         <div className="context-chip" data-testid="academic-context">
           <span>Current context</span>
-          <strong>Pilot University</strong>
-          <small>{contextSummary}</small>
+          <strong data-testid="context-university-name">{contextLine1}</strong>
+          <small data-testid="context-line">{contextLine2 || (ctxNames ? "Context ready" : "")}</small>
         </div>
         <nav>
           {links.map(({ to, label, icon: Icon }) => (
@@ -251,6 +271,8 @@ function Shell() {
             <Route path="/tutor" element={<TutorHome />} />
             <Route path="/tutor/session/:sessionId" element={<TutorSession />} />
             <Route path="/practice" element={<Practice />} />
+            <Route path="/exam-intelligence" element={<ExamIntelligence />} />
+            <Route path="/previous-papers" element={<PreviousPapers />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="*" element={<Navigate to="/app" replace />} />
           </Routes>
@@ -333,12 +355,12 @@ function Dashboard() {
       <div className="context-row" data-testid="dashboard-context">
         <div>
           <span>Academic context</span>
-          <strong>{tree.context?.university?.name || "Pilot University"}</strong>
+          <strong>{tree.context?.university?.name || "Set your academic context"}</strong>
           <small>
-            {tree.context?.program?.name || "BSc Computer Science"} · {tree.context?.semester?.name || "Semester 2"}
+            {[tree.context?.college?.name, tree.context?.department?.name, tree.context?.semester?.name].filter(Boolean).join(" · ")}
           </small>
         </div>
-        <button onClick={() => toast.info("Context switching will be enabled in the ingestion phase")} data-testid="change-context-button">
+        <button onClick={() => navigate("/onboarding")} data-testid="change-context-button">
           Change
         </button>
       </div>
@@ -355,6 +377,36 @@ function Dashboard() {
             {subjects.slice(0, 2).map((s) => <SubjectCard subject={s} key={s.id} />)}
           </div>
         )}
+      </section>
+
+      <section className="section-block">
+        <div className="section-title"><h2>Learning modules</h2></div>
+        <div className="module-grid" data-testid="dashboard-modules">
+          <button className="module-card" onClick={() => navigate("/app/tutor")} data-testid="module-tutor">
+            <span className="module-icon module-icon--sky"><Brain size={20} /></span>
+            <strong>AI Tutor</strong>
+            <p>Learn any topic through a friendly, step-by-step conversation.</p>
+            <span className="module-cta">Open Tutor <ArrowRight size={14} /></span>
+          </button>
+          <button className="module-card" onClick={() => navigate("/app/exam-intelligence")} data-testid="module-exam-intelligence">
+            <span className="module-icon module-icon--amber"><BarChartBig size={20} /></span>
+            <strong>Exam Intelligence</strong>
+            <p>Historical patterns and revision priorities from past papers.</p>
+            <span className="module-cta">Preview <ArrowRight size={14} /></span>
+          </button>
+          <button className="module-card" onClick={() => navigate("/app/previous-papers")} data-testid="module-previous-papers">
+            <span className="module-icon module-icon--green"><FileText size={20} /></span>
+            <strong>Previous Papers</strong>
+            <p>Browse and analyse previous university question papers.</p>
+            <span className="module-cta">Preview <ArrowRight size={14} /></span>
+          </button>
+          <button className="module-card" onClick={() => navigate("/app/practice")} data-testid="module-practice">
+            <span className="module-icon module-icon--muted"><Target size={20} /></span>
+            <strong>Practice Questions</strong>
+            <p>Adaptive practice sessions built from your syllabus.</p>
+            <span className="module-cta">Preview <ArrowRight size={14} /></span>
+          </button>
+        </div>
       </section>
 
       <section className="section-block">
@@ -737,6 +789,12 @@ function Practice() {
 function Profile() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [ctxNames, setCtxNames] = useState(null);
+  useEffect(() => {
+    if (user?.context_complete) {
+      academicApi.context().then(setCtxNames).catch(() => setCtxNames(null));
+    }
+  }, [user?.context_complete, user?.context?.department_id]);
   if (!user) return null;
   const initials = user.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
@@ -755,6 +813,23 @@ function Profile() {
           <p data-testid="profile-email">{user.email}</p>
         </div>
       </section>
+
+      <section className="profile-context" data-testid="profile-academic-context">
+        <div className="section-title"><h2>Academic profile</h2>
+          <button className="text-button" onClick={() => navigate("/onboarding")} data-testid="profile-edit-context">Edit <ChevronRight size={14} /></button>
+        </div>
+        {ctxNames ? (
+          <div className="profile-context-grid">
+            <div><small>University</small><strong>{ctxNames.university?.name || "—"}</strong></div>
+            <div><small>College</small><strong>{ctxNames.college?.name || "—"}</strong></div>
+            <div><small>Department</small><strong>{ctxNames.department?.name || "—"}</strong></div>
+            <div><small>Semester</small><strong>{ctxNames.semester?.name || "—"}</strong></div>
+          </div>
+        ) : (
+          <p className="muted-note">Complete onboarding to see your academic profile.</p>
+        )}
+      </section>
+
       <section className="settings-list">
         <div>
           <span><strong>Study reminders</strong><small>Keep a gentle daily rhythm</small></span>
@@ -769,6 +844,238 @@ function Profile() {
         <LogOut size={16} /> Sign out
       </Button>
     </div>
+  );
+}
+
+// ============================================================================
+// Exam Intelligence & Previous Papers (placeholders — real analysis in next phase)
+// ============================================================================
+function ExamIntelligence() {
+  return (
+    <div data-testid="exam-intelligence-screen">
+      <PageHeading
+        eyebrow="Exam Intelligence"
+        title="Historical patterns, revision priorities."
+        body="Once your university's previous question papers are ingested, this module will surface frequently tested topics, unit weightage, difficulty trends and revision priorities. We do NOT predict future question papers — we surface evidence."
+      />
+      <div className="coming-soon" data-testid="exam-intelligence-placeholder">
+        <div className="coming-icon"><BarChartBig size={24} /></div>
+        <h2>Waiting for your syllabus & papers</h2>
+        <p>Upload of official CSD previous question papers and syllabus is the next step. Once ingested, you'll see topic frequency, unit weightage, difficulty trends and recommended revision priorities here.</p>
+      </div>
+    </div>
+  );
+}
+
+function PreviousPapers() {
+  return (
+    <div data-testid="previous-papers-screen">
+      <PageHeading
+        eyebrow="Previous Papers"
+        title="Browse and analyse past question papers."
+        body="Your CSD previous question papers will appear here once ingested."
+      />
+      <div className="coming-soon" data-testid="previous-papers-placeholder">
+        <div className="coming-icon"><FileText size={24} /></div>
+        <h2>No papers uploaded yet</h2>
+        <p>In the dedicated ingestion phase we'll add previous university question papers with OCR + question extraction so you can filter, search, and see topic mapping per question.</p>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================================
+// Onboarding Wizard — University → College → Department → Semester
+// ============================================================================
+function Onboarding() {
+  const navigate = useNavigate();
+  const { refreshUser } = useAuth();
+  const [step, setStep] = useState(1);
+  const [selection, setSelection] = useState({ university: null, college: null, department: null, semester: null });
+  const [universities, setUniversities] = useState(null);
+  const [colleges, setColleges] = useState(null);
+  const [departments, setDepartments] = useState(null);
+  const [semesterData, setSemesterData] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  const stepTitles = ["University", "College", "Department", "Semester"];
+
+  useEffect(() => {
+    setLoading(true);
+    onboardingApi.universities()
+      .then((data) => setUniversities(data))
+      .catch((e) => setError(apiErrorMessage(e)))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const pickUniversity = async (uni) => {
+    setSelection({ university: uni, college: null, department: null, semester: null });
+    setColleges(null);
+    setStep(2);
+    setLoading(true);
+    try { setColleges(await onboardingApi.colleges(uni.id)); }
+    catch (e) { setError(apiErrorMessage(e)); }
+    finally { setLoading(false); }
+  };
+  const pickCollege = async (col) => {
+    setSelection((s) => ({ ...s, college: col, department: null, semester: null }));
+    setDepartments(null);
+    setStep(3);
+    setLoading(true);
+    try { setDepartments(await onboardingApi.departments(col.id)); }
+    catch (e) { setError(apiErrorMessage(e)); }
+    finally { setLoading(false); }
+  };
+  const pickDepartment = async (dept) => {
+    setSelection((s) => ({ ...s, department: dept, semester: null }));
+    setSemesterData(null);
+    setStep(4);
+    setLoading(true);
+    try { setSemesterData(await onboardingApi.semesters(dept.id)); }
+    catch (e) { setError(apiErrorMessage(e)); }
+    finally { setLoading(false); }
+  };
+  const pickSemester = (sem) => setSelection((s) => ({ ...s, semester: sem }));
+
+  const canConfirm = !!(selection.university && selection.college && selection.department && (
+    selection.department.is_pilot ? selection.semester : true
+  ));
+
+  const confirm = async () => {
+    if (!canConfirm) return;
+    setSaving(true);
+    setError("");
+    try {
+      await meApi.updateContext({
+        university_id: selection.university.id,
+        college_id: selection.college.id,
+        department_id: selection.department.id,
+        semester_id: selection.semester?.id || null,
+      });
+      await refreshUser();
+      toast.success("Academic profile saved");
+      navigate("/app", { replace: true });
+    } catch (e) {
+      setError(apiErrorMessage(e));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const goBack = () => step > 1 && setStep(step - 1);
+
+  return (
+    <main className="onboarding-page" data-testid="onboarding-screen">
+      <header className="onboarding-header">
+        <Logo compact />
+        <div className="onboarding-progress" data-testid="onboarding-progress">
+          {stepTitles.map((t, i) => (
+            <div key={t} className={`onboarding-step ${step > i + 1 ? "done" : ""} ${step === i + 1 ? "current" : ""}`}>
+              <span>{i + 1}</span>
+              <small>{t}</small>
+            </div>
+          ))}
+        </div>
+      </header>
+
+      <section className="onboarding-body">
+        {step > 1 && (
+          <button className="back-link" onClick={goBack} data-testid="onboarding-back">
+            <ArrowLeft size={16} /> Back
+          </button>
+        )}
+        <div className="onboarding-heading">
+          <span className="section-kicker">Step {step} of 4</span>
+          <h1 data-testid="onboarding-step-title">Choose your {stepTitles[step - 1].toLowerCase()}</h1>
+          <p>
+            {step === 1 && "We'll tailor the platform to your university's academic context."}
+            {step === 2 && `Colleges under ${selection.university?.name}.`}
+            {step === 3 && `Departments at ${selection.college?.name}. Only CSD has pilot academic data right now.`}
+            {step === 4 && `Semesters in ${selection.department?.name}. Choose the semester you're currently studying.`}
+          </p>
+        </div>
+
+        {error && <div className="auth-error" data-testid="onboarding-error">{error}</div>}
+        {loading ? (
+          <LoadingState testId="onboarding-loading" />
+        ) : step === 1 ? (
+          <div className="option-list" data-testid="onboarding-universities">
+            {(universities || []).map((u) => (
+              <button key={u.id} className="option-card" onClick={() => pickUniversity(u)} data-testid={`onboarding-university-${u.code}`}>
+                <GraduationCap size={20} />
+                <span><strong>{u.name}</strong><small>{u.code}{u.country ? ` · ${u.country}` : ""}</small></span>
+                <ChevronRight size={16} />
+              </button>
+            ))}
+          </div>
+        ) : step === 2 ? (
+          <div className="option-list" data-testid="onboarding-colleges">
+            {(colleges || []).map((c) => (
+              <button key={c.id} className="option-card" onClick={() => pickCollege(c)} data-testid={`onboarding-college-${c.code}`}>
+                <Building2 size={20} />
+                <span><strong>{c.name}</strong><small>{c.code}</small></span>
+                <ChevronRight size={16} />
+              </button>
+            ))}
+          </div>
+        ) : step === 3 ? (
+          <div className="option-list" data-testid="onboarding-departments">
+            {(departments || []).map((d) => (
+              <button key={d.id} className="option-card" onClick={() => pickDepartment(d)} data-testid={`onboarding-department-${d.code}`}>
+                <School size={20} />
+                <span>
+                  <strong>{d.name}</strong>
+                  <small>{d.code}{d.is_pilot ? " · Pilot ready" : " · Coming soon"}</small>
+                </span>
+                {d.is_pilot && <span className="pilot-pill" data-testid={`pilot-pill-${d.code}`}>PILOT</span>}
+                <ChevronRight size={16} />
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="onboarding-semester">
+            {semesterData?.is_pilot ? (
+              <div className="semester-grid" data-testid="onboarding-semesters">
+                {(semesterData.semesters || []).map((s) => (
+                  <button
+                    key={s.id}
+                    onClick={() => pickSemester(s)}
+                    className={`semester-chip ${selection.semester?.id === s.id ? "selected" : ""}`}
+                    data-testid={`onboarding-semester-${s.number}`}
+                  >
+                    <strong>{s.name}</strong>
+                    <small>Sem {s.number}</small>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className="coming-soon" data-testid="onboarding-non-pilot-notice">
+                <div className="coming-icon"><Sparkles size={22} /></div>
+                <h2>{selection.department?.name} — coming soon</h2>
+                <p>Academic knowledge for this department is being added. You can still explore the platform, but university-specific syllabus and Exam Intelligence are currently available for CSD in this pilot.</p>
+              </div>
+            )}
+          </div>
+        )}
+
+        {step === 4 && (
+          <div className="onboarding-summary" data-testid="onboarding-summary">
+            <div className="summary-title">Your academic profile</div>
+            <ul>
+              <li><small>University</small><strong>{selection.university?.name}</strong></li>
+              <li><small>College</small><strong>{selection.college?.name}</strong></li>
+              <li><small>Department</small><strong>{selection.department?.name}</strong></li>
+              <li><small>Semester</small><strong>{selection.semester?.name || (selection.department?.is_pilot ? "Pick a semester above" : "Not required for non-pilot departments")}</strong></li>
+            </ul>
+            <Button onClick={confirm} disabled={saving || !canConfirm} data-testid="onboarding-confirm-button">
+              {saving ? <><Loader2 size={16} className="spin" /> Saving…</> : <>Save & continue <ArrowRight size={16} /></>}
+            </Button>
+          </div>
+        )}
+      </section>
+    </main>
   );
 }
 
@@ -789,6 +1096,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<RootGate />} />
           <Route path="/auth" element={<AuthScreen />} />
+          <Route path="/onboarding" element={<RequireAuth requireContext={false}><Onboarding /></RequireAuth>} />
           <Route path="/app/*" element={<RequireAuth><Shell /></RequireAuth>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

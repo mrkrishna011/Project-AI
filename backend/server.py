@@ -20,6 +20,7 @@ from db import close_client, get_db  # noqa: E402
 from routes_academic import router as academic_router  # noqa: E402
 from routes_auth import router as auth_router  # noqa: E402
 from routes_learning import router as learning_router  # noqa: E402
+from routes_onboarding import router as onboarding_router  # noqa: E402
 from routes_tutor import router as tutor_router  # noqa: E402
 from seed import ensure_indexes, seed_pilot  # noqa: E402
 
@@ -44,6 +45,7 @@ async def health():
 
 api_router.include_router(auth_router)
 api_router.include_router(academic_router)
+api_router.include_router(onboarding_router)
 api_router.include_router(tutor_router)
 api_router.include_router(learning_router)
 

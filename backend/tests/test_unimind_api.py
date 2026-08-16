@@ -28,26 +28,43 @@ def http():
     return s
 
 
-@pytest.fixture(scope="session")
-def student_a(http):
-    email = f"test_a_{uuid.uuid4().hex[:8]}@example.com"
+def _resolve_csd_sem5(http, token):
+    """Walk onboarding tree to resolve Osmania → MREC → CSD → Sem5 ids."""
+    h = auth_headers(token)
+    unis = http.get(f"{API}/onboarding/universities", headers=h, timeout=15).json()
+    ou = next(u for u in unis if u["code"] == "OU")
+    cols = http.get(f"{API}/onboarding/universities/{ou['id']}/colleges", headers=h, timeout=15).json()
+    mrec = next(c for c in cols if c["code"] == "MREC")
+    depts = http.get(f"{API}/onboarding/colleges/{mrec['id']}/departments", headers=h, timeout=15).json()
+    csd = next(d for d in depts if d["code"] == "CSD")
+    sems = http.get(f"{API}/onboarding/departments/{csd['id']}/semesters", headers=h, timeout=15).json()
+    sem5 = next(s for s in sems["semesters"] if s["number"] == 5)
+    return {"university_id": ou["id"], "college_id": mrec["id"], "department_id": csd["id"], "semester_id": sem5["id"]}
+
+
+def _register_and_onboard(http, prefix):
+    email = f"{prefix}_{uuid.uuid4().hex[:8]}@example.com"
     r = http.post(f"{API}/auth/register", json={
-        "email": email, "password": "Password123!", "name": "Student A"
+        "email": email, "password": "Password123!", "name": f"Student {prefix}"
     }, timeout=30)
     assert r.status_code == 201, r.text
     data = r.json()
-    return {"email": email, "password": "Password123!", "token": data["token"], "user": data["user"]}
+    token = data["token"]
+    reg_user = data["user"]  # snapshot BEFORE context set (used by no-default-context assertion)
+    ids = _resolve_csd_sem5(http, token)
+    r2 = http.put(f"{API}/me/context", headers=auth_headers(token), json=ids, timeout=15)
+    assert r2.status_code == 200, r2.text
+    return {"email": email, "password": "Password123!", "token": token, "user": reg_user, "ids": ids}
+
+
+@pytest.fixture(scope="session")
+def student_a(http):
+    return _register_and_onboard(http, "test_a")
 
 
 @pytest.fixture(scope="session")
 def student_b(http):
-    email = f"test_b_{uuid.uuid4().hex[:8]}@example.com"
-    r = http.post(f"{API}/auth/register", json={
-        "email": email, "password": "Password123!", "name": "Student B"
-    }, timeout=30)
-    assert r.status_code == 201, r.text
-    data = r.json()
-    return {"email": email, "password": "Password123!", "token": data["token"], "user": data["user"]}
+    return _register_and_onboard(http, "test_b")
 
 
 def auth_headers(token: str) -> dict:
@@ -63,13 +80,15 @@ def test_health(http):
 
 # ---------- auth ----------
 class TestAuth:
-    def test_register_returns_token_and_default_context(self, student_a):
+    def test_register_returns_token_and_no_default_context(self, student_a):
+        # P-003: register no longer auto-assigns context; user must complete onboarding.
         u = student_a["user"]
         assert "id" in u and u["email"] == student_a["email"]
-        assert u.get("name") == "Student A"
+        assert u.get("name") == "Student test_a"
+        assert u.get("context_complete") is False
         ctx = u.get("context") or {}
         for k in ("university_id", "college_id", "department_id", "program_id", "semester_id"):
-            assert ctx.get(k), f"missing default context field {k}"
+            assert ctx.get(k) in (None, ""), f"expected null default context field {k}, got {ctx.get(k)}"
         assert student_a["token"] and isinstance(student_a["token"], str)
 
     def test_me_with_token(self, http, student_a):
@@ -123,7 +142,7 @@ class TestAcademic:
         subjects = data.get("subjects", [])
         assert len(subjects) == 3, f"expected 3 seeded subjects, got {len(subjects)}: {[s['name'] for s in subjects]}"
         names = {s["name"] for s in subjects}
-        expected = {"Computing Foundations", "Data & Society", "Human-Centred Design"}
+        expected = {"Design Thinking Foundations", "Data Structures & Algorithms", "Human-Centred Interaction Design"}
         assert expected.issubset(names), f"missing seeded subject names; got {names}"
         # Each subject has ObjectId-shape id + units with topics
         for s in subjects:

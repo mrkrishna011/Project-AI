@@ -48,6 +48,14 @@ export const academicApi = {
   context: () => api.get("/academic/context").then((r) => r.data),
 };
 
+// --- Onboarding ---
+export const onboardingApi = {
+  universities: () => api.get("/onboarding/universities").then((r) => r.data),
+  colleges: (uniId) => api.get(`/onboarding/universities/${uniId}/colleges`).then((r) => r.data),
+  departments: (colId) => api.get(`/onboarding/colleges/${colId}/departments`).then((r) => r.data),
+  semesters: (deptId) => api.get(`/onboarding/departments/${deptId}/semesters`).then((r) => r.data),
+};
+
 // --- Tutor ---
 export const tutorApi = {
   start: (topic_id) => api.post("/tutor/sessions", { topic_id }).then((r) => r.data),
@@ -58,4 +66,5 @@ export const tutorApi = {
 // --- Continue Learning ---
 export const meApi = {
   continueLearning: () => api.get("/me/continue-learning").then((r) => r.data),
+  updateContext: (payload) => api.put("/me/context", payload).then((r) => r.data),
 };

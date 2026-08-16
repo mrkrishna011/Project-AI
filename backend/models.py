@@ -29,6 +29,7 @@ class Department(BaseDocument):
     college_id: PyObjectId
     name: str
     code: str
+    is_pilot: bool = False
     created_at: Optional[datetime] = None
 
 
@@ -139,6 +140,14 @@ class PublicUser(BaseModel):
     email: EmailStr
     name: str
     context: AcademicContext
+    context_complete: bool = False
+
+
+class ContextUpdateRequest(BaseModel):
+    university_id: str
+    college_id: str
+    department_id: str
+    semester_id: Optional[str] = None  # optional — non-pilot departments have no semester yet
 
 
 class AuthResponse(BaseModel):
