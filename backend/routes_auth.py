@@ -54,6 +54,7 @@ async def _to_public_user(db, user: User) -> PublicUser:
         id=str(user.id),
         email=user.email,
         name=user.name,
+        role=getattr(user, "role", "student"),
         context=user.context or AcademicContext(),
         context_complete=complete,
     )
@@ -68,6 +69,7 @@ async def register(payload: RegisterRequest):
         "email": email,
         "name": payload.name.strip(),
         "password_hash": hash_password(payload.password),
+        "role": "student",
         "context": AcademicContext().model_dump(),
         "created_at": utc_now_iso(),
     }

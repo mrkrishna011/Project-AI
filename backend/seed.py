@@ -1,19 +1,27 @@
-"""Idempotent seeding of the pilot academic hierarchy.
+"""Idempotent seeding of the pilot academic hierarchy + first-year subjects,
+subject source registry, and admin account.
 
-Pilot data — not official university content. Real ingestion is a later phase.
+Pilot data — not official university content. Real syllabus/paper ingestion
+happens in a later phase.
 """
 from __future__ import annotations
 
+import logging
+import os
+from typing import Optional
+
+import bcrypt
 from bson import ObjectId
 
 from db import get_db, utc_now_iso
 
+logger = logging.getLogger(__name__)
 
-# --- Pilot hierarchy definition ------------------------------------------
+
+# --- Pilot hierarchy ------------------------------------------------------
 
 UNIVERSITY = {"name": "Osmania University", "code": "OU", "country": "IN"}
-LEGACY_UNIVERSITY = {"name": "Pilot University", "code": "PU", "country": "IN"}  # kept for back-compat with earlier dev
-
+LEGACY_UNIVERSITY = {"name": "Pilot University", "code": "PU", "country": "IN"}
 COLLEGE = {"name": "Matrusri Engineering College", "code": "MREC",
            "website": "https://matrusri.edu.in/"}
 
@@ -28,84 +36,112 @@ DEPARTMENTS = [
     {"name": "Artificial Intelligence and Machine Learning", "code": "AIML", "is_pilot": False},
 ]
 
-# Under CSD → BTech program → 8 semesters
 CSD_PROGRAM = {"name": "B.Tech in Computer Science and Design", "code": "BTECH-CSD", "degree": "B.Tech"}
 
-# Illustrative demo curriculum for the pilot preview (NOT official syllabus).
-# Real ingestion from https://matrusri.edu.in/ arrives in the next phase.
-CSD_SEM5_SUBJECTS = [
-    {
-        "name": "Design Thinking Foundations",
-        "code": "CSD 501",
-        "description": "Explore empathy, problem framing, ideation, and prototyping habits used across product design.",
-        "color": "blue",
-        "units": [
-            {
-                "name": "Empathy & Problem Framing",
-                "order": 1,
-                "description": "Understand the people you're designing for and frame the right problem.",
-                "topics": [
-                    {"name": "Listening to users", "description": "Ask good questions and listen for what matters.",
-                     "importance": "core", "estimated_minutes": 25},
-                    {"name": "Problem decomposition", "description": "Break complex problems into smaller, workable pieces.",
-                     "importance": "core", "estimated_minutes": 30},
-                ],
-            },
-            {
-                "name": "Ideation & Prototyping",
-                "order": 2,
-                "description": "Move from insight to a small, testable idea quickly.",
-                "topics": [
-                    {"name": "Sketching to think", "description": "Use low-fidelity sketches to explore ideas fast.",
-                     "importance": "important", "estimated_minutes": 25},
-                ],
-            },
-        ],
-    },
-    {
-        "name": "Data Structures & Algorithms",
-        "code": "CSD 502",
-        "description": "Reason about arrays, lists, trees, and graphs; compare basic algorithm strategies.",
-        "color": "green",
-        "units": [
-            {
-                "name": "Linear Structures",
-                "order": 1,
-                "description": "Arrays, lists, stacks, queues — the everyday building blocks.",
-                "topics": [
-                    {"name": "Arrays and dynamic arrays", "description": "Growing lists in memory: cost, resizing, and traps.",
-                     "importance": "core", "estimated_minutes": 30},
-                    {"name": "Stacks and queues", "description": "LIFO and FIFO patterns and when they show up.",
-                     "importance": "important", "estimated_minutes": 25},
-                ],
-            },
-        ],
-    },
-    {
-        "name": "Human-Centred Interaction Design",
-        "code": "CSD 503",
-        "description": "Design usable, inclusive, and delightful digital interactions.",
-        "color": "amber",
-        "units": [
-            {
-                "name": "Interaction Basics",
-                "order": 1,
-                "description": "The vocabulary of interfaces and the principles that guide them.",
-                "topics": [
-                    {"name": "Feedback and affordance", "description": "How a good interface tells the user what it can do.",
-                     "importance": "core", "estimated_minutes": 20},
-                ],
-            },
-        ],
-    },
+# --- First-year subject layout ------------------------------------------
+# MVP scope: first-year engineering students only.
+# Typical Indian BTech Year-1 split; kept simple for the pilot.
+FIRST_YEAR_SUBJECTS = [
+    # Semester 1
+    {"semester_number": 1, "code": "MATH-I",   "name": "Mathematics-I",
+     "description": "Calculus, matrices, and differential equations for engineers.", "color": "blue"},
+    {"semester_number": 1, "code": "PHY",      "name": "Engineering Physics",
+     "description": "Waves, optics, quantum ideas, and electromagnetism for engineers.", "color": "amber"},
+    {"semester_number": 1, "code": "BEE",      "name": "Basic Electrical Engineering",
+     "description": "DC/AC circuits, electrical machines, and network theorems.", "color": "green"},
+    {"semester_number": 1, "code": "PPS-C",    "name": "Programming for Problem Solving using C",
+     "description": "Problem solving, algorithms, and programming in C.", "color": "sky"},
+    # Semester 2
+    {"semester_number": 2, "code": "MATH-II",  "name": "Mathematics-II",
+     "description": "Advanced calculus, linear algebra, and complex analysis for engineers.", "color": "blue"},
+    {"semester_number": 2, "code": "CHEM",     "name": "Engineering Chemistry",
+     "description": "Structure of matter, reactions, and industrial chemistry.", "color": "green"},
+    {"semester_number": 2, "code": "PPS-PY",   "name": "Programming for Problem Solving using Python",
+     "description": "Python programming, data structures, and problem solving.", "color": "sky"},
+    {"semester_number": 2, "code": "ENG",      "name": "English",
+     "description": "Communication, grammar, technical writing, and comprehension.", "color": "amber"},
 ]
+
+# --- Approved external source registry ---------------------------------
+# Per product spec: NPTEL / IIT / SWAYAM / CEC / OpenStax etc. — trusted educational sources.
+# These are supporting knowledge sources; they do NOT override official syllabus/PYQs.
+FIRST_YEAR_SUBJECT_SOURCES = {
+    "MATH-I": [
+        {"name": "NPTEL — Engineering Mathematics", "url": "https://nptel.ac.in/courses/111105123",
+         "provider": "NPTEL", "kind": "course", "trust_level": 2, "priority": "primary",
+         "use_for": ["Mathematical concepts", "Derivations", "Worked examples", "Formula explanations", "Tutor explanations"]},
+        {"name": "NPTEL — Advanced Engineering Mathematics", "url": "https://nptel.ac.in/courses/111105035",
+         "provider": "NPTEL", "kind": "course", "trust_level": 2, "priority": "secondary",
+         "use_for": ["Mathematical concepts", "Derivations", "Formula explanations"]},
+    ],
+    "MATH-II": [
+        {"name": "NPTEL — Engineering Mathematics", "url": "https://nptel.ac.in/courses/111105123",
+         "provider": "NPTEL", "kind": "course", "trust_level": 2, "priority": "primary",
+         "use_for": ["Mathematical concepts", "Derivations", "Worked examples", "Tutor explanations"]},
+        {"name": "SWAYAM — NPTEL Mathematics Courses", "url": "https://swayam.gov.in/explorer?category=Mathematics",
+         "provider": "SWAYAM", "kind": "course", "trust_level": 2, "priority": "secondary",
+         "use_for": ["Mathematical concepts", "Worked examples"]},
+    ],
+    "CHEM": [
+        {"name": "NPTEL — Engineering Chemistry (IIT)", "url": "https://nptel.ac.in/courses/104101021",
+         "provider": "NPTEL", "kind": "course", "trust_level": 2, "priority": "primary",
+         "use_for": ["Chemistry concepts", "Reactions", "Theory", "Explanations", "Concept relationships"]},
+        {"name": "OpenStax — Chemistry", "url": "https://openstax.org/details/books/chemistry-2e",
+         "provider": "OpenStax", "kind": "textbook", "trust_level": 2, "priority": "secondary",
+         "use_for": ["Chemistry concepts", "Reactions", "Explanations"]},
+    ],
+    "BEE": [
+        {"name": "NPTEL — Fundamentals of Electrical Engineering (IIT Kharagpur)",
+         "url": "https://nptel.ac.in/courses/108105053",
+         "provider": "IIT Kharagpur", "kind": "course", "trust_level": 2, "priority": "primary",
+         "use_for": ["Circuit concepts", "DC/AC concepts", "Electrical machines", "Electrical theory", "Worked explanations"]},
+        {"name": "SWAYAM — NPTEL Electrical Engineering", "url": "https://swayam.gov.in/explorer?category=Electrical%20Engineering",
+         "provider": "SWAYAM", "kind": "course", "trust_level": 2, "priority": "secondary",
+         "use_for": ["Circuit concepts", "Electrical theory"]},
+    ],
+    "PPS-C": [
+        {"name": "NPTEL — Problem Solving Through Programming in C (IIT Kharagpur)",
+         "url": "https://nptel.ac.in/courses/106105171",
+         "provider": "IIT Kharagpur", "kind": "course", "trust_level": 2, "priority": "primary",
+         "use_for": ["C concepts", "Algorithms", "Program flow", "Arrays", "Functions", "Pointers", "Recursion", "Structures", "Problem solving", "Code explanations"]},
+        {"name": "NPTEL — Introduction to Programming in C (IIT Kanpur)",
+         "url": "https://nptel.ac.in/courses/106104128",
+         "provider": "IIT Kanpur", "kind": "course", "trust_level": 2, "priority": "secondary",
+         "use_for": ["C concepts", "Program flow", "Code explanations"]},
+    ],
+    "PPS-PY": [
+        {"name": "NPTEL — Programming, Data Structures and Algorithms Using Python",
+         "url": "https://nptel.ac.in/courses/106106145",
+         "provider": "NPTEL", "kind": "course", "trust_level": 2, "priority": "primary",
+         "use_for": ["Python syntax", "Programming concepts", "Algorithms", "Data structures", "Problem solving", "Code explanations"]},
+        {"name": "SWAYAM — NPTEL Python Courses", "url": "https://swayam.gov.in/explorer?searchText=python",
+         "provider": "SWAYAM", "kind": "course", "trust_level": 2, "priority": "secondary",
+         "use_for": ["Python syntax", "Programming concepts"]},
+    ],
+    "PHY": [
+        {"name": "NPTEL — Engineering Physics I (IIT Roorkee)", "url": "https://nptel.ac.in/courses/115107095",
+         "provider": "IIT Roorkee", "kind": "course", "trust_level": 2, "priority": "primary",
+         "use_for": ["Physics theory", "Mathematical relationships", "Derivations", "Physical interpretation", "Concept explanations"]},
+        {"name": "NPTEL — Engineering Physics I (IIT Guwahati)", "url": "https://nptel.ac.in/courses/115103108",
+         "provider": "IIT Guwahati", "kind": "course", "trust_level": 2, "priority": "secondary",
+         "use_for": ["Physics theory", "Derivations", "Concept explanations"]},
+    ],
+    "ENG": [
+        {"name": "NPTEL — Technical English / Communication Skills",
+         "url": "https://nptel.ac.in/courses/109106094",
+         "provider": "NPTEL", "kind": "course", "trust_level": 2, "priority": "primary",
+         "use_for": ["Grammar", "Communication", "Technical writing", "Reading comprehension", "Vocabulary", "Writing skills"]},
+        {"name": "SWAYAM/CEC — English & Communication Resources",
+         "url": "https://swayam.gov.in/explorer?category=English%20Language",
+         "provider": "CEC/SWAYAM", "kind": "course", "trust_level": 2, "priority": "secondary",
+         "use_for": ["Grammar", "Communication concepts", "Vocabulary"]},
+    ],
+}
 
 
 # --- Helpers -------------------------------------------------------------
 
-
 async def _upsert(coll, key: dict, doc: dict) -> ObjectId:
-    """Insert if not exists (matched by key); otherwise merge missing fields. Returns _id."""
     existing = await coll.find_one(key)
     if existing:
         updates = {k: v for k, v in doc.items() if k not in existing and k != "_id"}
@@ -126,19 +162,59 @@ async def ensure_indexes():
     await db.programs.create_index([("department_id", 1), ("code", 1)], unique=True)
     await db.semesters.create_index([("program_id", 1), ("number", 1)], unique=True)
     await db.subjects.create_index("semester_id")
+    await db.subjects.create_index([("semester_id", 1), ("code", 1)], unique=True)
     await db.units.create_index("subject_id")
     await db.topics.create_index("unit_id")
     await db.topics.create_index("subject_id")
     await db.tutor_sessions.create_index("user_id")
     await db.tutor_messages.create_index("session_id")
     await db.continue_learning.create_index("user_id", unique=True)
+    await db.subject_sources.create_index("subject_id")
+    await db.subject_sources.create_index([("subject_id", 1), ("name", 1)], unique=True)
+
+
+async def seed_admin() -> Optional[str]:
+    """Seed the admin account from ADMIN_EMAIL / ADMIN_PASSWORD env. Never hardcoded."""
+    db = get_db()
+    email = os.environ.get("ADMIN_EMAIL", "").strip().lower()
+    password = os.environ.get("ADMIN_PASSWORD", "")
+    if not email or not password:
+        logger.info("Admin seed skipped — ADMIN_EMAIL / ADMIN_PASSWORD not set.")
+        return None
+
+    existing = await db.users.find_one({"email": email})
+    now = utc_now_iso()
+    password_hash = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+    if existing:
+        # Ensure role and password are aligned with current secrets. Keep it idempotent.
+        updates = {"role": "admin"}
+        # Only reset password if the current one no longer matches the env value.
+        current_hash = existing.get("password_hash", "")
+        try:
+            if not bcrypt.checkpw(password.encode("utf-8"), current_hash.encode("utf-8")):
+                updates["password_hash"] = password_hash
+        except (ValueError, TypeError):
+            updates["password_hash"] = password_hash
+        await db.users.update_one({"_id": existing["_id"]}, {"$set": updates})
+        return str(existing["_id"])
+
+    doc = {
+        "email": email,
+        "name": "UniMind Admin",
+        "password_hash": password_hash,
+        "role": "admin",
+        "context": {},
+        "created_at": now,
+    }
+    res = await db.users.insert_one(doc)
+    logger.info("Admin account created: %s", email)
+    return str(res.inserted_id)
 
 
 async def seed_pilot() -> dict:
-    """Seed Osmania University → Matrusri → 8 departments → BTech CSD → 8 semesters → Sem 5 subjects. Idempotent."""
+    """Osmania → Matrusri → 8 depts → BTech CSD → 8 semesters → first-year subjects + sources. Idempotent."""
     db = get_db()
 
-    # Keep the earlier "Pilot University" record alive so old dev accounts continue to work.
     await _upsert(db.universities, {"code": LEGACY_UNIVERSITY["code"]}, dict(LEGACY_UNIVERSITY))
 
     uni_id = await _upsert(db.universities, {"code": UNIVERSITY["code"]}, dict(UNIVERSITY))
@@ -147,7 +223,6 @@ async def seed_pilot() -> dict:
         {"university_id": uni_id, "code": COLLEGE["code"]},
         {"university_id": uni_id, **COLLEGE},
     )
-
     dept_ids: dict[str, ObjectId] = {}
     for d in DEPARTMENTS:
         dept_ids[d["code"]] = await _upsert(
@@ -171,49 +246,54 @@ async def seed_pilot() -> dict:
             {"program_id": prog_id, "name": f"Semester {n}", "number": n},
         )
 
-    # Attach the 3 demo subjects to CSD Semester 5.
-    sem5_id = semester_ids[5]
-    for subj in CSD_SEM5_SUBJECTS:
+    # First-year subjects (Semesters 1 & 2) — the MVP scope.
+    subject_ids: dict[str, ObjectId] = {}
+    for subj in FIRST_YEAR_SUBJECTS:
+        sem_id = semester_ids[subj["semester_number"]]
         subj_id = await _upsert(
             db.subjects,
-            {"semester_id": sem5_id, "code": subj["code"]},
+            {"semester_id": sem_id, "code": subj["code"]},
             {
-                "semester_id": sem5_id,
+                "semester_id": sem_id,
                 "name": subj["name"],
                 "code": subj["code"],
                 "description": subj["description"],
                 "color": subj["color"],
             },
         )
-        for unit in subj["units"]:
-            unit_id = await _upsert(
-                db.units,
-                {"subject_id": subj_id, "order": unit["order"]},
+        subject_ids[subj["code"]] = subj_id
+
+    # Subject source registry (external sources — Level 2/3, primary/secondary).
+    for code, sources in FIRST_YEAR_SUBJECT_SOURCES.items():
+        subj_id = subject_ids.get(code)
+        if not subj_id:
+            continue
+        for s in sources:
+            await _upsert(
+                db.subject_sources,
+                {"subject_id": subj_id, "name": s["name"]},
                 {
                     "subject_id": subj_id,
-                    "name": unit["name"],
-                    "order": unit["order"],
-                    "description": unit["description"],
+                    "name": s["name"],
+                    "url": s.get("url"),
+                    "provider": s.get("provider"),
+                    "kind": s.get("kind"),
+                    "trust_level": s.get("trust_level", 2),
+                    "priority": s.get("priority", "primary"),
+                    "use_for": s.get("use_for", []),
+                    "notes": s.get("notes"),
+                    "license": s.get("license"),
+                    "active": True,
                 },
             )
-            for topic in unit["topics"]:
-                await _upsert(
-                    db.topics,
-                    {"unit_id": unit_id, "name": topic["name"]},
-                    {
-                        "unit_id": unit_id,
-                        "subject_id": subj_id,
-                        "name": topic["name"],
-                        "description": topic["description"],
-                        "importance": topic["importance"],
-                        "estimated_minutes": topic["estimated_minutes"],
-                    },
-                )
+
+    admin_id = await seed_admin()
 
     return {
         "university_id": str(uni_id),
         "college_id": str(col_id),
         "csd_department_id": str(csd_id),
         "program_id": str(prog_id),
-        "sem5_id": str(sem5_id),
+        "subjects_seeded": list(subject_ids.keys()),
+        "admin_seeded": bool(admin_id),
     }

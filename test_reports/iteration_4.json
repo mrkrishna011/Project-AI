@@ -1,0 +1,33 @@
+{
+  "summary": "P-004 Subject-Specific Source Registry + admin role fully validated. Backend: 45/45 pytest tests pass (14 new P-004 + 31 P-003 regression). Admin login with env-based ADMIN_EMAIL/ADMIN_PASSWORD returns role='admin'. Admin routes are 403 for students / 401 for unauth. GET /api/admin/subjects returns all 8 first-year subjects (MATH-I, MATH-II, PHY, CHEM, BEE, PPS-C, PPS-PY, ENG) with semester+department metadata + the legacy CSD Sem-5 subjects. MATH-I public /api/academic/subjects/{id}/sources returns exactly 2 sources (NPTEL Engineering Mathematics primary L2, NPTEL Advanced Engineering Mathematics secondary L2), sorted primary→secondary, with url/provider/trust_level/priority/use_for. POST /api/admin/sources creates; duplicate returns 409; DELETE 204 then 404; PATCH ?active=false hides source from public endpoint. First-year subjects visible after CSD Sem 1 onboarding (MATH-I/PHY/BEE/PPS-C) and Sem 2 (MATH-II/CHEM/PPS-PY/ENG), each with zero units/topics as designed. Tutor regression on CSD Sem-5 topic passes (real LLM, 20s). Frontend E2E on mobile: register→onboard CSD Sem 1→/app/subjects shows all 4 codes→open Mathematics-I subject page renders both data-testid='subject-awaiting-syllabus' (Syllabus arriving with ingestion empty state) and data-testid='subject-sources' (Approved reference sources with L2 PRIMARY NPTEL). Admin credentials (Ki5!Rs1$Hn2&Va1#) exist only in /app/backend/.env — grep confirms no occurrence in /app/backend source, /app/frontend, or /app/memory.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_p004_admin_sources.py",
+    "/app/backend/tests/test_unimind_api.py",
+    "/app/backend/tests/test_onboarding_context.py",
+    "/app/test_reports/pytest/pytest_results.xml",
+    "/app/test_reports/pytest/p004_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "routes_admin.admin_list_sources sorts by ('priority', 1) which sorts strings alphabetically — 'primary' < 'secondary' so this works today, but a future 'tertiary'/enum value could break the ordering. Consider an explicit priority-rank projection for robustness.",
+    "routes_admin.admin_create_source relies on the unique index (subject_id+name) for the 409 path; the index is created in seed.ensure_indexes at startup — if a hot-reload skips seed, duplicate protection could regress. Not blocking.",
+    "seed.seed_admin idempotency correctly re-hashes password only on mismatch (uses bcrypt.checkpw). Good.",
+    "First-year subjects are seeded with zero units/topics on purpose — SubjectDetail correctly renders the awaiting-syllabus empty state and still shows the sources block. Consistent with product spec.",
+    "SYSTEM_PROMPT source-priority rules are present and injected into first-turn prompt when subject has approved sources (routes_tutor._build_topic_prompt). Note: current CSD Sem-5 demo subjects have no seeded sources, so the sources_block is empty on those tutor sessions — that is expected and does not affect quality."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_p004_admin_sources.py",
+    "/app/test_reports/pytest/pytest_results.xml",
+    "/app/test_reports/pytest/p004_results.xml",
+    "/app/test_reports/iteration_4.json"
+  ],
+  "success_rate": {"backend": "100% (45/45)", "frontend": "100% (all P-004 flows pass)"},
+  "test_credentials": "Admin: olympiadcampus011@gmail.com / Ki5!Rs1$Hn2&Va1# (from backend/.env — not in source). Fresh students registered per test run (test_p004_*, test_fy_*, fetest_*@example.com / Password123!).",
+  "seed_data_creation": "First-year subjects (8) + Subject Source Registry (16 sources across MATH-I/MATH-II/PHY/CHEM/BEE/PPS-C/PPS-PY/ENG) + admin account auto-seeded via seed_pilot / seed_admin (idempotent). MATH-I has 2 sources exactly as required.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Admin routes live under /api/admin/*. Admin creds only in /app/backend/.env (ADMIN_EMAIL/ADMIN_PASSWORD). require_admin dep raises 403 for non-admins. Public GET /api/academic/subjects/{id}/sources is bearer-only and returns active sources sorted primary→secondary. First-year subjects intentionally have no units/topics — tutor testing must continue to use CSD Sem-5 legacy subjects. Subject detail page has data-testids 'subject-awaiting-syllabus' and 'subject-sources' — reuse them for further UI tests.",
+  "rca of the issue": "N/A — no defects observed."
+}

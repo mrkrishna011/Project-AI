@@ -46,6 +46,7 @@ export const academicApi = {
   subject: (id) => api.get(`/academic/subjects/${id}`).then((r) => r.data),
   topic: (id) => api.get(`/academic/topics/${id}`).then((r) => r.data),
   context: () => api.get("/academic/context").then((r) => r.data),
+  subjectSources: (id) => api.get(`/academic/subjects/${id}/sources`).then((r) => r.data),
 };
 
 // --- Onboarding ---

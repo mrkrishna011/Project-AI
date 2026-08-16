@@ -106,6 +106,46 @@ class AcademicResource(BaseDocument):
     created_at: Optional[datetime] = None
 
 
+# --- Source Registry (external educational sources supporting the Tutor) ---
+# Trust levels (per product spec):
+#   1 = Primary Academic (official university syllabus / papers / regulations)
+#   2 = Trusted Educational (NPTEL / IIT / SWAYAM / CEC / OpenStax / gov institutional)
+#   3 = Trusted Educational Video (official NPTEL YouTube, IIT/IISc channels)
+#   4 = General Web (only when higher-priority sources are insufficient)
+SourceTrustLevel = Literal[1, 2, 3, 4]
+SourcePriority = Literal["primary", "secondary"]
+
+
+class SubjectSource(BaseDocument):
+    """A single approved external source assigned to a subject."""
+    subject_id: PyObjectId
+    name: str
+    url: Optional[str] = None
+    provider: Optional[str] = None            # NPTEL, IIT Kharagpur, SWAYAM, CEC, OpenStax, ...
+    kind: Optional[str] = None                # course, video, textbook, article, ...
+    trust_level: SourceTrustLevel = 2
+    priority: SourcePriority = "primary"
+    use_for: List[str] = Field(default_factory=list)   # e.g. ["Derivations", "Worked examples"]
+    notes: Optional[str] = None
+    license: Optional[str] = None
+    active: bool = True
+    created_at: Optional[datetime] = None
+    created_by: Optional[PyObjectId] = None
+
+
+class SubjectSourceCreate(BaseModel):
+    subject_id: str
+    name: str = Field(min_length=1, max_length=240)
+    url: Optional[str] = None
+    provider: Optional[str] = None
+    kind: Optional[str] = None
+    trust_level: SourceTrustLevel = 2
+    priority: SourcePriority = "primary"
+    use_for: List[str] = Field(default_factory=list)
+    notes: Optional[str] = None
+    license: Optional[str] = None
+
+
 # --- Users & auth ---------------------------------------------------------
 
 class AcademicContext(BaseModel):
@@ -120,6 +160,7 @@ class User(BaseDocument):
     email: EmailStr
     name: str
     password_hash: Optional[str] = None
+    role: Literal["student", "admin"] = "student"
     context: AcademicContext = Field(default_factory=AcademicContext)
     created_at: Optional[datetime] = None
 
@@ -139,6 +180,7 @@ class PublicUser(BaseModel):
     id: str
     email: EmailStr
     name: str
+    role: Literal["student", "admin"] = "student"
     context: AcademicContext
     context_complete: bool = False
 

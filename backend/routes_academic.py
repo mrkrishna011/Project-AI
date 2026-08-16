@@ -157,3 +157,33 @@ async def get_topic(topic_id: str, current: User = Depends(get_current_user)):
         "subject": {"id": str(subj["_id"]), "name": subj["name"], "code": subj["code"]} if subj else None,
         "unit": {"id": str(unit["_id"]), "name": unit["name"]} if unit else None,
     }
+
+
+@router.get("/subjects/{subject_id}/sources")
+async def list_subject_sources(subject_id: str, current: User = Depends(get_current_user)):
+    """Return approved external educational sources for a subject.
+
+    Trust levels: 1=Primary Academic, 2=Trusted Educational (NPTEL/IIT/SWAYAM/CEC/OpenStax),
+    3=Trusted Educational Video, 4=General Web. Only active sources are returned.
+    """
+    db = get_db()
+    sid = _oid(subject_id, "subject")
+    if not await db.subjects.find_one({"_id": sid}):
+        raise HTTPException(status_code=404, detail="Subject not found")
+    docs = await db.subject_sources.find({"subject_id": sid, "active": True}).sort([
+        ("priority", 1), ("trust_level", 1), ("name", 1),
+    ]).to_list(200)
+    return [
+        {
+            "id": str(d["_id"]),
+            "name": d.get("name"),
+            "url": d.get("url"),
+            "provider": d.get("provider"),
+            "kind": d.get("kind"),
+            "trust_level": d.get("trust_level", 2),
+            "priority": d.get("priority", "primary"),
+            "use_for": d.get("use_for", []),
+            "notes": d.get("notes"),
+        }
+        for d in docs
+    ]

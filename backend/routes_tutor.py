@@ -30,6 +30,13 @@ SYSTEM_PROMPT = (
     "- Invite the student to interrupt with a doubt at any time.\n"
     "- End your first message with one gentle check-in question.\n"
     "- Follow-up answers should stay tightly scoped to the student's doubt.\n"
+    "Source-priority rules (STRICT):\n"
+    "- LEVEL 1 (highest): official university syllabus / official papers / regulations — if provided in this conversation, treat as authoritative.\n"
+    "- LEVEL 2: trusted educational sources (NPTEL, IIT/IISc, SWAYAM, CEC, OpenStax). Any 'Approved sources' block below is Level 2.\n"
+    "- LEVEL 3: official educational video channels (NPTEL YouTube, IIT/IISc).\n"
+    "- LEVEL 4: general web — only when higher-priority sources are insufficient.\n"
+    "- You may reference approved sources by name/URL when suggesting further study, but you MUST synthesize the explanation in your own words — never copy or paraphrase long passages.\n"
+    "- If approved sources for this subject are listed below, prefer them when recommending follow-up material.\n"
     "Honesty rules:\n"
     "- Do NOT claim any information comes from a specific university's official syllabus, textbook, or previous "
     "question papers unless that source is explicitly provided in this conversation.\n"
@@ -39,7 +46,7 @@ SYSTEM_PROMPT = (
 )
 
 
-def _build_topic_prompt(context: dict, subject: dict, unit: dict, topic: dict) -> str:
+def _build_topic_prompt(context: dict, subject: dict, unit: dict, topic: dict, sources: list[dict] | None = None) -> str:
     ctx_parts = []
     for key in ("university", "college", "department", "program", "semester"):
         v = context.get(key) if context else None
@@ -47,12 +54,28 @@ def _build_topic_prompt(context: dict, subject: dict, unit: dict, topic: dict) -
             ctx_parts.append(f"- {key.title()}: {v['name']}")
     ctx_block = "\n".join(ctx_parts) if ctx_parts else "- (no specific university context set)"
 
+    sources_block = ""
+    if sources:
+        lines = []
+        for s in sources[:6]:
+            trust = s.get("trust_level", 2)
+            prov = s.get("provider") or "Educational"
+            name = s.get("name", "")
+            url = s.get("url", "")
+            lines.append(f"- [L{trust}] {prov}: {name}{f' ({url})' if url else ''}")
+        sources_block = (
+            "\n\nApproved sources for this subject (Level 2 trusted educational sources — you may "
+            "reference these by name/URL when suggesting further study, but synthesize the explanation in your own words):\n"
+            + "\n".join(lines)
+        )
+
     return (
         "Academic context (self-reported by the student):\n"
         f"{ctx_block}\n"
         f"- Subject: {subject['name']} ({subject.get('code','')})\n"
         f"- Unit: {unit['name']}\n"
-        f"- Topic: {topic['name']}\n\n"
+        f"- Topic: {topic['name']}\n"
+        f"{sources_block}\n\n"
         "Teach the topic above from scratch, in a way a motivated undergraduate student can follow "
         "in 3-4 minutes of reading. Include: (1) a plain-language definition, (2) why it matters, "
         "(3) 3-5 clear steps or key ideas, (4) one small concrete example, "
@@ -125,6 +148,11 @@ async def start_session(payload: StartTutorRequest, current: User = Depends(get_
 
     context = await _resolve_context(db, current)
 
+    # Load approved external sources for this subject (Level 2 by default).
+    source_docs = await db.subject_sources.find(
+        {"subject_id": subj["_id"], "active": True}
+    ).sort([("priority", 1), ("trust_level", 1)]).to_list(20)
+
     session_doc = {
         "user_id": ObjectId(current.id),
         "topic_id": tid,
@@ -137,7 +165,7 @@ async def start_session(payload: StartTutorRequest, current: User = Depends(get_
     res = await db.tutor_sessions.insert_one(session_doc)
     session_id = res.inserted_id
 
-    first_prompt = _build_topic_prompt(context, subj, unit, topic)
+    first_prompt = _build_topic_prompt(context, subj, unit, topic, source_docs)
     try:
         reply = await _run_llm(str(session_id), history=[], user_text=first_prompt)
     except HTTPException:

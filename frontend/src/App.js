@@ -483,11 +483,17 @@ function SubjectDetail() {
   const { subjectId } = useParams();
   const navigate = useNavigate();
   const [subject, setSubject] = useState(null);
+  const [sources, setSources] = useState(null);
   const [error, setError] = useState("");
 
   const load = useCallback(async () => {
     setError("");
-    try { setSubject(await academicApi.subject(subjectId)); }
+    try {
+      const s = await academicApi.subject(subjectId);
+      setSubject(s);
+      try { setSources(await academicApi.subjectSources(subjectId)); }
+      catch (_) { setSources([]); }
+    }
     catch (e) { setError(apiErrorMessage(e)); }
   }, [subjectId]);
   useEffect(() => { load(); }, [load]);
@@ -506,6 +512,13 @@ function SubjectDetail() {
       <div className="subject-mastery" data-testid="subject-mastery">
         <span>{subject.units.length} units · {totalTopics} topics</span>
       </div>
+      {totalTopics === 0 && (
+        <div className="empty-panel" data-testid="subject-awaiting-syllabus">
+          <CircleHelp size={22} />
+          <h2>Syllabus arriving with ingestion</h2>
+          <p>Official units, topics, and previous question papers for this subject will appear once ingested. In the meantime, use the trusted educational sources below for further study.</p>
+        </div>
+      )}
       <div className="units-list">
         {subject.units.map((unit, index) => (
           <section className="unit" key={unit.id} data-testid={`unit-${unit.id}`}>
@@ -527,6 +540,34 @@ function SubjectDetail() {
           </section>
         ))}
       </div>
+
+      {sources && sources.length > 0 && (
+        <section className="sources-block" data-testid="subject-sources">
+          <div className="section-title"><h2>Approved reference sources</h2></div>
+          <p className="sources-lead">
+            Trusted educational sources (NPTEL, IIT, SWAYAM, OpenStax, etc.). They support learning and the AI Tutor — they never override the official university syllabus or previous papers.
+          </p>
+          <ul className="sources-list">
+            {sources.map((s) => (
+              <li key={s.id} className={`source-item source-item--${s.priority}`} data-testid={`source-${s.id}`}>
+                <div className="source-item-meta">
+                  <span className="source-trust">L{s.trust_level}</span>
+                  <span className={`source-priority source-priority--${s.priority}`}>{s.priority}</span>
+                  {s.provider && <span className="source-provider">{s.provider}</span>}
+                </div>
+                {s.url ? (
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="source-link" data-testid={`source-link-${s.id}`}>{s.name}</a>
+                ) : (
+                  <strong>{s.name}</strong>
+                )}
+                {s.use_for && s.use_for.length > 0 && (
+                  <small className="source-use">{s.use_for.slice(0, 4).join(" · ")}</small>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }
@@ -538,12 +579,20 @@ function TopicDetail() {
   const { topicId } = useParams();
   const navigate = useNavigate();
   const [topic, setTopic] = useState(null);
+  const [sources, setSources] = useState(null);
   const [error, setError] = useState("");
   const [starting, setStarting] = useState(false);
 
   const load = useCallback(async () => {
     setError("");
-    try { setTopic(await academicApi.topic(topicId)); }
+    try {
+      const t = await academicApi.topic(topicId);
+      setTopic(t);
+      if (t?.subject?.id) {
+        try { setSources(await academicApi.subjectSources(t.subject.id)); }
+        catch (_) { setSources([]); }
+      }
+    }
     catch (e) { setError(apiErrorMessage(e)); }
   }, [topicId]);
   useEffect(() => { load(); }, [load]);
@@ -585,6 +634,37 @@ function TopicDetail() {
           Practice <Target size={16} />
         </Button>
       </div>
+
+      {sources && sources.length > 0 && (
+        <section className="sources-block" data-testid="topic-sources">
+          <div className="section-title"><h2>Approved reference sources</h2></div>
+          <p className="sources-lead">
+            Trusted educational sources for further study. UniMind AI may cite these when suggesting where to explore next.
+            They support learning but never override the official university syllabus or previous papers.
+          </p>
+          <ul className="sources-list">
+            {sources.map((s) => (
+              <li key={s.id} className={`source-item source-item--${s.priority}`} data-testid={`source-${s.id}`}>
+                <div className="source-item-meta">
+                  <span className="source-trust">L{s.trust_level}</span>
+                  <span className={`source-priority source-priority--${s.priority}`}>{s.priority}</span>
+                  {s.provider && <span className="source-provider">{s.provider}</span>}
+                </div>
+                {s.url ? (
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="source-link" data-testid={`source-link-${s.id}`}>
+                    {s.name}
+                  </a>
+                ) : (
+                  <strong>{s.name}</strong>
+                )}
+                {s.use_for && s.use_for.length > 0 && (
+                  <small className="source-use">{s.use_for.slice(0, 4).join(" · ")}</small>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }
@@ -836,12 +916,12 @@ function AiPaperPrediction() {
       <PageHeading
         eyebrow="AI Paper Prediction"
         title="Evidence-based next-paper predictions."
-        body="After your CSD previous question papers and syllabus are ingested, this module will surface topic frequency, unit weightage, question-type recurrence, difficulty trends and recency signals — and rank likely next-paper questions with a clear explanation of the supporting evidence. Every prediction is an AI recommendation based on historical evidence, never a guarantee of the actual future paper."
+        body="Predictions are grounded in the verified university syllabus and previous-year question papers. External educational sources (NPTEL, IIT, SWAYAM, OpenStax) support the AI Tutor's understanding, but they can never introduce an out-of-syllabus topic into a prediction."
       />
       <div className="coming-soon" data-testid="prediction-placeholder">
         <div className="coming-icon"><BarChartBig size={24} /></div>
         <h2>Waiting for verified syllabus &amp; previous papers</h2>
-        <p>The prediction engine is retrieval-first: it uses the verified Knowledge Engine (syllabus + previous-year papers). Once the CSD Sem-5 corpus is ingested, you'll see High / Medium / Low priority questions with the evidence trail behind each one.</p>
+        <p>Once the official CSD first-year syllabus and previous-year question papers are ingested, this module will surface topic frequency, unit weightage, question-type recurrence, difficulty trends and recency signals — then rank likely questions as High / Medium / Low priority, each with a clear evidence trail. Every prediction is an AI recommendation based on historical evidence, never a guarantee of the actual future paper.</p>
       </div>
     </div>
   );

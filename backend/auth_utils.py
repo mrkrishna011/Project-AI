@@ -93,5 +93,12 @@ def user_public(user: User) -> dict:
         "id": str(user.id),
         "email": user.email,
         "name": user.name,
+        "role": getattr(user, "role", "student"),
         "context": user.context.model_dump() if user.context else {},
     }
+
+
+async def require_admin(current: User = Depends(get_current_user)) -> User:
+    if getattr(current, "role", "student") != "admin":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Admin access required")
+    return current

@@ -18,6 +18,7 @@ from starlette.middleware.cors import CORSMiddleware  # noqa: E402
 
 from db import close_client, get_db  # noqa: E402
 from routes_academic import router as academic_router  # noqa: E402
+from routes_admin import router as admin_router  # noqa: E402
 from routes_auth import router as auth_router  # noqa: E402
 from routes_learning import router as learning_router  # noqa: E402
 from routes_onboarding import router as onboarding_router  # noqa: E402
@@ -48,6 +49,7 @@ api_router.include_router(academic_router)
 api_router.include_router(onboarding_router)
 api_router.include_router(tutor_router)
 api_router.include_router(learning_router)
+api_router.include_router(admin_router)
 
 app.include_router(api_router)
 

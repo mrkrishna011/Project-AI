@@ -170,3 +170,35 @@ Every entity has an ObjectId `_id` and points to its parent via a typed FK (`col
 
 ### Recommended next development step
 **Academic Data Ingestion phase**: upload CSD syllabus + Semester 5 previous question papers → OCR + extraction → map to Unit/Topic → replace the 3 demo subjects with real Sem 5 subjects → surface first real Exam Intelligence signals.
+
+---
+
+## P-004 — Subject-Specific Source Registry + Admin Role (2026-02-16)
+
+### What was implemented
+- **Source registry (Level 1-4 trust model)**: new `subject_sources` collection with `subject_id`, `name`, `url`, `provider`, `kind`, `trust_level (1-4)`, `priority (primary|secondary)`, `use_for[]`, `notes`, `license`, `active`. Unique index on `(subject_id, name)`.
+- **First-year MVP curriculum**: 8 subjects seeded under CSD Semesters 1 & 2 (MATH-I, MATH-II, PHY, CHEM, BEE, PPS-C, PPS-PY, ENG) — no fake units/topics (awaiting official ingestion). Each subject seeded with 1 primary + 1 secondary trusted source per the product spec (NPTEL / IIT Kharagpur / IIT Kanpur / IIT Roorkee / IIT Guwahati / SWAYAM / CEC / OpenStax).
+- **Admin role**: `User.role ∈ {student, admin}`. Admin idempotently seeded from `ADMIN_EMAIL` / `ADMIN_PASSWORD` env vars — password never appears in source, seed, frontend, or docs (verified via grep).
+- **Admin endpoints (require role='admin')**: `GET /api/admin/subjects`, `GET /api/admin/subjects/{id}/sources`, `POST /api/admin/sources`, `PATCH /api/admin/sources/{id}?active=…`, `DELETE /api/admin/sources/{id}`. Students get 403.
+- **Public sources endpoint**: `GET /api/academic/subjects/{id}/sources` returns only `active=true`, sorted primary→secondary→trust_level→name. Any authenticated user can read.
+- **Tutor prompt enforcement**: `SYSTEM_PROMPT` now enumerates Level 1-4 rules; the topic-start prompt includes the subject's approved sources with instructions to synthesize (never copy) and to prefer them when suggesting follow-up study.
+- **Frontend**: Subject screen shows an "Approved reference sources" block with trust-level pill + priority badge + provider + use-for tags. When a subject has no topics yet, an explicit "Syllabus arriving with ingestion" empty state renders alongside the sources. Topic screen also renders the same block. AI Paper Prediction placeholder copy updated to state the strict rule that external sources cannot introduce out-of-syllabus topics into predictions.
+
+### Genuinely functional
+- Admin auth + admin-only source CRUD.
+- Student read of approved sources per subject.
+- First-year subject browse (correctly empty of topics).
+- Tutor + Continue Learning regression (LLM working).
+
+### Still mocked / demo-only
+- No official CSD syllabus, units, topics, or previous-year question papers yet — Subject/Topic screens intentionally show the awaiting-syllabus state for first-year subjects.
+- No AI Paper Prediction analytics yet; placeholder screen only.
+- No admin UI in the frontend yet — admin operations run via API (curl / testing agent).
+
+### Verified
+- 45/45 pytest backend tests pass (14 new + 31 P-003 regression).
+- Frontend E2E: register → onboard CSD Sem 1 → subjects list (4) → open Mathematics-I → "Syllabus arriving with ingestion" empty state + Approved sources block with L2 PRIMARY NPTEL cards.
+- Security: admin password grep-clean outside `/app/backend/.env`.
+
+### Recommended next step
+Kick off the **Academic Data Ingestion phase** for one first-year subject (recommendation: **PPS-C** — smallest content surface, tightest verification loop): upload the official CSD Sem-1 PPS-C syllabus + 3+ years of PYQs, run OCR + question extraction, populate `units`, `topics`, `question_papers`, `questions`, `question_topic_map`. Only after ingestion do we build the analytics engine + Prediction bucketing + AI Paper Prediction UI wiring.
