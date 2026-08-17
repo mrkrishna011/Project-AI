@@ -1,0 +1,58 @@
+WOdsUTTUORIUPLUSO' MM M//:Sdyy
+
+Code,No. 2882/AICTE/M
+FACULTY OF ENGINEERING
+B.E. ll-Semester (AICTE) (Main & Backlog) Examination, November 2020
+
+Subiect : Mathematics - II
+Time : 2 Hours Max. Marks: 70
+
+Note: Answer Any five Questions from Part-A & Any Four Questions
+From Part-B.
+PART — A (5x4=20 Marks)
+1 Examine whether the vector (1, 2,), (3, 4), (3, 7) are linearly independent.
+-2 {f1,~-1, 2 are the eigen values of a 3 x 3 matrix A, find the ws
+matrix A? — 2A7 + I.
+Define exact differential equation. OS
+
+Find the singular solution of the Clairant's equation y + xy
+
+Find the complementary function of (D? + D + 1)?y =
+
+Solve x2%, 2%. ?
+
+a? dk
+7 Evaluate r(- +]. »
+
+8 State Rodrigue's formula and hence Py ).
+9 Find L{e* sint cost}
+
+10 Evaluate (224 using LeciGgenysiom
+e t
+
+a oa ff W
+
+— B (4x15=60 Marks)
+11 (a Test for consistefy ® nce solve the following system of equations.
+X,+2x,4+x,22, 3xNex,-2x,=1, 4x,-3x,-4,253, 2x, + 42,424, =4
+
+4 3 1 .
+i) Find ge Nyracisis equation of 4=|2 1 —2]| and hence find A’.
+
+la 2 14
+12 po Gan) + 2xy dk + (2x°y?- x" )dy = 0p
+(b) FiNfthe orthogonal trajectories of the family of parabolas y? = 2cx + c?.
+13 (a) Find the general solution of the differential equation
+ay ye cetany’,
+(b) Solve yrs 2y’ + 2y = e* cosx by the method of variation of parameters.
+
+dx
+
+14 (a) Evaluate f ; using Beta and Gamma functions.
+eo Vi-x
+(b) Show that P,, (0) = (nt Stn and P2ne1(0)=0.
+AGL, n
+
+https://www.osmaniaonline.com
+
+Woo sUTTUORTURUISO' MM AM//:Sd}Y

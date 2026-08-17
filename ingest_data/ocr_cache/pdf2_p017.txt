@@ -1,0 +1,51 @@
+| |
+Code No.: UrspSNOIMT g
+M 1©08-245-a50 -045-
+oe ATRUSRI ENGINEERING COLLEGE (Autonomous)
+MA “mester (Branch: CE, EEE, IT, MECH, CSE (DS), AIML) (Main) Examination, JULy 926 «
+TRICES AND ORDINARY DIFFERENTIAL EQUATIONS
+
+Time : 3 hours Max. Marks: 60
+Note: i) FIRST Question is compulsory and answer all questions from
+
+7 the remaining five questions. Each question carries 10 Marks.
+
+ii) Answers to each question must be written at one place only and in the same
+
+7 order as they occur in the question paper.
+
+iii) Missing data, if any, may suitably be assumed.
+
+i _| independent. - ; pane =a
+
+b) If 2,3,4 are the eigenvalues of a square matrix A. T.
+| the eigenvalue of adj(A).
+
+c) | Test whether the differential equation
+
+| (2xy + y”) dx + (x? + 2xy) dy = 0 is exact.
+
+| dd) i Find the particular integral of [eZ +1 y =
+e) Define unit step function.
+
+he following system of) (5)
+
+—2;x+3y+4z=1. :
+
+ollowing equations have a non- | (5) col; 3 |
+Ive them: 4x +2y+z+3w=0, | |
+0,2x+y+w=0. | |
+3 ae _ Sn a oa) am ! con 5 j
+Diagonalize the matrix A=/-2 6 2] by an Orthogonal | |
+0 2 7
+transformation, oo. tee fF
+= ree “(R)t—~S |
+“(b) State Cayley-Hamilton theorem. Verify the Cayley- (10) Co? | 3 |
+ey |
+| Hamilton theorem for the matrix A = E : | and hence | !
+
+“find A~? and A*.
+
+|
+
+Page 1 of 2

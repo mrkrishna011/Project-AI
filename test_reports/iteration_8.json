@@ -1,0 +1,22 @@
+{
+  "summary": "Verified fix for LLM candidate generation in /app/backend/prediction.py (line 195: .with_max_tokens(600) → .with_params(max_tokens=600)). Full P-006 regression: 18/18 PASS (previous iteration_7 had 17 PASS + 1 SKIP). Live curl against public REACT_APP_BACKEND_URL as firstyear@example.com on PPS-C subject with generate_candidates=true returned: HIGH unit → 3 candidate_questions (real LLM-generated exam questions e.g. 'Differentiate between a Compiler and an Interpreter with suitable examples.'), MEDIUM/LOW units → 0 candidates (as designed for bounded cost). No regressions detected across DeepQuestions, IngestIdempotency, PredictionSubjects, PredictionGenerate, PredictionRuns, EnrichedPapers, and AdminSummary test classes.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_p006_prediction.py",
+    "/app/test_reports/pytest/iteration_8_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "The broad except in _generate_candidate_questions_llm still silently swallows all LLM errors and returns []. Consider surfacing a diagnostic field (e.g. candidate_generation_status: 'llm_error' | 'ok' | 'no_key') so the UI can show 'AI candidates temporarily unavailable' vs 'intentionally empty for MEDIUM/LOW'. Not blocking; carried over from iteration_7 review.",
+    "prediction_runs collection still lacks a covering index on (user_id, created_at desc) — /api/prediction/runs currently sorts+filters with limit 20 which is fine at current scale but worth adding before scaling."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (18/18 passed)", "frontend": "not tested (per request)"},
+  "test_credentials": "Admin: ADMIN_EMAIL/ADMIN_PASSWORD from /app/backend/.env. Student: firstyear@example.com / Password123! (CSE-DS Sem 1).",
+  "seed_data_creation": "None — reused idempotent seeded pipeline (49 PYQ papers + 993 questions_v2). Tests create ephemeral TEST_p006_*@example.com accounts.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "P-006 backend fully green after LLM candidate-generation fix. .with_params(max_tokens=600) is the correct emergentintegrations LlmChat API. If future changes touch prediction.py, run `cd /app/backend && python -m pytest tests/test_p006_prediction.py -v -o addopts=` — should be 18/18 in ~4s.",
+  "rca of the issue": "Previous bug: /api/prediction/generate with generate_candidates=true always returned empty candidate_questions[] because prediction.py chained .with_max_tokens(600), a method not exposed by the installed emergentintegrations LlmChat class → AttributeError → caught by broad except → [] returned. Fix applied by main agent: replaced .with_max_tokens(600) with .with_params(max_tokens=600). Verified: HIGH-priority PPS-C unit now returns 3 well-formed candidate questions via live API call."
+}

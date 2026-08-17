@@ -1,0 +1,53 @@
+Ras
+Code No.: U25ESN02CS
+
+MATRUSRI ENGINEERING COLLEGE (Autonomeus)
+mester (Branch: CE, EEE, IT, Mech., CSE (DS), (AI&ML)) (Main)
+
+Examination, July 2026
+PROGRAMMING FOR PROBLEM SOLVING USING PYTHON
+
+BE II Se
+
+Time : 3 hours Max. Marks: 60
+
+Note: i) FIRST Question is compulsory and answer all questions from
+= the remaining five questions. Each question carries 10 Marks.
+ii) Missing data, if any, may suitably be assumed. _
+
+“QNo. | a
+cL a) Define Variable and Identifier i in Gee _ 7 _
+
+_©)__ What is a module in Python?
+d) | Whatisanested list? _
+e) | What is a NumPy array? _
+
+——
+
+2 | (a) _ Explain logical and membership operators with amples. ia L2
+'(b) | Demonstrate if-else. st atement with syntax and z _ 12
+L _ (OR) :
+_ (c) “Miustrate while Ic loop with syntax and example. : J 2 L3
+(d) Explain the break, continue statements with & amples. 1 12 i
+3 @ G2 | 12
+'() 6) 2 13
+: (5) | 2 L3
+r@®.2.
+6) 3: 23
+(5) | 3} L2
+iring methods and functions. . = OP 3 2
+hon program to perform various string operations. an a 6). 3) D3
+ms 4 ), filter(), and ‘reduce() functions. _ “4 G) 4: 22
+0) “sea and count) ) methods of tuples. 6). 40 Sry
+_ ———— ———-—- ———~—-— ~—-- os ee eer
+a ~(OR)
+(c) ~ Explain : mathematical : set “operations in in Python. ; | (5) | 4 12
+(d) ‘Build : a 4 python program f for dictionary ¢ creation | and accessing 3 values. OL. 4 13
+es mies Tea
+6 (4) “Explain types nd view with an exam 5 7 re
+—— difference b between. copy : ‘an apl e. ge Oy 5
+(b) __ Explain the ch io: kare ieee eee) sl
+das. NE ans sree !
+——_ 5 read | CSV fi files using Pandas, 0 GS) 5S
+(c) “Explain ho’ ial ror d ‘histogram V with an n example plot. Les ~ 12 |
+(d) ~ Explain! par chart an see ee ES |

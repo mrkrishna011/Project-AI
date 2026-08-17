@@ -1,0 +1,58 @@
+. Code No. 1
+FACULTY OF ENGINEERING SISS/IAICTE
+B.E. l-Semester (AICTE) (New) (Main) Examination, July 2024
+Subject: Engineering Physics
+ne: 2 hours Max. Marks: 70
+ite: (i) First question is compulsory and answer any three questions from the
+remaining six questions.
+(ii) Answer to each question must be written at one place only and in the
+
+same order as they occur in the question paper.
+(iii) Missing data, if any, may suitably assumed.
+
+Answer any four questions from the following: (4x4=16 Marks)
+(a) Define the term of ‘Space lattice’ and Unit cell. -
+
+(b), What are the applications of Hall effect?
+
+(c) Define ionic polarization of a dielectric material.’
+
+(d) State the relationship between D, E, P
+
+(e). Give few applications of Super conductors.
+
+(f) What are the applications of Lasers?
+
+(g). Define Numerical Aperture.
+
+(3x18=54 Marks)
+2 = (a) Classify Crystal Imperfections
+
+a £
+(b) Obtain an expression for concentration of Sch
+
+ottky defects in the case of ionic crystals.
+
+3 (a) What are salient features of Kronig — Penney model?
+
+(b) Explain the formation of allowed“and forbidden energy bands based on Kronig-Penney
+model.
+f 4
+(a) Deduce an expression for'Electronic Polarizability.
+
+(b) Describe the experimental determination of dielectric constant of dielectric material
+by Schering Bridge method
+
+5 (a) Give the basic faws of Electricity and Magnetism
+(b) Deduce Maxwell's Equations in differential form.
+
+iy Nd
+6 (a) ‘e an;account of Weiss Molecular field theory of Ferro Magnetism
+(b) Explai ‘Type-| and Type-ll super conductors
+
+7 (a) Explain construction and working of Ruby Laser.
+(b) Discuss the Fibre drawing process (double crucible method).
+
+wares
+
+https://www.osmaniaonline.com

@@ -1,0 +1,41 @@
+Code No. D-2333/N/BL/AICTE
+
+FACULTY OF ENGINEEERING
+B.E. I - Semester (AICTE) (Main & Backlog) New) Examination,
+September/ October - 2022
+
+Subject : MATHEMATICS-II
+
+Time : 3 Hours Max. Marks: 70
+
+Note: (i) First question is compulsory and answer any four questions from the
+remaining six questions. Each Questions carries 14 Marks.
+(ii) Answer to each question must be written at one place only and in the same
+order as they occur in the question paper.
+(iii) Missing data, if any, may be Suitably assumed.
+
+1. (a) If 4 is an eigenvalue of a non-singular matrix 4, show that lal is an eigenvalue of
+A
+
+Adj 4.
+(b) Obtain the general solution of the differential equation y=. +e"
+(€) Find the second order differential equation for'which e‘,e~* are solutions.
+(d) Prove that erf(x)+erfc(x) = 7.
+\ (e) Find Ly (cost~sin1) ‘|. =
+\f) Find the matrix of the quadratic fotm Q=2(x? +x +9").
+
+(g) Find a particular integral of y"+2y'+)=sinx,
+
+2. (a) Show that the system of equations x-3y~8-+10= 0, 3x+ y-4z=0
+2x+5y+6z-13=0 is consistent and solve the same
+
+2 1 #1
+b) Verify. Cayley-Hamilton theorem for 4=|-) 2 -|
+1 -l 2
+
+3. Ya) Find the general solution of (x + ) dx ~xy*dy =0,
+
+(b) Solve the differential equation xy (1+ x» 2 =}
+ae vie
+
+https://www.osmaniaonline.com

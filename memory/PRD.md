@@ -273,3 +273,49 @@ Kick off the **Academic Data Ingestion phase** for one first-year subject (recom
 ### Recommended next development step
 Build the **AI Paper Prediction backend** on top of the ingested data: (1) topic frequency counts by subject × regime, (2) unit weightage scoring, (3) High/Medium/Low bucketing with an evidence trail per prediction — then surface via a new `/api/prediction/{subject_id}` endpoint and wire the existing UI placeholder.
 
+
+---
+
+## P-006 — Deep Question Ingestion + Prediction Engine + Papers Browser + Admin MVP (2026-02-17)
+
+### What was implemented
+- **Hybrid deep PYQ extraction** (`/app/backend/scripts/extract_questions.py`):
+  - Tesseract OCR per page (with disk cache in `/app/ingest_data/ocr_cache/`).
+  - Regex parser detects main questions (1., 2., ...) + sub-parts (a-g).
+  - LLM fallback (Emergent LLM Key + `openai/gpt-5.4` via LiteLLM) when regex yields <60% of the expected count. Cost bounded: ~1 LLM call per weakly-parsed paper.
+  - Idempotent: incremental save to `/app/ingest_data/questions_pdf{1,2}.json`; already-extracted papers are skipped.
+- **993 questions** persisted into `questions_v2` MongoDB collection (from 49 PYQ papers × 8 subjects) via `ingest.store_questions_from_json`. Keyword-based unit mapping assigns ~50% to a unit (`AI_SUGGESTED`), the rest tagged `UNMAPPED` for admin review.
+- **Prediction engine (`/app/backend/prediction.py`)**: regime-aware scorer:
+  - `freq (0.45) + recency (0.25, halflife=3y) + regime (0.20) + syllabus (0.10)`
+  - Default regime weights: Matrusri Autonomous **0.70**, OU-affiliated **0.30**.
+  - HIGH = top 30% by score, MEDIUM = next 40%, LOW = remainder.
+  - Every ranking carries an evidence trail (mapped question count, contributing paper ids/years, OU vs Autonomous split).
+  - LLM candidate question generation (2-3 exam-style Qs per HIGH unit) grounded in unit syllabus + historical patterns. Bug fix: `.with_max_tokens` was replaced by `.with_params(max_tokens=…)`.
+- **Prediction API (`/app/backend/routes_prediction.py`)**:
+  - `GET  /api/prediction/subjects` — subjects for the current student's context with paper/question counts + ready flag.
+  - `POST /api/prediction/generate` — persists a `prediction_runs` doc scoped to `user_id`.
+  - `GET  /api/prediction/runs` — student-scoped history (max 20).
+- **Enriched `/api/academic/subjects/{id}/papers`** — now returns `regime_evidence`, `semester`, `subject_name_printed`, `course_code_printed`.
+- **Frontend Predict page** (`/app/prediction`) — full wire-up: subject picker, run button, HIGH/MEDIUM/LOW ranked cards with score %, evidence trail, component breakdown, and AI candidate questions per HIGH unit.
+- **Frontend Previous Papers page** (`/app/previous-papers`) — filterable browser: subject × regime × year, with paper cards showing regime tag, full metadata, and verbatim regime evidence.
+- **Admin Dashboard MVP** (`/admin`) — top-level admin-only route with 3 tabs:
+  - Papers: filterable table (subject × regime) with summary tiles.
+  - Academic Structure: subject → semester → department listing.
+  - Ingestion: one-click idempotent PYQ ingestion trigger with created/skipped/needs-review/anomaly counters.
+- **RequireAuth**: admins now bypass the onboarding gate (they administrate; they don't consume student context).
+- **RootGate**: admin logins route to `/admin` (students continue to `/app`).
+- **Startup**: `store_questions_from_json` runs for both PDFs on every boot — idempotent (skips existing).
+
+### Verified
+- **iteration_7 → iteration_8**: 18/18 backend tests PASS (100%). Full contract validated: deep questions_v2 count, prediction subjects, prediction generate (rankings + evidence + candidates), prediction runs, enriched papers, admin summary, and full regression of P-005.
+- **iteration_9**: Frontend 95% — 3 minor issues fixed post-report:
+  1. Admin login no longer routes through onboarding.
+  2. Ingest tab shows inline result panel (created/skipped/needs-review/anomalies) in addition to toast.
+  3. `<code>` block on Ingest tab renders literal path (no HTML entities).
+
+### Still deferred (per user directive)
+- Full text OCR extraction for the remaining ~300 questions (some pages had heavy OCR noise / handwritten diagrams).
+- Student file upload capability (`StudentUpload` schema exists).
+- Tutor interrupt/resume state machine, TTS.
+- Full vector RAG (embeddings + chroma) for AI Tutor.
+- Year-2/3/4 content.

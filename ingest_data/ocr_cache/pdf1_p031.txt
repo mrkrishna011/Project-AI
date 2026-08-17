@@ -1,0 +1,56 @@
+Code No: E-S601/N/AICTE
+
+FACULTY OF ENGINEERING
+B.E. | Semester (AICTE) (Main & Backlog) (New) Examination, February/ March 2023
+
+; Subject: Mathematics- |
+Time: 3 Hours Max. Marks: 70
+
+Note: (|) First question Is compulsory and answer any four questions from the
+remaining six questions. Each,questions carries 14 Marks.
+(ll) Answer to each question must be written at one place only and In the same
+order as they occur In the question paper.
+(ill) Missing data, If any, may be sultably assumed.
+
+1) ayDefine a sequence with an example. ~“
+of Find the envelope of a family of curves y = cx +5, where c is a parameter,
+
+2
+off x3 + y? — 3xy = 0, then find sh.
+‘ 1 x? y
+dyEvaluate | e*dydx. =
+0 0
+
+efProve that V(logr) == , where # = xi+yj+zk andr.=|?\.
+
+; 1]
+Discuss the applicability of Rolle’s theorem for f(x) = tanx in [0,1].
+gyShow that F = yzt + zxj + xyk is solenoidal.
+
+o
+2. a) Examine the convergence of the series > —
+
+nel 2 +3" ,
+
+b) Prove that the series }(—1)" —= , X &€ Ris absolutely convergent.
+
+3. a) State and prove Lagrange’s mean value theorem.
+b) Find the centre of circle of curvature of the curve xy = 1 at (1,1).
+
+x?—y?
+(@oiscuss the continuity of the function f(x,y) = {x?+4y?’ (x.y) # (0.0) at the point
+0, (x,y) = (0,0) a
+(0,0).
+b) Using Lagrange’s method of multipliers, find the maximum distance of the point
+(3,4,12) from the sphere x? + y? +z? =1.
+
+2,2
+a Evaluate ff - 2 3 dxdy over the annular region enclosed between the circles
+R* ty
+
+x?4y2=1 and x?+y? =4 by changing to polar coordinates. 9
+lx x+y
+b) Evaluate J J fer *de dy de.
+00 0
+
+https://www.osmaniaonline.com

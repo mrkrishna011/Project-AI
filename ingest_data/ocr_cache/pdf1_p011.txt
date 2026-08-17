@@ -1,0 +1,42 @@
+, Code No. E-S604/N/AICTE
+
+; d Phase Voltage in a 3- Star connection
+ive the relation between Line an .
+.. to) ror the given RLC Circuit find (1) Current (2) Impedance (3) Power Factor
+
+(4) Voltages across
+gach element (5) Power dissipated (6) Draw the vector diagram
+
+|
+S/F!
+
+Cc:
++ emi
+
+Vs =100sIn(wt) f 50 Hz
+
+"A (a) Explain the Operation of a 3-@ Induction motor.
+(b) A 20 kVA, 1-9, 50 Hz, 2200/200 V transformer
+OC test: 2200 V, Wattmeter Reading is 220 W
+SC test: Wattmeter Reading is 240 W.
+Calculate the efficiency at full load and half full load at p.f. 0.8 lagging?
+S214%lo V6 -OA04
+5. (a) Explain the operation of capacitor start and run motor,
+(b) A 4 Pole,250 V DC Shunt generator has Iron & mechanical losses of 500 w. If a load of 20 A
+is connected then find the EMF and efficiency of the generator if Ra & Rsnare 0.10hm &
+250 Ohm respectively. (Sketch relevant Figures)
+
+gave the following test results:
+
+6. (a) Explain the working of MCB with neat sketch.
+(b) What is the necessity of Earthing? Explain any one with neat sketch.
+
+7 (a) In a house, 5 No of Tube light of 40 W each and 3 No of fans of 150 W each are used for 20
+Hours/day. Find the Power consumption per (1) day (2) Month and (3) Calculate the power
+
+bill for a Month if unit rate is Rs.5/-
+(b) Draw and discuss the Power triangle
+
+whatnnw
+
+https://www.osmaniaonline.com

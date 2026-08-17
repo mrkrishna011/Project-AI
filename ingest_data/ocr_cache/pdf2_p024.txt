@@ -1,0 +1,58 @@
+Code No.: U25BSN01PH
+
+MATRUSRI ENGINEERING COLLEGE (Autonomous)
+B.E II Semester (Branch: CE,EEE,IT,MECH,CSE(DS),CSE(AIML) &CSIT) (Main)
+
+Examination, JULY 2026
+
+ENGINEERING PHYSICS
+
+Time : 3 hours Max. Marks: 60
+Note: i) FIRST Question is compulsory and answer all questions from
+the remaining five questions. Each question carries 10 Marks.
+
+ii) Missing data, if any, may suitably be assumed.
+
+Marks CO
+
+Q.No. Br
+1. a) What is the principle involved in LED? (2) 1 2
+b) Define (i) population inversion (ii) pumping (2) 3 J
+c) Show hysteresis curve of ferromagnetic materials (2) 2 2
+d) Give the expression of de Broglie’s wavelength (2) 4 1
+e) What is quantum confinement? (2) 5 1
+2 (a) Obtain an expression for electron concentration in intrinsic semiconductors. (7) 1 3
+(b) Distinguish intrinsic semiconductors & extrinsic semiconductors. (3) 1
+(OR)
+(c) What is Hall effect? Derive an expression for Hall coefficient (A~1 3
+(d) Mention the applications of Hall effect G3) 1 1
+3 (a) What is dielectric polarization? Discuss different dielectric polarization (5) 2 3
+“ mechanisms :
+(b) Compare ferroelectricity and piezoelectricity? (5) 2 2
+(OR)
+(c) Classify magnetic materials (7) 2 3
+(d) Mention the applications of superconductors 3) 2 1
+4 (a) How does population inversion achieved in He- Ne laser? (7) 3 #1
+b) Distinguish between spontaneous and stimulated emissions. G3) 3 3
+(OR)
+(c) Derive the expressions for numerical aperture and acceptance angle of an (7) 3 3
+optical fiber.
+(d) Categorize optical fibers based on refractive index profile GB) 3 3
+5 (a) Discuss a particle in a one-dimensional potential box. Obtain the energy 7) 4 4
+values and wave functions.
+(b) Explain the physical significance of the wave function in quantum mechanics (3) 4 2
+(OR)
+(c) Derive Schrédinger’s time-dependent wave equation. (1) 4 3
+(d) State and explain the No-Cloning theorem qualitatively. 3) 4 2
+6 (a) Explain the ball milling method used in the top-down approach of (5) 5 2
+nanomaterial fabrication
+(b) Explain surface-to-volume ratio in nanomaterials. 6) 5 2
+(OR)
+(c) Differentiate between SEM and TEM. (5) 5 3
+(d) Briefly describe X-ray Photoelectron Spectroscopy (XPS) and its use in (5) 5 2
+
+material characterization
+
+KKRKKK
+
+Dace 1 nf4

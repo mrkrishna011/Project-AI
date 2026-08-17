@@ -1,0 +1,49 @@
+Code No. 15265/AICTE
+
+FACULTY OF ENGINEERING
+BE. l- Semester (AICTE) (Main) Examination, October 2021
+
+Subject: Mathematics - Il
+Max. Marks: 70
+
+Time: 2 Hours
+First Question Is compulsory and answer any three questions from
+
+Note: )
+the remaining six questions.
+li) Answers to each question must be written at one place only and in
+the same order as they occur In the question paper.
+iii) Missing data, If any, may suitably be assumed.
+Answer any four questions from the following. M416 Marks)
+ri 2 |
+2 3 4
+1 a Find the rank of the matu4- ' 5
+|g 13 14
+
+b&b Solve 42 +o bix = edly
+c Sonve(p' +9) =sin3x
+
+cd Evaluate Je “Q-e°) dx in terms (ve) function
+.
+
+e Find Ly’e’ +8in’? s}.
+rear | we
+
+g Evaluate saan Ne 6P(x)as @ polynomial of x.
+, (3x18=54 Marks)
+11 -4 -7
+2 (a) values and eigen vectors of the matrix 4=] 7 -2 —5]-.
+a 10 -4 —6
+o Re the quadratic form 8x) +73 + 3x} +12,x, + 4x,x, —8x,x, into Ganon!
+
+3 (a) Solve p(x + ykte — x’ dy = 0.
+(>) Solve »(2xy + Idx + xf1 + 2xy~2’y’ by = 0.
+
+4 (a) Solve y+ 4y = xcosx.
+(b) Solve »’ +2)’ + » =e’ bg x by the method of vanation of parameters.
+
+5 (a) Find the power series solution of the differential equation »’ + 2n/ + y«0 about
+the onigin.
+2.
+
+https://www.osmaniaonline.com

@@ -1,0 +1,2835 @@
+{
+  "source_pdf": "DCVC,BEE,PPS-C, CHEMISTRY.pdf",
+  "papers": [
+    {
+      "paper_index": 0,
+      "subject_code": "PPS-C",
+      "subject_full_name_as_printed": "Programming for Problem Solving",
+      "course_code_as_printed": "E-5618/N/BL/AICTE",
+      "year": 2023,
+      "month": "September/October",
+      "exam_session": "Main & Backlog",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 3,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "FACULTY OF ENGINEERING (Osmania University)",
+      "source_page_start": 1,
+      "source_page_end": 1,
+      "question_count": 23,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "Differentiate Compiler and Interpreter"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "What is the use of break statement?"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Write an Algorithm to perform Linear Search"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "What is recursion?"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "What is pointer to pointer?"
+        },
+        {
+          "question_number": "1f",
+          "part": "f",
+          "text": "Write a for loop to print 30, 27, 24, ......3"
+        },
+        {
+          "question_number": "1g",
+          "part": "g",
+          "text": "Illustrate the difference between = and =="
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Draw and explain in detail various components of the computer"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Draw the flowchart to find roots of the Quadratic Equation"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Write in detail if, if-else, switch syntax and example"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Explain the following string handling functions strcpy(), strlen() and strcat()"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Sort the numbers using Selection sort: 12, 23, 56, 48, 21, 33, 10"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "How is call by value different from call by address"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Explain structures. Demonstrate with Student example"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Write a function to print Fibonacci series"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "What is linked list. Draw and represent it"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "Write a program to read from one file and write to another file"
+        },
+        {
+          "question_number": "7a",
+          "part": "a",
+          "text": "Explain in detail Arithmetic, Relational and Logical Operator"
+        },
+        {
+          "question_number": "7b",
+          "part": "b",
+          "text": "Write a program to read and print a matrix"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 1,
+      "subject_code": "PPS-C",
+      "subject_full_name_as_printed": "Programming for Problem Solving",
+      "course_code_as_printed": "15161/AICTE",
+      "year": 2021,
+      "month": "July",
+      "exam_session": "Main",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": 2,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "FACULTY OF ENGINEERING",
+      "source_page_start": 2,
+      "source_page_end": 2,
+      "question_count": 21,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "Differentiate compiler and interpreter"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "What is self-referential structure? Give example"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "What is a file? What are file operations?"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "In what way does an array differ from an ordinary variable?"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "Write the algorithm for linear search"
+        },
+        {
+          "question_number": "1f",
+          "part": "f",
+          "text": "Define string. List any four string manipulation functions"
+        },
+        {
+          "question_number": "1g",
+          "part": "g",
+          "text": "Write a function to find the sum of digits of a given number"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Draw a flowchart to find the root of a quadratic equation"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Explain about computer components in detail"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Explain different ways of passing arguments to function with example"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Write a C program to add the prime numbers of a certain range (0 to 10)"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Explain how arrays are passed to a function with an example"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "Write a program to find the second maximum in an array using function"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "How is a structure data type different from an array? Explain with an example"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Write a program to display the prime numbers in a Fibonacci series using recursion"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Why pointers should have data types when their size is always 4 bytes (in a 32-bit machine), irrespective of the variable they are pointing to?"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "Write a program to copy contents from one existing file into another file"
+        },
+        {
+          "question_number": "7a",
+          "part": "a",
+          "text": "Write short notes on call by reference"
+        },
+        {
+          "question_number": "7b",
+          "part": "b",
+          "text": "Explain linear search algorithm with suitable example"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 2,
+      "subject_code": "PPS-C",
+      "subject_full_name_as_printed": "Computer Programming & Problem Solving",
+      "course_code_as_printed": "2502/CBCS/BL",
+      "year": 2020,
+      "month": "October",
+      "exam_session": "Backlog",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": 2,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "FACULTY OF ENGINEERING",
+      "source_page_start": 3,
+      "source_page_end": 3,
+      "question_count": 27,
+      "questions": [
+        {
+          "question_number": "1",
+          "part": null,
+          "text": "Convert 110110.11 to Decimal system"
+        },
+        {
+          "question_number": "2",
+          "part": null,
+          "text": "What are variables and constants? Give examples"
+        },
+        {
+          "question_number": "3",
+          "part": null,
+          "text": "Define Bitwise operators and give example"
+        },
+        {
+          "question_number": "4",
+          "part": null,
+          "text": "Wnite a program to find factorial of a given number"
+        },
+        {
+          "question_number": "5",
+          "part": null,
+          "text": "What are pre-processors? Give examples"
+        },
+        {
+          "question_number": "6",
+          "part": null,
+          "text": "Define an array. Write its applications"
+        },
+        {
+          "question_number": "7",
+          "part": null,
+          "text": "Write a program to add two matrices of 2 x 2 order"
+        },
+        {
+          "question_number": "8",
+          "part": null,
+          "text": "What is a pointer? Write its applications"
+        },
+        {
+          "question_number": "9",
+          "part": null,
+          "text": "What do you mean by a Union? Give example"
+        },
+        {
+          "question_number": "10b",
+          "part": "b",
+          "text": "Discuss about type conversions with suitable exainple"
+        },
+        {
+          "question_number": "12a",
+          "part": "a",
+          "text": "Write a program to find the sum offirst an natural numbers using for-loop"
+        },
+        {
+          "question_number": "12b",
+          "part": "b",
+          "text": "Write a program to find reverse\u2018of.a given number using while loop"
+        },
+        {
+          "question_number": "13a",
+          "part": "a",
+          "text": "What is two dimensional aifay? Write a program to multiply two 2x2 matrices"
+        },
+        {
+          "question_number": "13b",
+          "part": "b",
+          "text": "Explain about Bubble with,example"
+        },
+        {
+          "question_number": "14a",
+          "part": "a",
+          "text": "What are Lvalue and Rvalue? Explain about pointers to void"
+        },
+        {
+          "question_number": "14b",
+          "part": "b",
+          "text": "Give the outling of stng manipulations functions"
+        },
+        {
+          "question_number": "14a",
+          "part": "a",
+          "text": "Structu ) Typedef statement"
+        },
+        {
+          "question_number": "16a",
+          "part": "a",
+          "text": "Differentiate between call-by-value and call-by-reference with example"
+        },
+        {
+          "question_number": "16b",
+          "part": "b",
+          "text": "What are storage classes? Explain"
+        },
+        {
+          "question_number": "17a",
+          "part": "a",
+          "text": "Files handling operations inC"
+        },
+        {
+          "question_number": "17b",
+          "part": "b",
+          "text": "Writ a program to convert the given number into binary form. eaeereteenee  WOO sUTTUORTURLUSO' MMM //:Sd}Y"
+        }
+      ],
+      "extraction_method": "regex"
+    },
+    {
+      "paper_index": 3,
+      "subject_code": "PPS-C",
+      "subject_full_name_as_printed": "Programming for Problem Solving",
+      "course_code_as_printed": "2959/M",
+      "year": 2020,
+      "month": "December",
+      "exam_session": "Main & Backlog",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 2,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "FACULTY OF ENGINEERING",
+      "source_page_start": 4,
+      "source_page_end": 5,
+      "question_count": 34,
+      "questions": [
+        {
+          "question_number": "1",
+          "part": null,
+          "text": "Define an algorithm. Write an algorithm for sum of individual digits in a given number"
+        },
+        {
+          "question_number": "2",
+          "part": null,
+          "text": "Write the difference between object code and executable code?"
+        },
+        {
+          "question_number": "3",
+          "part": null,
+          "text": "Compare and contrast \"while\" and \"do-while\" loop"
+        },
+        {
+          "question_number": "4",
+          "part": null,
+          "text": "Write the characteristics of array in C"
+        },
+        {
+          "question_number": "5",
+          "part": null,
+          "text": "What does \"extern\" mean in a function declaration?"
+        },
+        {
+          "question_number": "6",
+          "part": null,
+          "text": "Write the algorithm for linear search"
+        },
+        {
+          "question_number": "7",
+          "part": null,
+          "text": "Define recursion, with an example"
+        },
+        {
+          "question_number": "8",
+          "part": null,
+          "text": "What is Bit field in structures?"
+        },
+        {
+          "question_number": "9",
+          "part": null,
+          "text": "Is null pointer same as uninitialized pointer?"
+        },
+        {
+          "question_number": "10",
+          "part": null,
+          "text": "What is a file? What are file operations?"
+        },
+        {
+          "question_number": "11a",
+          "part": "a",
+          "text": "What are the advantages and disadvantages of structured programming?"
+        },
+        {
+          "question_number": "11b",
+          "part": "b",
+          "text": "Write an algorithm that prints the numbers that do not appear in the Fibonacci series"
+        },
+        {
+          "question_number": "12a",
+          "part": "a",
+          "text": "What are the different types of operators that are included in C. Give example for each one"
+        },
+        {
+          "question_number": "12b",
+          "part": "b",
+          "text": "Write a C program to add the prime numbers of a certain range (0 to 10)"
+        },
+        {
+          "question_number": "13a",
+          "part": "a",
+          "text": "Write a C program to find the determinant of a matrix"
+        },
+        {
+          "question_number": "13b",
+          "part": "b",
+          "text": "How arrays are passed to functions with an example"
+        },
+        {
+          "question_number": "14",
+          "part": null,
+          "text": "Declare a structure to store the following information of an employee- employee code, employee name, salary, Department number. Write a C program to store the data of 'n' employees where n is given by user and use a function to display the employee information getting the maximum and minimum salary"
+        },
+        {
+          "question_number": "15a",
+          "part": "a",
+          "text": "What is pointer variable? Give example? And what are the arithmetic operations that can be performed"
+        },
+        {
+          "question_number": "15b",
+          "part": "b",
+          "text": "Explain the linked list using example"
+        },
+        {
+          "question_number": "16a",
+          "part": "a",
+          "text": "Write a program to copy contents from one existing file into another file"
+        },
+        {
+          "question_number": "16b",
+          "part": "b",
+          "text": "Write a program that uses a function to sort the elements given by the user using selection sort"
+        },
+        {
+          "question_number": "17a",
+          "part": "a",
+          "text": "Write a C program to find the factorial of a given number"
+        },
+        {
+          "question_number": "17b",
+          "part": "b",
+          "text": "Write a program to find the roots of quadratic equation"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 4,
+      "subject_code": "PPS-C",
+      "subject_full_name_as_printed": "PROGRAMMING FOR PROBLEM SOLVING USING C",
+      "course_code_as_printed": "U25ESN01CS",
+      "year": 2026,
+      "month": "July",
+      "exam_session": "Main",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 3,
+      "max_marks": 60,
+      "regime": "Matrusri Autonomous",
+      "regime_evidence": "MATRUSRI ENGINEERING COLLEGE (Autonomous), R25",
+      "source_page_start": 6,
+      "source_page_end": 7,
+      "question_count": 26,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "What are bitwise operators?"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Explain the difference between structure and union"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "What do you mean by function declaration"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "What is NULL pointer? Give an example"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "What are different file modes?"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Write C program to implement arithmetic calculator using switch statement"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Differentiate between while and do while statement and explain the concept of nesting with an example"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Write C program to check whether the entered number is palindrome or not"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "What is searching? Explain the linear search with following numbers: 2, 38, 29, 44, 12, 77, 81, 9"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Write a program to interchange the name of two cities"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Discuss various file handling methods brief"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Write a program in C to write some text matter into a file \"file.txt\" and then read this text matter and display it"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 5,
+      "subject_code": "PPS-C",
+      "subject_full_name_as_printed": "PROGRAMMING FOR PROBLEM SOLVING USING C",
+      "course_code_as_printed": "U25ESN01CS",
+      "year": 2026,
+      "month": "February",
+      "exam_session": "Main",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": 3,
+      "max_marks": 60,
+      "regime": "Matrusri Autonomous",
+      "regime_evidence": "MATRUSRI ENGINEERING COLLEGE (Autonomous), R25",
+      "source_page_start": 8,
+      "source_page_end": 9,
+      "question_count": 30,
+      "questions": [
+        {
+          "question_number": "1",
+          "part": null,
+          "text": "Define operator precedence and associativity"
+        },
+        {
+          "question_number": "2",
+          "part": null,
+          "text": "Compare 1D array and 2D array"
+        },
+        {
+          "question_number": "3",
+          "part": null,
+          "text": "What does void return type indicate?"
+        },
+        {
+          "question_number": "4",
+          "part": null,
+          "text": "Differentiate between structure and union"
+        },
+        {
+          "question_number": "5",
+          "part": null,
+          "text": "Difference between text file and binary file"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Define algorithm. Write the algorithm for the greatest of three numbers and draw its flow chart"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Write a program to discuss the use of break in switch statement"
+        },
+        {
+          "question_number": "2c",
+          "part": "c",
+          "text": "Differentiate between object code and executable code in the context of compiling a program"
+        },
+        {
+          "question_number": "2d",
+          "part": "d",
+          "text": "Discuss the different types of loops in C programming"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Write a program for bubble sort"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Distinguish between linear search and binary search with an example"
+        },
+        {
+          "question_number": "3c",
+          "part": "c",
+          "text": "Write a C program to perform addition of two matrices"
+        },
+        {
+          "question_number": "3d",
+          "part": "d",
+          "text": "Define an array. Discuss the different ways of initializing 1D arrays with examples"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Demonstrate the use of at least two functions from the math.h header file with suitable examples"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "Explain recursion in C. Write a program in C to find the factorial of a given number using recursive method"
+        },
+        {
+          "question_number": "4c",
+          "part": "c",
+          "text": "Construct a C program to calculate the area of the square using function without argument and with return value"
+        },
+        {
+          "question_number": "4d",
+          "part": "d",
+          "text": "Write a C program to find the Fibonacci series for a given number"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "What is structure? Explain the C syntax of structure declaration with example"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Define nested structure. Explain with an example"
+        },
+        {
+          "question_number": "5c",
+          "part": "c",
+          "text": "Define pointer in C programming. Explain how the pointer variable is declared and initialized with an example program"
+        },
+        {
+          "question_number": "5d",
+          "part": "d",
+          "text": "Discuss dynamic memory allocation. Explain calloc(), malloc(), realloc() and free() functions with suitable example"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Discuss the following string functions in C with suitable code snippet: i) strcat ii) strlen iii) strcpy"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "Define string. How to declare and initialize string? Explain with example"
+        },
+        {
+          "question_number": "6c",
+          "part": "c",
+          "text": "Why are preprocessors required? Explain any two directives"
+        },
+        {
+          "question_number": "6d",
+          "part": "d",
+          "text": "Explain different file opening modes. Write a program to read the contents of any file and display the number of words in that file"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 6,
+      "subject_code": "BEE",
+      "subject_full_name_as_printed": "Basic Electrical Engineering",
+      "course_code_as_printed": "E-5604/N/AICTE",
+      "year": 2023,
+      "month": "February/March",
+      "exam_session": "Main & Backlog",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": 3,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "FACULTY OF ENGINEERING",
+      "source_page_start": 10,
+      "source_page_end": 11,
+      "question_count": 14,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "State Superposition Theorem"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Find the Power dissipated in 65.2 Ohms resistor \u00ae 99.8A 33 ohm 65.2 ohm"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Define Instantaneous and Average value of an Alternating Quantity"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Write about Auto Transformer advantages, disadvantages & applications"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "What are the parts of DC Machines?"
+        },
+        {
+          "question_number": "1f",
+          "part": "f",
+          "text": "What are the types of earthing?"
+        },
+        {
+          "question_number": "1g",
+          "part": "g",
+          "text": "Which losses are present in a Transformer? 2a) State Kirchhoff's Voltage Law & Kirchhoff's Current Law"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Using Norton's theorem, find the voltage across 100 Ohm resistor in the circuit shown below: 800 22 i8v 100 Q  --- PAGE 11 --- , Code No. E-S604/N/AICTE ; d Phase Voltage in a 3- Star connection ive the relation between Line an . .. to) ror the given RLC Circuit find (1) Current (2) Impedance (3) Power Factor (4) Voltages across gach element (5) Power dissipated (6) Draw the vector diagram | S/F! Cc: + emi Vs =100sIn(wt) f 50 Hz \"A (a) Explain the Operation of a 3-@ Induction motor"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "A 20 kVA, 1-9, 50 Hz, 2200/200 V transformer OC test: 2200 V, Wattmeter Reading is 220 W SC test: Wattmeter Reading is 240 W. Calculate the efficiency at full load and half full load at p.f. 0.8 lagging? S214%lo V6 -OA04"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Explain the operation of capacitor start and run motor"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "A 4 Pole,250 V DC Shunt generator has Iron & mechanical losses of 500 w. If a load of 20 A is connected then find the EMF and efficiency of the generator if Ra & Rsnare 0.10hm & 250 Ohm respectively. (Sketch relevant Figures) gave the following test results:"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Explain the working of MCB with neat sketch"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "What is the necessity of Earthing? Explain any one with neat sketch. 7 (a) In a house, 5 No of Tube light of 40 W each and 3 No of fans of 150 W each are used for 20 Hours/day. Find the Power consumption per (1) day (2) Month and (3) Calculate the power bill for a Month if unit rate is Rs.5/-"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "Draw and discuss the Power triangle whatnnw"
+        }
+      ],
+      "extraction_method": "regex"
+    },
+    {
+      "paper_index": 7,
+      "subject_code": "BEE",
+      "subject_full_name_as_printed": "BASIC ELECTRICAL ENGINEERING",
+      "course_code_as_printed": "1401",
+      "year": 2022,
+      "month": "April",
+      "exam_session": "Main",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": 3,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "FACULTY OF ENGINEERING",
+      "source_page_start": 12,
+      "source_page_end": 13,
+      "question_count": 22,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "State Superposition Theorem"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Define power factor"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Differentiate between an ideal transformer and a practical transformer"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "A 6 pole lap-wound d.c. generator has 600 conductors on its armature. The flux per pole is 0.02 Wb. Calculate the speed at which the generator must be run to generate 300 V"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "Why is earthing required in an electrical system?"
+        },
+        {
+          "question_number": "1f",
+          "part": "f",
+          "text": "Draw the phasor diagram of R-L series circuit"
+        },
+        {
+          "question_number": "1g",
+          "part": "g",
+          "text": "What is statically induced e.m.f?"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Using Norton\u2019s Theorem, find the current in 8\u03a9 resistor for figure shown below"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Discuss about KCL and KVL"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Describe about the RLC series circuit. Mention all the possible cases"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "With a neat sketch, discuss the representation of sinusoidal waveform"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Discuss how rotating magnetic field is produced in three phase induction motor"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "Derive e.m.f equation of a transformer"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "A 4-pole lap wound d.c. shunt generator has a useful flux per pole of 0.07 Wb. The armature winding consists of 220 turns, each of 0.004 \u03a9 resistance. Calculate the terminal voltage when running at 900 r.p.m. if armature current is 50A"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Explain about the principle of operation of a single phase induction motor"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Discuss the different methods by which earthing is done"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "Describe the working of earth leakage circuit breaker"
+        },
+        {
+          "question_number": "7a",
+          "part": "a",
+          "text": "A 230V, 50Hz a.c. supply is applied to a coil of 0.06H inductance and 2.5\u03a9 resistance connected in series with a 6.8uF capacitor. Calculate (i) impedance (ii) current (iii) phase angle between current and voltage (iv) power factor and (v) power consumed"
+        },
+        {
+          "question_number": "7b",
+          "part": "b",
+          "text": "Discuss the working of squirrel cage induction motor"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 8,
+      "subject_code": "BEE",
+      "subject_full_name_as_printed": "Basic Electrical Engineering",
+      "course_code_as_printed": "2960/AICTE/M",
+      "year": 2020,
+      "month": "December",
+      "exam_session": "Main & Backlog",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 2,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "FACULTY OF ENGINEERING",
+      "source_page_start": 14,
+      "source_page_end": 15,
+      "question_count": 24,
+      "questions": [
+        {
+          "question_number": "1",
+          "part": null,
+          "text": "State and explain Kirchhoff's current law"
+        },
+        {
+          "question_number": "2",
+          "part": null,
+          "text": "Calculate the equivalent resistance between terminals A and B in the circuit"
+        },
+        {
+          "question_number": "3",
+          "part": null,
+          "text": "Define RMS value and peak value of alternating quantity"
+        },
+        {
+          "question_number": "4",
+          "part": null,
+          "text": "For the circuit shown calculate current"
+        },
+        {
+          "question_number": "5",
+          "part": null,
+          "text": "Draw no load phasor of single phase transformer"
+        },
+        {
+          "question_number": "6",
+          "part": null,
+          "text": "What is statically induced EMF"
+        },
+        {
+          "question_number": "7",
+          "part": null,
+          "text": "Classify generators based on excitation"
+        },
+        {
+          "question_number": "8",
+          "part": null,
+          "text": "List out the essential parts of DC machine"
+        },
+        {
+          "question_number": "9",
+          "part": null,
+          "text": "What is Miniature Circuit Breaker (MCB)?"
+        },
+        {
+          "question_number": "10",
+          "part": null,
+          "text": "What is the importance of power factor?"
+        },
+        {
+          "question_number": "11",
+          "part": null,
+          "text": "State and explain Thevenin's theorem and Norton's theorem with help of neat circuit diagrams and their related expressions"
+        },
+        {
+          "question_number": "12a",
+          "part": "a",
+          "text": "A resistance of 10\u03a9 is connected in series with an inductance of 0.05H and a capacitance of 300\u03bcF to a 100V, 1-\u03c6 ac supply. Calculate the magnitude and phase angle of the current when the frequency of the supply is (a) 25Hz (b) 50Hz"
+        },
+        {
+          "question_number": "12b",
+          "part": "b",
+          "text": "A series RLC circuit containing a resistance of 12\u03a9, an inductance of 0.15H and a capacitor of 100\u03bcF are connected in series across a 100V, 50Hz supply. Calculate the total circuit impedance, the circuit current, power factor and draw the voltage phasor diagram"
+        },
+        {
+          "question_number": "13a",
+          "part": "a",
+          "text": "Derive the emf equation of 1-\u03c6 transformer"
+        },
+        {
+          "question_number": "13b",
+          "part": "b",
+          "text": "In a 25 kVA, 2000/200V transformer, the iron and copper losses are 350W and 400W respectively. Calculate the efficiency at (a) full load (b) half full load"
+        },
+        {
+          "question_number": "14",
+          "part": null,
+          "text": "Explain in detail constructional details and principle of operation of D.C. Generator"
+        },
+        {
+          "question_number": "15a",
+          "part": "a",
+          "text": "Describe different types of cables for domestic wiring"
+        },
+        {
+          "question_number": "15b",
+          "part": "b",
+          "text": "What do you mean by power factor? Explain the necessity of improving power factor"
+        },
+        {
+          "question_number": "16a",
+          "part": "a",
+          "text": "Calculate the equivalent resistance of the following combination of resistances and the current through each resistance when a potential difference of 60 volts is connected between points A and B"
+        },
+        {
+          "question_number": "16b",
+          "part": "b",
+          "text": "Solve for current in 3 ohm resistance in the circuit shown below using Thevenin's theorem"
+        },
+        {
+          "question_number": "17a",
+          "part": "a",
+          "text": "The current in a series circuit of R=15\u03a9 and L=30mH and C=20\u03bcF. Determine the source frequency and impedance Z"
+        },
+        {
+          "question_number": "17b",
+          "part": "b",
+          "text": "What do you mean by 3-\u03c6 balanced load?"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 9,
+      "subject_code": "BEE",
+      "subject_full_name_as_printed": "BASIC ELECTRICAL ENGINEERING",
+      "course_code_as_printed": "U25ESN01EE",
+      "year": 2026,
+      "month": "July",
+      "exam_session": "Main",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 3,
+      "max_marks": 60,
+      "regime": "Matrusri Autonomous",
+      "regime_evidence": "MATRUSRI ENGINEERING COLLEGE (Autonomous), R25",
+      "source_page_start": 16,
+      "source_page_end": 17,
+      "question_count": 24,
+      "questions": [
+        {
+          "question_number": "1",
+          "part": null,
+          "text": "State Kirchhoff\u2019s current law. Is it applicable to AC networks?"
+        },
+        {
+          "question_number": "2",
+          "part": null,
+          "text": "An alternating quantity is represented by 141.4 sin (314t). Find its RMS value and frequency"
+        },
+        {
+          "question_number": "3",
+          "part": null,
+          "text": "State Faraday's laws of electromagnetic induction"
+        },
+        {
+          "question_number": "4",
+          "part": null,
+          "text": "Enumerate few applications of transformers"
+        },
+        {
+          "question_number": "5",
+          "part": null,
+          "text": "Differentiate wire and cable"
+        },
+        {
+          "question_number": "1",
+          "part": null,
+          "text": "State and explain Superposition theorem along with its limitations"
+        },
+        {
+          "question_number": "2",
+          "part": null,
+          "text": "Determine the value of current in the given circuit using Superposition theorem"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Define the following terms: (i) Peak value (ii) RMS value (iii) Time period (iv) Frequency"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "A circuit with R = 50\u03a9 and L = 0.1H is excited by a 230V, 50Hz sinusoidal supply. Determine current, power and power factor of the system"
+        },
+        {
+          "question_number": "2c",
+          "part": "c",
+          "text": "Write analysis of series R-L circuit"
+        },
+        {
+          "question_number": "2d",
+          "part": "d",
+          "text": "A circuit with R = 50\u03a9 and C = 100\u03bcF is excited by a 230V, 50Hz sinusoidal supply. Determine current, power and power factor of the system"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Explain constructional details of DC machines"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Explain classification of DC motors with their equivalent circuits"
+        },
+        {
+          "question_number": "3c",
+          "part": "c",
+          "text": "Explain the magnetization (open circuit) characteristics of a separately excited DC generator with a neat sketch"
+        },
+        {
+          "question_number": "3d",
+          "part": "d",
+          "text": "Explain the operation of DC motor with neat sketches"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Explain losses in the operation of transformer"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "A 10 kVA transformer has an efficiency of 92% at full load and unity power factor. Calculate the total losses at full load"
+        },
+        {
+          "question_number": "4c",
+          "part": "c",
+          "text": "Discuss the working principle of three-phase induction motor"
+        },
+        {
+          "question_number": "4d",
+          "part": "d",
+          "text": "Explain the working principle of a capacitor start single-phase induction motor with a neat diagram"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "What is a fuse? Which fuse is used in domestic wiring?"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Explain the necessity of earthing in detail"
+        },
+        {
+          "question_number": "5c",
+          "part": "c",
+          "text": "State maximum demand indicator and write its limitations"
+        },
+        {
+          "question_number": "5d",
+          "part": "d",
+          "text": "Explain the following loads and calculate the daily energy consumption"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 10,
+      "subject_code": "BEE",
+      "subject_full_name_as_printed": "BASIC ELECTRICAL ENGINEERING",
+      "course_code_as_printed": "U25BSN01EE",
+      "year": 2026,
+      "month": "February",
+      "exam_session": "Main",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": 3,
+      "max_marks": 60,
+      "regime": "Matrusri Autonomous",
+      "regime_evidence": "MATRUSRI ENGINEERING COLLEGE (Autonomous), R25",
+      "source_page_start": 18,
+      "source_page_end": 19,
+      "question_count": 24,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "State Ohm's law. Write its limitations"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Define power factor. What is the power factor of a pure resistor?"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Define a commutator and state the materials generally used to make it"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Enumerate advantages of induction motors"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "List the drawbacks of fuse"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "State and explain Kirchhoff's laws with examples"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Determine the current in 30 \u03a9 resistor using superposition theorem in the circuit shown below"
+        },
+        {
+          "question_number": "2c",
+          "part": "c",
+          "text": "What is an alternating quantity? Explain with an example"
+        },
+        {
+          "question_number": "2d",
+          "part": "d",
+          "text": "Find the current in 100 \u03a9 resistor in the circuit shown below"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Define AC waveform. Explain instantaneous value, maximum value, average value, frequency and time period of the waveform"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Explain steady state analysis of series R-L circuit"
+        },
+        {
+          "question_number": "3c",
+          "part": "c",
+          "text": "Calculate: (i) Active power (ii) Reactive power (iii) Apparent power"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Discuss the principle of operation of DC generator"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "Explain the classification of DC generators with their circuits"
+        },
+        {
+          "question_number": "4c",
+          "part": "c",
+          "text": "What is DC motor? Discuss its classification along with applications"
+        },
+        {
+          "question_number": "4d",
+          "part": "d",
+          "text": "A DC shunt motor is supplied with 250 V and draws an armature current of 15 A. If the armature resistance is 0.6 \u03a9, calculate the back emf and power developed by the armature"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Derive the EMF equation of a transformer and explain the significance of each term"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "A 10 KVA transformer has full load copper loss of 500 W and iron loss of 200 W. Calculate the efficiency at full load and unity power factor"
+        },
+        {
+          "question_number": "5c",
+          "part": "c",
+          "text": "Discuss about different losses and efficiency in a transformer"
+        },
+        {
+          "question_number": "5d",
+          "part": "d",
+          "text": "Explain the working principle of a capacitor run single-phase induction motor with a neat diagram"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "What is Miniature Circuit Breaker (MCB)? Explain its working"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "What is earthing? Explain the need for earthing"
+        },
+        {
+          "question_number": "6c",
+          "part": "c",
+          "text": "What is two-part tariff. Discuss its advantages"
+        },
+        {
+          "question_number": "6d",
+          "part": "d",
+          "text": "A domestic consumer has the following load: 8 CFL lamps of 20 W each, 4 ceiling fans of 80 W each, 1 air conditioner of 1500 W. If all loads operate for 10 hours/day, calculate the monthly energy consumption in kWh"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 11,
+      "subject_code": "CHEM",
+      "subject_full_name_as_printed": "ENGINEERING CHEMISTRY",
+      "course_code_as_printed": "1703",
+      "year": 2022,
+      "month": "April",
+      "exam_session": "Main",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": 3,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "FACULTY OF ENGINEERING",
+      "source_page_start": 20,
+      "source_page_end": 21,
+      "question_count": 26,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "How do you sterilize water using Chlorine?"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Solve the cell reaction of the following cell notation: Ag/Ag+ // H+/H2/Pt"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Draw the t2g set of orbitals"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Define functionality. Explain with an example"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "Differentiate between primary and secondary batteries"
+        },
+        {
+          "question_number": "1f",
+          "part": "f",
+          "text": "Outline the sacrificial anode protection method of corrosion controlling"
+        },
+        {
+          "question_number": "1g",
+          "part": "g",
+          "text": "Calculate the bond order of N2 molecule"
+        },
+        {
+          "question_number": "2",
+          "part": null,
+          "text": "How do you determine the hardness of water by EDTA method? 0.30 gm of CaCO3 was dissolved in HCl and solution made up to 1000 ml with distilled water, 100 ml of this solution required 30 ml of EDTA solution for titration. 100 ml of hard water sample required 35 ml EDTA solution. 100 ml of this boiled water required 12 ml of EDTA solution. Calculate the total, permanent and temporary hardness of water"
+        },
+        {
+          "question_number": "3",
+          "part": null,
+          "text": "Define electrochemical corrosion. Discuss the mechanism of electrochemical corrosion"
+        },
+        {
+          "question_number": "4",
+          "part": null,
+          "text": "Define cyclic process. Explain the determination of maximum efficiency of heat engine using Carnot\u2019s cycle. Calculate the efficiency of an engine working between the temperature of 273 K and 373 K"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Describe the construction of Calomel electrode in detail with a neat diagram"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Explain the crystal field splitting of d-orbitals in octahedral complexes"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Discuss the different types of electronic transitions and applications of UV-Visible Spectroscopy"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "Write the preparation, properties and applications of the following polymers: i) Bakelite ii) Buna-S"
+        },
+        {
+          "question_number": "7a",
+          "part": "a",
+          "text": "Define liquid crystals. Explain the important applications of liquid crystals"
+        },
+        {
+          "question_number": "7b",
+          "part": "b",
+          "text": "Explain the working of Lead-Acid battery as voltaic and as electrolytic cell with the relevant reactions"
+        },
+        {
+          "question_number": "8a",
+          "part": "a",
+          "text": "What is Bottom-up approach? Discuss the synthesis of Sol-Gel process for the synthesis of nanomaterials"
+        },
+        {
+          "question_number": "8b",
+          "part": "b",
+          "text": "Define conducting polymers. Explain the mechanism of Polyacetylene"
+        },
+        {
+          "question_number": "9",
+          "part": null,
+          "text": "Write a note on the following: i) Galvanizing ii) Potentiometric titration of Acid-Base"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 12,
+      "subject_code": "CHEM",
+      "subject_full_name_as_printed": "Chemistry",
+      "course_code_as_printed": "15164/AICTE",
+      "year": 2021,
+      "month": "July",
+      "exam_session": "Main",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": 2,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "FACULTY OF ENGINEERING",
+      "source_page_start": 22,
+      "source_page_end": 22,
+      "question_count": 14,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "Differentiate single electrode potential and standard electrode potential"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Write the specifications of potable water"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "What is degree of polymerization?"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Name the monomers involved in the formation of Nylon 6:6 and Bakelite"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "Write the composition and uses of LPG"
+        },
+        {
+          "question_number": "1f",
+          "part": "f",
+          "text": "What do you mean by clean technology?"
+        },
+        {
+          "question_number": "1g",
+          "part": "g",
+          "text": "Explain the relation between EMF and change in free energy"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "What is ion selective electrode? Explain construction and working of glass electrode"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Calculate the Ecell of the following cell at 25\u00b0C by using Nernst equation. Zn|Zn2+(0.01 M) || Ag+(0.01 M)|Ag (E\u00b0Ag+/Ag = 0.80 V and E\u00b0Zn2+/Zn = -0.764 V)"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Define alkalinity of water. Explain the estimation of alkalinity of water"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Explain the mechanism of wet corrosion by (i) evolution of hydrogen and (ii) absorption of oxygen"
+        },
+        {
+          "question_number": "4",
+          "part": null,
+          "text": "Discuss the applications of conducting polymers"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "Explain the preparation, properties and uses of silicone rubbers"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Describe the composition and use of diesel fuel"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Explain the fuel rating by octane number and cetane number"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Describe the concept of trans-esterification and carbon neutrality for biodiesel"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "Explain the composition and characteristic properties of composites"
+        },
+        {
+          "question_number": "7a",
+          "part": "a",
+          "text": "Discuss construction and applications of methanol-oxygen fuel cell"
+        },
+        {
+          "question_number": "7b",
+          "part": "b",
+          "text": "What is biodegradable polymer? Explain properties and applications of polylactic acid"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 13,
+      "subject_code": "CHEM",
+      "subject_full_name_as_printed": "Engg. Chemistry / Chemistry",
+      "course_code_as_printed": "15288/AICTE/M",
+      "year": 2021,
+      "month": "October",
+      "exam_session": "Main",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": null,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "FACULTY OF ENGINEERING",
+      "source_page_start": 23,
+      "source_page_end": 23,
+      "question_count": 21,
+      "questions": [
+        {
+          "question_number": "7a",
+          "part": "a",
+          "text": "What is meant by pitting corrosion?"
+        },
+        {
+          "question_number": "7b",
+          "part": "b",
+          "text": "What do you mean by phase?"
+        },
+        {
+          "question_number": "8a",
+          "part": "a",
+          "text": "Differentiate between thermoplastic and thermosetting resins"
+        },
+        {
+          "question_number": "8b",
+          "part": "b",
+          "text": "Explain the preparation, properties and uses of PVC and Nylon 6:6"
+        },
+        {
+          "question_number": "9a",
+          "part": "a",
+          "text": "Describe the requirements of good fuel"
+        },
+        {
+          "question_number": "9b",
+          "part": "b",
+          "text": "Explain proximate and ultimate analysis of coal"
+        },
+        {
+          "question_number": "10a",
+          "part": "a",
+          "text": "Describe the properties and significance of biodiesel"
+        },
+        {
+          "question_number": "10b",
+          "part": "b",
+          "text": "Explain the classification of composites based on matrix and reinforcement"
+        },
+        {
+          "question_number": "11a",
+          "part": "a",
+          "text": "Discuss the mechanism of conduction in poly-acetylene and its applications"
+        },
+        {
+          "question_number": "11b",
+          "part": "b",
+          "text": "What is hot dipping? Explain surface coating method of galvanizing"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 14,
+      "subject_code": "CHEM",
+      "subject_full_name_as_printed": "Chemistry",
+      "course_code_as_printed": "2958/AICTE/M",
+      "year": 2020,
+      "month": "December",
+      "exam_session": "Backlog",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 2,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "FACULTY OF ENGINEERING",
+      "source_page_start": 24,
+      "source_page_end": 25,
+      "question_count": 34,
+      "questions": [
+        {
+          "question_number": "1",
+          "part": null,
+          "text": "Define knocking and how can it be minimized"
+        },
+        {
+          "question_number": "2",
+          "part": null,
+          "text": "What is meant by exhaust of ion exchangers? How can the cation and anion exchangers be regenerated?"
+        },
+        {
+          "question_number": "3",
+          "part": null,
+          "text": "Define functionality of monomer and degree of polymerisation"
+        },
+        {
+          "question_number": "4",
+          "part": null,
+          "text": "Explain the significance of octane and cetane numbers"
+        },
+        {
+          "question_number": "5",
+          "part": null,
+          "text": "What is carbon neutrality of biodiesel?"
+        },
+        {
+          "question_number": "6",
+          "part": null,
+          "text": "Define single and standard electrode potentials"
+        },
+        {
+          "question_number": "7",
+          "part": null,
+          "text": "Write the synthesis of an elastomer BUNA-S"
+        },
+        {
+          "question_number": "8",
+          "part": null,
+          "text": "Give an account of catalysis"
+        },
+        {
+          "question_number": "9",
+          "part": null,
+          "text": "\u2018Corrosion of water filled steel tanks occur below the waterline\u2019. Justify"
+        },
+        {
+          "question_number": "10",
+          "part": null,
+          "text": "Mention two half-cell reactions of ethanol-oxygen fuel cell"
+        },
+        {
+          "question_number": "11a",
+          "part": "a",
+          "text": "Classify the reference electrodes with suitable examples"
+        },
+        {
+          "question_number": "11b",
+          "part": "b",
+          "text": "How do you determine the pH of a solution by using glass electrode?"
+        },
+        {
+          "question_number": "12a",
+          "part": "a",
+          "text": "A sample of hard water on analysis is found to contain 13.6 mg/lit of calcium sulphate, 16 mg/lit of magnesium bicarbonate, 12 mg/lit of magnesium sulphate, 9.5 mg/lit of magnesium chloride and 100 mg/lit of organic matter. Calculate total, permanent and temporary hardness of water in \u00b0French and \u00b0Clarke"
+        },
+        {
+          "question_number": "12b",
+          "part": "b",
+          "text": "Discuss the following with suitable examples. (i) Sacrificial anodic protection (ii) Impressed current cathodic method"
+        },
+        {
+          "question_number": "13a",
+          "part": "a",
+          "text": "Explain the mechanism of conduction and write the applications of conducting polymers"
+        },
+        {
+          "question_number": "13b",
+          "part": "b",
+          "text": "Explain the preparation, properties and Engineering applications of NYLON 6 : 6 and Kevlar"
+        },
+        {
+          "question_number": "14a",
+          "part": "a",
+          "text": "Explain the proximate analysis of coal to ascertain its quality and its significance"
+        },
+        {
+          "question_number": "14b",
+          "part": "b",
+          "text": "An oil on analysis gave the following results. C = 85%; H = 12% and oxygen = 3%. Find the weight of minimum air required for burning of 1 kg of fuel"
+        },
+        {
+          "question_number": "15a",
+          "part": "a",
+          "text": "Describe the process of fractional distillation of petroleum. Mention the composition and uses of petroleum fractions"
+        },
+        {
+          "question_number": "15b",
+          "part": "b",
+          "text": "Describe the process of moving bed catalytic cracking. Write its advantages over fixed bed catalytic cracking"
+        },
+        {
+          "question_number": "16a",
+          "part": "a",
+          "text": "Explain the twelve principles of green chemistry. Give examples of clean technology"
+        },
+        {
+          "question_number": "16b",
+          "part": "b",
+          "text": "Write the properties and applications of reinforced composite materials"
+        },
+        {
+          "question_number": "17a",
+          "part": "a",
+          "text": "Discuss the reverse osmosis method for desalination of brackish water. Mention its advantages"
+        },
+        {
+          "question_number": "17b",
+          "part": "b",
+          "text": "Explain any six factors influencing the rate of corrosion"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 15,
+      "subject_code": "CHEM",
+      "subject_full_name_as_printed": "Engineering Chemistry-II",
+      "course_code_as_printed": "11379/CBCS",
+      "year": 2018,
+      "month": "November/December",
+      "exam_session": "Suppl.",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 3,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "FACULTY OF ENGINEERING",
+      "source_page_start": 26,
+      "source_page_end": 26,
+      "question_count": 34,
+      "questions": [
+        {
+          "question_number": "1",
+          "part": null,
+          "text": "Define the terms (i) equivalent conductance and (ii) molar conductance"
+        },
+        {
+          "question_number": "2",
+          "part": null,
+          "text": "Represent glass electrode and mention its use"
+        },
+        {
+          "question_number": "3",
+          "part": null,
+          "text": "Explain the concept of fuel cells"
+        },
+        {
+          "question_number": "4",
+          "part": null,
+          "text": "Differentiate primary and secondary batteries"
+        },
+        {
+          "question_number": "5",
+          "part": null,
+          "text": "What is Pilling-Bedworth rule? Explain"
+        },
+        {
+          "question_number": "6",
+          "part": null,
+          "text": "Explain tinning method"
+        },
+        {
+          "question_number": "7",
+          "part": null,
+          "text": "What are the characteristics of a good fuel?"
+        },
+        {
+          "question_number": "8",
+          "part": null,
+          "text": "Why are gaseous fuels more advantageous than solid fuels?"
+        },
+        {
+          "question_number": "9",
+          "part": null,
+          "text": "What is layered composite? Provide one example of layered composite"
+        },
+        {
+          "question_number": "10",
+          "part": null,
+          "text": "Explain importance of atom economy with a suitable example"
+        },
+        {
+          "question_number": "11a",
+          "part": "a",
+          "text": "At 298K, the solutions of 0.4M KCl and 0.1M AgNO3 gave the resistance of 337.6 and 397.9 ohms respectively. Calculate (i) the cell constant (ii) equivalent conductance of 0.1M AgNO3, given conductivity of 0.1M KCl = 1.286 x 10^-2 S-cm^-1"
+        },
+        {
+          "question_number": "11b",
+          "part": "b",
+          "text": "Define the term single electrode potential. How do you determine the electrode potential of Zn/Zn2+ using potentiometer? Explain"
+        },
+        {
+          "question_number": "12a",
+          "part": "a",
+          "text": "Explain H2-O2 fuel cell with diagram and cell reaction"
+        },
+        {
+          "question_number": "12b",
+          "part": "b",
+          "text": "What are lithium ion batteries? Explain its advantages and applications"
+        },
+        {
+          "question_number": "13a",
+          "part": "a",
+          "text": "What is meant by electrochemical corrosion? Explain its mechanism"
+        },
+        {
+          "question_number": "13b",
+          "part": "b",
+          "text": "Write a note on cathodic protection by impressed current method"
+        },
+        {
+          "question_number": "14a",
+          "part": "a",
+          "text": "Calculate the volume of air required for complete combustion of 1 m^3 of gaseous fuel having the composition: CO = 46%, CH4 = 10%, H2 = 4%, C2H2 = 2.0%, N2 = 1.0% and remaining being CO2"
+        },
+        {
+          "question_number": "14b",
+          "part": "b",
+          "text": "Explain the terms (i) Knocking (ii) Octane number (iii) Cetane number"
+        },
+        {
+          "question_number": "15a",
+          "part": "a",
+          "text": "Differentiate between fibre and particle-reinforced composites"
+        },
+        {
+          "question_number": "15b",
+          "part": "b",
+          "text": "Explain the molecular ordering in liquid crystals and mention their applications"
+        },
+        {
+          "question_number": "16a",
+          "part": "a",
+          "text": "Derive Nernst equation and explain its use"
+        },
+        {
+          "question_number": "16b",
+          "part": "b",
+          "text": "Write a note on photovoltaic cells"
+        },
+        {
+          "question_number": "17a",
+          "part": "a",
+          "text": "What are the various factors affecting rate of corrosion? Explain"
+        },
+        {
+          "question_number": "17b",
+          "part": "b",
+          "text": "Explain ultimate analysis of coal and mention its significance"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 16,
+      "subject_code": "CHEM",
+      "subject_full_name_as_printed": "ENGINEERING CHEMISTRY",
+      "course_code_as_printed": "U25BSN01CH",
+      "year": 2026,
+      "month": "July",
+      "exam_session": "Main",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 3,
+      "max_marks": 60,
+      "regime": "Matrusri Autonomous",
+      "regime_evidence": "MATRUSRI ENGINEERING COLLEGE (Autonomous), R25",
+      "source_page_start": 27,
+      "source_page_end": 28,
+      "question_count": 26,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "Write the electrode notation and reaction of calomel Electrode when (2) l ! it is acting as Cathode. 4"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Mention any two merits and demerits of fue! cells. (2) 2 2"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Write the principle involved in reverse osmosis. (2) 3 :"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "What are the different regions of electromagnetic spectrum relevant (2) a | to molecular spectroscopy?"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "Define functionality of a monomer with an example. (2) 5 I 2 (a) Discuss the determination of P# of a given acid using Quinhydrone and (5) ee saturated Calomel Electrodes"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Derive Nernst equation. Give its applications. (5) i 2 (OR)"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Discuss the principle involved in potentiometric acid-base titration with well (5) TZ labelled graphs"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Construct and calculate the EMF of the Galvanic cell with Nickel and (5) i ws Copper electrodes. The standard electrode potentials of Ni and Copper are -0.24V & +0.34V and the concentrations 0! solutions are 0.5 and 0.05 respectively. 3 (a) Describe the construction and chemistry involved in charging and (6) 2 @g Ainchacging procena of a lead acid battery"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Define fractional distillation. Give the important fractions of Petroleum (5) 2 2 distillation. (OR)"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Draw labeled diagram of H2-O> fuel cell and write the electrode reactions (5) yee involved in it"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Differentiate between blue and green hydrogen 6) es 4 (a) Explain the principle of EDTA method for estimation of hardness of water. SG) 3 @"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Discuss the mechanism of electrochemical corrosion with an example Pp 6) \u201cae (OR)"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Illustrate corrosion control method by cathodic protection (5) 3 2"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Describe the principle and process involved in water softening by ion- (5) 3 2 exchange method (@ 3 Scanned with OKEN Scanner --- PAGE 28 --- Code No.: U25BSNOICH S$ (a) List the selection rules for rotational Spectroscopy. (5) 4 1"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Explain different chemical shifts in UV-visible spectroscopy. GG) | 4.52 (OR)"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Derive the Beer \u2014 Lambert\u2019s law and mention any two applications. 5S) \u00a37527 %%"
+        },
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "What are the selection rules and applications of IR spectroscopy? @ #22 = 6 (a) Differentiate between the chain growth (addition) and step growth @ $1 \u00a5 (condensation) polymerization. ES sie ' (b) Nolen properties and applications of phenol-formaldehyde O\u00a2s 7s 4 ig = | : : ia- ig ; (OR \u2018 {c) Outline the mechanism of conduction in Polyacetylene by p-doping. {\u00ae) Mustrate the preparation, properties and applications of silicone rubber. venen CE Scanned with OKEN Scanner"
+        }
+      ],
+      "extraction_method": "regex"
+    },
+    {
+      "paper_index": 17,
+      "subject_code": "CHEM",
+      "subject_full_name_as_printed": "ENGINEERING CHEMISTRY",
+      "course_code_as_printed": "U25BSN01CH",
+      "year": 2026,
+      "month": "February",
+      "exam_session": "Main",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": 3,
+      "max_marks": 60,
+      "regime": "Matrusri Autonomous",
+      "regime_evidence": "MATRUSRI ENGINEERING COLLEGE (Autonomous), R25",
+      "source_page_start": 29,
+      "source_page_end": 30,
+      "question_count": 24,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "Zinc salt solution can be stored in copper container, but copper salt solution cannot be stored in zinc container - Reason. (Standard reduction potentials of Zn and Cu are -0.76V and 0.34V)"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "What is cracking, mention its significance"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "List the factors affecting rate of corrosion"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Which factors affect the vibration frequency of diatomic molecules?"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "Write any four advantages of composite materials"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Construct and calculate the EMF of the Galvanic cell with magnesium and copper electrodes. The standard electrode potentials of magnesium and copper are +2.4V & +0.34V and the concentrations of solutions are 0.1M and 0.01M respectively"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "List one example for ion selective electrode and discuss the principle and construction with a neat diagram"
+        },
+        {
+          "question_number": "2c",
+          "part": "c",
+          "text": "Derive Nernst equation and list any one applications"
+        },
+        {
+          "question_number": "2d",
+          "part": "d",
+          "text": "Define electrochemical series and discuss any four applications"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Illustrate the construction and electrochemistry of a lithium-ion battery"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Discuss the fractional distillation of crude oil with the help of a neat labeled diagram and also mention the important fractions obtained"
+        },
+        {
+          "question_number": "3c",
+          "part": "c",
+          "text": "Define knocking, octane number and cetane number and mention their importance"
+        },
+        {
+          "question_number": "3d",
+          "part": "d",
+          "text": "Draw labeled diagram of H2-O2 fuel cell and write the reactions involved in it"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "What is breakpoint chlorination and mention its advantages"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "Illustrate any two corrosion control methods"
+        },
+        {
+          "question_number": "4c",
+          "part": "c",
+          "text": "List the selection rules for rotational spectroscopy"
+        },
+        {
+          "question_number": "4d",
+          "part": "d",
+          "text": "Explain different shifts in UV-visible spectroscopy"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Derive the Beer-Lambert's law and mention any two applications"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Which nuclei are NMR active and inactive? Give two examples for each"
+        },
+        {
+          "question_number": "5c",
+          "part": "c",
+          "text": "Suggest a method to improve the conductance of a conducting polymer and write the classification of conducting polymers"
+        },
+        {
+          "question_number": "5d",
+          "part": "d",
+          "text": "Write the preparation, properties and applications of Aramid"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Define and classify composites"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "Write the preparation and properties of Bakelite"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 18,
+      "subject_code": "DCVC",
+      "subject_full_name_as_printed": "Mathematics-I",
+      "course_code_as_printed": "E-5601/N/AICTE",
+      "year": 2023,
+      "month": "February/March",
+      "exam_session": "Main & Backlog",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": 3,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "FACULTY OF ENGINEERING",
+      "source_page_start": 31,
+      "source_page_end": 32,
+      "question_count": 14,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "Define a sequence with an example"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Find the envelope of a family of curves y = cx + 5, where c is a parameter"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "If x^3 + y^3 - 3xy = 0, then find \u2202y/\u2202x"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Evaluate \u222b\u222b e^(x+y) dydx from 0 to 1 and 0 to 1"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "Prove that \u2207(log r) = r/r^2, where r = xi + yj + zk and r = |r|"
+        },
+        {
+          "question_number": "1f",
+          "part": "f",
+          "text": "Discuss the applicability of Rolle\u2019s theorem for f(x) = tan x in [0,1]"
+        },
+        {
+          "question_number": "1g",
+          "part": "g",
+          "text": "Show that F = yzi + zxj + xyk is solenoidal"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Examine the convergence of the series \u2211 1/(n^2 + 3^n)"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Prove that the series \u2211 (-1)^n / n, x \u2208 R is absolutely convergent"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "State and prove Lagrange\u2019s mean value theorem"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Find the centre of circle of curvature of the curve xy = 1 at (1,1)"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Discuss the continuity of the function f(x,y) = (x^2 - y^2)/(x^2 + 4y^2), (x,y) \u2260 (0,0) at the point (0,0), and 0, (x,y) = (0,0)"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "Using Lagrange\u2019s method of multipliers, find the maximum distance of the point (3,4,12) from the sphere x^2 + y^2 + z^2 = 1"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Evaluate \u222c (x^2 - y^2)/(x^2 + y^2) dxdy over the annular region enclosed between the circles x^2 + y^2 = 1 and x^2 + y^2 = 4 by changing to polar coordinates"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Evaluate \u222b\u222b\u222b e^(x+y+z) dxdydz"
+        },
+        {
+          "question_number": "6",
+          "part": null,
+          "text": "Verify Green's theorem in the plane for \u222eC (2xy - x^2)dx + (x^2 + y^2)dy, where C encloses the region R bounded by y = x^2 and y^2 = x"
+        },
+        {
+          "question_number": "7a",
+          "part": "a",
+          "text": "Discuss the convergence of the series 1 + x/1! + x^2/2! + x^3/3! + ... (x > 0)"
+        },
+        {
+          "question_number": "7b",
+          "part": "b",
+          "text": "Find the directional derivative of f(x,y,z) = xy + yz + 2x in the direction of the vector -2i + j + 2k at (1,2,0)"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 19,
+      "subject_code": "DCVC",
+      "subject_full_name_as_printed": "Mathematics-I",
+      "course_code_as_printed": "E-5601/N/BL/AICTE",
+      "year": 2023,
+      "month": "September/October",
+      "exam_session": "Backlog",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": 3,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "FACULTY OF ENGINEERING",
+      "source_page_start": 33,
+      "source_page_end": 34,
+      "question_count": 14,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "Determine the nature o' d sn +4 S )"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Find the radius of curvature of the curve x? = 2y? at PORN 2 2 yy? a(u,v)"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "If u(x, y) = a v(x,y) = : \u2014 then find a(xy)\u2019 y, 42 l"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Evaluate dy dx. S I! (x+y) C)"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "If f = yzi + zxj + xyk, then find curl f ate@,3,2). (f\\ifz=utv? and u = e**)\u201d, shiny \u2014 x) then fn ="
+        },
+        {
+          "question_number": "1g",
+          "part": "g",
+          "text": "State Rolle 's Theorem. C \u00bb <n !3\""
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Determine the natureyof the series . n=] 1 2 [(n + 1)x]\" b ( )"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Determ ne the nature of the series mal n=l n"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "State Lagrange mean value theorem. Find 'c\u2019 value of this theorem, if f(x) = x(x - 1)(x- 2) on [0,5]"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Find the evolute of the curve \u2014 + a =1"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Find the maximum value of f(x, y,z) = x*y*z* subject to the condition 2x + 3y+4z = 18"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "Find the maximum and minimum values of the function f(x,y) = x* + 2x?y \u2014 x? + 3y? https:/Awww.osmaniaonline.com --- PAGE 34 --- Code No: E-5601/N/BL/AICTE"
+        },
+        {
+          "question_number": "22",
+          "part": null,
+          "text": "l y'?"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Evaluate f f (x + y)dxdy by changing the order of integration. 0 y?"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Evaluate f (x+ y)? dxdy where R is the region bounded by the parallelogram R x+y=0,x+y =2,3x-2y=0, 3x-2y = 3, c the region bounded by y=x and y=x?"
+        },
+        {
+          "question_number": "6",
+          "part": null,
+          "text": "Verify Green\u2019s theorem in the plane for { (xy + y?)dx+ x*dy K \u201cce d"
+        },
+        {
+          "question_number": "7a",
+          "part": "a",
+          "text": "Discuss the convergence of the series 1 \u2014\u2014 => Xf on. !"
+        },
+        {
+          "question_number": "7b",
+          "part": "b",
+          "text": "Find the envelope of the curve y = mx + \") ~ 2) a\\ AS nS } hal 2 e ?\u00a2"
+        }
+      ],
+      "extraction_method": "regex"
+    },
+    {
+      "paper_index": 20,
+      "subject_code": "DCVC",
+      "subject_full_name_as_printed": "MATHEMATICS - I",
+      "course_code_as_printed": null,
+      "year": 2022,
+      "month": "March/April",
+      "exam_session": "Main",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": 3,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "OSMANIA UNIVERSITY / FACULTY OF ENGINEERING / UCE (AUTONOMOUS)",
+      "source_page_start": 35,
+      "source_page_end": 35,
+      "question_count": 28,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "Define Integral Test"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Find the envelope of the family of straight lines y = mx + \u221a(a\u00b2m\u00b2 + b\u00b2) where \u201cm\u201d is a parameter"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "If u = tan\u207b\u00b9(x + y/1 - xy), v = tan\u207b\u00b9x + tan\u207b\u00b9y, find \u2202(u,v)/\u2202(x,y). Are u and v functionally related? If so, find this relationship"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Using spherical polar coordinates, find the volume of the sphere x\u00b2 + y\u00b2 + z\u00b2 = a\u00b2"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "Find curl (grad \u03c6)"
+        },
+        {
+          "question_number": "1f",
+          "part": "f",
+          "text": "Discuss the applicability of Cauchy\u2019s mean value theorem for the functions f(x) = 1/x, g(x) = 1/x on [a,b]"
+        },
+        {
+          "question_number": "1g",
+          "part": "g",
+          "text": "Evaluate the triple integral \u222b\u222b\u222b x dz dx dy"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Find the half-range cosine series of f(x) = x, 0 < x < \u03c0 and hence show that 1/1\u00b2 + 1/3\u00b2 + 1/5\u00b2 + ... = \u03c0\u00b2/8"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Test the convergence of the series: 1 + 1/2 x + 1\u00b73/(2\u00b74) x\u00b2 + 1\u00b73\u00b75/(2\u00b74\u00b76) x\u00b3 +"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Prove that sin\u207b\u00b9x > cos\u207b\u00b9x using Lagrange\u2019s mean value theorem"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Find the radius of curvature at any point on the curve r\u207f = a\u207f cos n\u03b8"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 21,
+      "subject_code": "DCVC",
+      "subject_full_name_as_printed": null,
+      "course_code_as_printed": "1702",
+      "year": null,
+      "month": null,
+      "exam_session": "Unknown",
+      "exam_type": "End Semester",
+      "semester": null,
+      "duration_hours": null,
+      "max_marks": null,
+      "regime": "Needs Review",
+      "regime_evidence": "Header text missing or unreadable \u2014 code 1702 could not be confidently attributed",
+      "source_page_start": 36,
+      "source_page_end": 36,
+      "question_count": 14,
+      "questions": [
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Use the method of the Lagrange\u2019s multipliers to find the volume of the largest rectangular parallelepiped that can be inscribed in the ellipsoid x\u00b2/a\u00b2 + y\u00b2/b\u00b2 + z\u00b2/c\u00b2 = 1"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "If x = r sin\u03b8 cos\u03c6, y = r sin\u03b8 sin\u03c6, z = r cos\u03b8, show that \u2202(x,y,z)/\u2202(r,\u03b8,\u03c6) = r\u00b2 sin\u03b8"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Find the volume of the ellipsoid x\u00b2/a\u00b2 + y\u00b2/b\u00b2 + z\u00b2/c\u00b2 = 1"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Show that the area between the parabolas y\u00b2 = 4ax and x\u00b2 = 4ay is (32/3)a\u00b2"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Evaluate \u222c F \u00b7 n ds where F = 18z i - 12j + 3y k and S is the part of the surface of the plane 2x + 3y + 6z = 12 located in the first octant"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "Prove that \u2207\u00b2(r^m) = m(m+1)r^(m-2)"
+        },
+        {
+          "question_number": "7a",
+          "part": "a",
+          "text": "Find the maximum value of u = x\u00b2y\u00b3z\u2074 if 2x + 3y + 4z = a"
+        },
+        {
+          "question_number": "7b",
+          "part": "b",
+          "text": "Use Gauss divergence theorem to evaluate \u222c (z + 2x\u00b2)i + y\u00b2j + 2z\u00b2k \u00b7 n ds, where S is the closed surface bounded by the xy-plane and the upper half of the sphere x\u00b2 + y\u00b2 + z\u00b2 = a\u00b2 above this plane"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 22,
+      "subject_code": "DCVC",
+      "subject_full_name_as_printed": "Mathematics - I",
+      "course_code_as_printed": "D-2322/N/AICTE",
+      "year": 2022,
+      "month": "March/April",
+      "exam_session": "Main & Backlog",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": 3,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "FACULTY OF ENGINEERING",
+      "source_page_start": 37,
+      "source_page_end": 38,
+      "question_count": 14,
+      "questions": [
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Examine the convergence or divergence of the following series: \u00a5 (-1)\"7? (2n-2)!\u00b0"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Test the convergence of.theseries \u00a5"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Obtain the Tayior\u2019s polynomial approximation of degree n to the function f(x) =e* = about the point x = 0"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Using Lagrange mean value theorem, show that 1 + x < e* <14xe*"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "If f(x,y) = tan-* (xy), find an approximate value of f(1.1, 0.8) using the Taylor's series (i) linear approximation and {ii) quadratic approximation"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "Find the shortest distance between the line y = 10 \u2014 2x and the ellipse"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Evaluate the integral ff, (x*y)dx dy dz, where the boundary Rix?+y?<10<2<1"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Evatuate the integral fff, (2x \u2014 y \u2014 z)dx dy dz, where the boundary RiQsx<cl10sysx*7,0szex4y.  --- PAGE 38 --- Code No. D-2322/N/AICTE By"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Find the work done by the force F = (x? ~ y*) + (x + y)/ in moving a particle along the dosed path C containing the curves x + y = 0,x? + y* = 16 and y = x in the first and fourth quadrants. (b>) Let D be the region bounded by the closed cylinder x? + y? = 16,2 = 0 and z = 4. Verify the divergence theorem if v = 3x7\u00e9 + 6y7f + zk"
+        },
+        {
+          "question_number": "7",
+          "part": null,
+          "text": "{a) Evaluate the surface integral [f, F.n dA where F = 62 i + 6j + 3yk and S is the porvon of the plane 2x + 3y + 4z = 12, which is in the firs! octant. (0) Evaluate the integral [f,(\u00a5 x v).n dA by Stoke's theorem where wv = (x? \u2014 y*)\u00e9 + (y? \u2014 x7) f + zk and S is the portion of the surlace x? + y? \u2014 2by + bx = 0,4 constant, whose boundary lies in the x-y plane.  Whatsapp @ 9300930012 Send your old paper & get 10/- Hot Tet Gos HF ZH 10 VIS We, Paytm or Google Pay &"
+        }
+      ],
+      "extraction_method": "regex"
+    },
+    {
+      "paper_index": 23,
+      "subject_code": "DCVC",
+      "subject_full_name_as_printed": "CALCULUS",
+      "course_code_as_printed": "U25BSN02MT",
+      "year": 2026,
+      "month": "July",
+      "exam_session": "Main",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 3,
+      "max_marks": 60,
+      "regime": "Matrusri Autonomous",
+      "regime_evidence": "MATRUSRI ENGINEERING COLLEGE (Autonomous), R25",
+      "source_page_start": 39,
+      "source_page_end": 40,
+      "question_count": 26,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "State Cauchy\u2019s mean value theorem"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Find the first and second order partial derivatives of f(x,y) = x^3 + y^3 - 3axy"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Evaluate \u222c_S (x^2 + y^2) dy dx"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Show that the vector (2x + 3y)i - (x - y)j - (4y + 3z)k is solenoidal"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "Find the value of \u03b2(5, 2)"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Verify Rolle\u2019s theorem for F(x) = e^x(sin x - cos x)"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Obtain Taylor\u2019s polynomial expansion of the function f(x) = sin x about the point x = \u03c0/4"
+        },
+        {
+          "question_number": "2c",
+          "part": "c",
+          "text": "If f(x) = sin^-1(x), b > a > 0, using Mean Value theorem to prove that: 1/\u221a(1-b^2) < (sin^-1 b - sin^-1 a)/(b-a) < 1/\u221a(1-a^2)"
+        },
+        {
+          "question_number": "2d",
+          "part": "d",
+          "text": "Find the co-ordinates of the center of curvature at a point (x,y) of the parabola y^2 = 4ax"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Find \u2202u/\u2202x, \u2202u/\u2202y and \u2202u/\u2202z if u = (x + y + z)^x"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "If y = log(x^3 + y^3 + z^3 - 3xyz), prove that \u2202y/\u2202x + \u2202y/\u2202y + \u2202y/\u2202z = 3/(x + y + z)"
+        },
+        {
+          "question_number": "3c",
+          "part": "c",
+          "text": "Find the minimum value of x + y + z subject to the condition xyz = a^3"
+        },
+        {
+          "question_number": "3d",
+          "part": "d",
+          "text": "Show that the minimum value is 3a"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Evaluate \u222d_R y^2 dy dy dx, where R is the triangular region bounded by y = x, y = 2, x = 0"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "Evaluate \u222b_0^\u221e \u222b_0^x \u222b_0^{e^x} dz dy dx"
+        },
+        {
+          "question_number": "4c",
+          "part": "c",
+          "text": "If u = xi + yj + zk, prove that: div u = 3 and curl u = 0"
+        },
+        {
+          "question_number": "4d",
+          "part": "d",
+          "text": "Find the directional derivative of xyz^2 + xz at (1,1,1) in the direction of the normal to the surface 3xy^2 + y^2 = z at (0,1,1)"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Find the total work done in moving a particle in a force field given by F = 3xyi - 5zj + 10xk along the curve x = t^2 + 1, y = 2t^2, z = t^3 from t = 1 to t = 2"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Using divergence theorem, evaluate \u222c_S F \u00b7 n dS where F = x^2 i + y^2 j + yz k and S is the surface of the cube"
+        },
+        {
+          "question_number": "5c",
+          "part": "c",
+          "text": "Prove that \u222b_0^1 \u222b_x^{\u221ax} dydx = 1/6, where G is bounded by y = x and y = \u221ax"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Prove that at(0, n) = 2\u222b_0^{\u03c0/2} sin^{2m-1}\u03b8 cos^{2n-1}\u03b8 d\u03b8"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "Define Beta and Gamma functions"
+        },
+        {
+          "question_number": "6c",
+          "part": "c",
+          "text": "Evaluate \u222b_0^1 y^4(1-y^2)^{1/2} dy"
+        },
+        {
+          "question_number": "6d",
+          "part": "d",
+          "text": "Evaluate \u222b_0^1 (x log x)^3 dx"
+        },
+        {
+          "question_number": "7",
+          "part": null,
+          "text": "Verify Green\u2019s theorem for \u222e (xy + y^2) dx + x^2 dy"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 24,
+      "subject_code": "DCVC",
+      "subject_full_name_as_printed": "CALCULUS",
+      "course_code_as_printed": "U25BSN02MT",
+      "year": 2026,
+      "month": "February",
+      "exam_session": "Main",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": 3,
+      "max_marks": 60,
+      "regime": "Matrusri Autonomous",
+      "regime_evidence": "MATRUSRI ENGINEERING COLLEGE (Autonomous), R25",
+      "source_page_start": 41,
+      "source_page_end": 42,
+      "question_count": 26,
+      "questions": [
+        {
+          "question_number": "1",
+          "part": null,
+          "text": "Discuss the applicability of Rolle\u2019s Theorem to the function f(x) = x^2(1 \u2212 x) in the interval [1, 2]"
+        },
+        {
+          "question_number": "1",
+          "part": null,
+          "text": "If z = ax^2 + ey, find \\(\\frac{\\partial y}{\\partial x}\\)"
+        },
+        {
+          "question_number": "1",
+          "part": null,
+          "text": "Compute div(\\(\\phi\\)), where \\(\\phi = xyz\\,\\mathbf{i} + 2xz^2\\,\\mathbf{j} - y^2\\,\\mathbf{k}\\)"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Verify Cauchy\u2019s mean value theorem for f(x) = sin x, g(x) = cos x in [0, \\pi/2]"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Find the radius of curvature"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "If u = f(xy), where x^2 + y^2 + 3xy = 1, find \\(\\frac{du}{dx}\\)"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Discuss the maxima and minima of x^y(1 \u2212 x \u2212 y), x > 0, y > 0"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Find the directional derivative of the function \\(\\phi = x^2 - y^2 + 2z^2\\) at the point P(1, 2, 3) in the direction of the line PQ, where Q is the point (5, 0, 4)"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "Find the angle between the surfaces x^2 + y^2 + z^2 = 9 and z = x^2 + y^2 \u2212 3 at the point (2, \u22121, 2)"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "If \\(\\vec{F} = 3x^2\\,\\mathbf{i} - y^2\\,\\mathbf{j}\\), evaluate \\(\\int_C \\vec{F} \\cdot d\\vec{r}\\), where C is the curve in the XY-plane y = 2x^2 from (0, 0) to (1, 2)"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Evaluate \\(\\iint_S \\vec{F} \\cdot \\hat{n}\\, ds\\), where \\(\\vec{F} = 2\\mathbf{i} + \\mathbf{j} + 3y\\mathbf{k}\\)"
+        },
+        {
+          "question_number": "5c",
+          "part": "c",
+          "text": "Verify Green\u2019s theorem for \\(\\vec{F}\\)"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Prove that \\(\\int (\\log x)^n \\, dx\\), where n is a positive integer and m > 1"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "Using Beta function"
+        }
+      ],
+      "extraction_method": "llm"
+    }
+  ]
+}

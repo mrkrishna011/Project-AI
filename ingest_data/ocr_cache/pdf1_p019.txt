@@ -1,0 +1,52 @@
+| R25 | Code Now: U2SESNOIEE
+
+Calculate:
+
+(i) Active power
+(1) Reactive power
+(Hi) Apparent power
+
+4 Discuss the principle of operation DC generator, (5) 3 2
+(by Explain the classification of DC generators with their (5) 3 2
+circuits.
+(OR)
+
+Ww What is DC motor? Discuss its classification along with (5) 3 2
+applications.
+(d) A DC shunt motor is supplied with 250 V and draws an (5) % 4
+armature current of 15 A. Lf the armature resistance is 0.6
+Q, calculate the back emf and power developed by the
+armature.
+
+3 (a) Derive the EMF equation of a transformer and explain (5) 4° 2
+the significance of each term.
+
+(b) A IOKVA transformer has full load copper loss of 500 W (5) 4 4
+and iron loss of 200 W. Caleulate the efficiency at full load
+
+and unity power factor,
+(OR)
+Va Discuss bout different losses and efficiency in a (5) 4 2
+transformer.
+
+Se Explain the working principle of a Capacitor run single- (5) 4 2
+phase induction motor with a neat diagram.
+
+6 4) What is Miniature Circuit Breaker (MCB)? Explain its (3) 5 2
+working.
+What is earthing? Explain the need for earthing, 2
+(OR)
+
+(c) What is two-part tariff. Discuss its advantages —
+(d) A domestic consumer has the following load:
+* 8 CF lamps of 20 W each
+
+‘ 4 cciling fans of 80 W each
+
+* | air conditioner of 1500 W
+
+Ifall loads operatefor 10 hours/day, cal
+
+energy consumption in kWh
+cnenee
+

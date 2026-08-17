@@ -1,0 +1,68 @@
+cERING Code No. 15161/AICTE
+N
+
+FACULTY OF ENG! ;
+examinatj
+'0n, July 2021
+
+B.E. | - Semester (AICTE) (Main) (New
+
+Subject: Programming for problem Solving
+
+Time: 2 Hours
+Max. Marks: 70
+
+Note: (i) First question i ree
+oe questio n is compulsory and answer any thr? Westions from the remaining
+(ii) Answer to each question must be written at one Place only and in the same order
+m as they occur in the question paper.
+(iii) Missing data, if any, may be suitably assumed:
+
+1 Answer any four questions, (44 = 16 Marks)
+
+(a) Differentiate compiler and interpreter
+
+(b) What is self-referential structure and given example?
+
+(c) What is a file? What are file operations?
+
+(d) In what way does an array differ from an ordinary variable?
+(e) Write the algorithm for tinear search.
+
+(f) Define string. List any four string manipulation fufictions.
+(g) Write a function to find the sum of digits of a given number.
+
+& “ay ee
+- (3x18 = 54 Marks)
+
+2 (a) Draw a flowchart to find the root of a quadratic equation.
+, (o) Explain about computer component mdetall
+
+3 (a) Explain different ways of p ssing 2 uments to function with example.
+(b) Write a C program to add thé pre numbers of a certain range (0 to 10).
+Fr “He
+
+4 (a) Explain how arrays are passed to a function with an example.
+(b) Write a program to find the second maximum in an array using function.
+2 ¢
+
+5 (a) Howis a str cute, data type different from an array? Explain with an example”.
+(b) Write a pragiag nto display the prime numbers in a Fibonacci series using recursion.
+
+uld have data types when their size is always 4 bytes (in a 32-bit “
+
+ctive of the variable they are pointing to?
+0 copy contents from one existing file into another file. «
+
+6 (a}Why pataters sho
+machine), irrespe
+(b) Write a program t
+
+by reference.
+
+7 (a) Write a short notes on call
+hm with suitable example.
+
+(b) Explain tinear search algorit
+
+PERE

@@ -1,0 +1,3169 @@
+{
+  "source_pdf": "MODE, PHYSICS,PPS-PYTHON, ENGLISH.pdf",
+  "papers": [
+    {
+      "paper_index": 0,
+      "subject_code": "MODE",
+      "subject_full_name_as_printed": "ENGINEERING MATHEMATICS-II",
+      "course_code_as_printed": "E-5612/N/BL/AICTE",
+      "year": 2023,
+      "month": "September/October",
+      "exam_session": "Regular",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 3,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "OU AICTE code E-5612/N/BL/AICTE",
+      "source_page_start": 1,
+      "source_page_end": 2,
+      "question_count": 28,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "If the sum of the eigen values of A=|-2 k 5] is \u201410, 0 3 2"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Define an exact differential equation. v7"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Solve x?y\" \u2014 2xy' - 4y = 0. m/2"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Evaluate J sin\u2019@cos\u00b0@ d@ using Gamma and Beta functions. 0 ww"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "Find L{e~** t?}. i wm"
+        },
+        {
+          "question_number": "1f",
+          "part": "f",
+          "text": "Find the matrix of the quadrati\u00a2 form t,, eed 2 Q= 2xP RAK, + Sxp \u2014 6xyxz + Bx2xX3 \u2014 10x3%,. . . K"
+        },
+        {
+          "question_number": "1g",
+          "part": "g",
+          "text": "Obtain the singular solution of y=xy'- y . # 2 -1 3 2"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Find the\u2019rank ofthe matrix 4=|-4 0 3 5 lby reducing to echelon form. ~~. 7 2 1 4 3 2"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Verify Cayley-Hamilton theorem for A +| ' and hence find A7!"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Solve (x? + y*)dx - xy*dy = 0"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Find the orthogonal trajectories of the family of circles passing through (0,2) and (0, -2).  --- PAGE 2 --- Code No. E-5612/N/BL/AICTE -2- d?y dy _ 25- :"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Solve \u2014 +5 7 + 4y = 3e *+2x+4sinx"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "Solve oy + y = tanx by the method of variation of parameters. T'(m) U(n) T(m+n)_"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "State Rodrigue's formula and hence find Po(x), P; (x), P,(x) and P;(x)"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Find (i) L{\u201c} and (ii) L{e~* sin? \u00a2} we"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "Using Laplace transforms, solve #2 + 25y = 10 cosSt, 5 * y'(0) = 0"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Prove that (m,n) ="
+        },
+        {
+          "question_number": "7a",
+          "part": "a",
+          "text": "Find the values of 2 and y for which the system equations x+y +z = 3, x+2y+2z=6, x+y +3z = uhas (i) no solution (ii)\u2019a unique solution and (iii) infinite number of solutions. KS % . \u201cth, ]"
+        },
+        {
+          "question_number": "7b",
+          "part": "b",
+          "text": "Using convolution theorem, find L~? {\u2014-}. or s(s3+4) ~My gt * 4 a"
+        }
+      ],
+      "extraction_method": "regex"
+    },
+    {
+      "paper_index": 1,
+      "subject_code": "MODE",
+      "subject_full_name_as_printed": "ENGINEERING MATHEMATICS-II",
+      "course_code_as_printed": "2712",
+      "year": 2022,
+      "month": "August/September",
+      "exam_session": "Regular",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 3,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "OU code 2712",
+      "source_page_start": 3,
+      "source_page_end": 4,
+      "question_count": 30,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "Find the rank of the matrix [1 -1 0; 2 1 -3; 0 2 ?]"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Solve (hx + by + f)dy + (ax + hy + g)dx = 0"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Find the Particular Integral of (D^2 + P)y = 5e^x"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Determine whether z is analytic or not"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "For the conformal transformation W = z^2, find the coefficient of magnification at z = 2 + i"
+        },
+        {
+          "question_number": "1f",
+          "part": "f",
+          "text": "Define Cauchy's-Riemann Theorem"
+        },
+        {
+          "question_number": "1g",
+          "part": "g",
+          "text": "Find Integrating factor of (2x logx - xy)dy + 2ydx = 0"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Find the values of k such that the system of equations x + ky + 3z = 0, 4x + 3y + kz = 0, 2x + y + 2z = 0 has non-trivial solution"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Reduce the following Quadratic form into Sum of squares by an orthogonal transformation and give the matrix of transformation and discuss with nature: x^2 + 2y^2 - 7z^2 - 4xy + 8xz"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Find the orthogonal trajectory of family of curves r^n sinn\u03b8 = a^n"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Solve y' + y tanx = cosx, y(0) = 0"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Solve (x^2D^2 - xD - 3)y = x^2 logx"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "Using the Method of Variation of Parameters solve y'' + 4y = tan 2x"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Use Cauchy's Integral formula to evaluate \u222e_C (sin \u03c0z^2 + cos \u03c0z^2)/(z^2 - 2z) dz, where C is the circle |z| = 3"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Show that e^x(x cos y - y sin y) is a harmonic function. Find the analytic function for which e^x(x cos y - y sin y) is imaginary part"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Find the bilinear transformation which maps the points z = 1, i, -1 into the points w = i, 0, -i"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "Find the residue of z/((z - 1)^4(z - 2)(z - 3)) at a pole of order 4"
+        },
+        {
+          "question_number": "7a",
+          "part": "a",
+          "text": "Evaluate \u222e_C e^(2z)/(z(i - z)^2) dz around C: |z - 1| = 3"
+        },
+        {
+          "question_number": "7b",
+          "part": "b",
+          "text": "Evaluate \u222e_C (1 - 2z)/[z(z - 1)(z - 2)] dz, where C is the circle |z| = 1.5 by using Cauchy's Residue Theorem"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 2,
+      "subject_code": "MODE",
+      "subject_full_name_as_printed": "MATHEMATICS-II",
+      "course_code_as_printed": "D-2333/N/BL/AICTE",
+      "year": 2022,
+      "month": "September/October",
+      "exam_session": "Regular",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 3,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "OU AICTE code D-2333/N/BL/AICTE",
+      "source_page_start": 5,
+      "source_page_end": 6,
+      "question_count": 27,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "If 4 is an eigenvalue of a non-singular matrix A, show that |A|/4 is an eigenvalue of Adj A"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Obtain the general solution of the differential equation y'' = y + e^x"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Find the second order differential equation for which e^x, e^-x are solutions"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Prove that erf(x) + erfc(x) = 1"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "Find L{cos t - sin t}"
+        },
+        {
+          "question_number": "1f",
+          "part": "f",
+          "text": "Find the matrix of the quadratic form Q = 2(x^2 + xy + y^2)"
+        },
+        {
+          "question_number": "1g",
+          "part": "g",
+          "text": "Find a particular integral of y'' + 2y' + y = sin x"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Show that the system of equations x - 3y - z + 10 = 0, 3x + y - 4z = 0, 2x + 5y + 6z - 13 = 0 is consistent and solve the same"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Verify Cayley-Hamilton theorem for A = [[2, 1, 1], [-1, 2, -1], [1, -1, 2]]"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Find the general solution of (x + y^2)dx - xy^2 dy = 0"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Solve the differential equation xy(1 + x^2) = y^3 dx/dy"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Solve y'' - y = e^x + e^-x"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "Solve x^2y'' - 2xy' + 2y = x^3 e^x"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Prove that B(m, n) = B(n, m) and B(m + 1, n) + B(n + 1, m) = B(m, n)"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Find the power series solution of the differential equation (1 - x^2)y'' - 2xy' + 2y = 0 about the origin"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Evaluate \u222b\u2080^\u221e e^-t sin t dt using Laplace transform"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "Apply convolution theorem to find L^-1{1/(s(s^2 + a^2))}"
+        },
+        {
+          "question_number": "7a",
+          "part": "a",
+          "text": "Define rank of a matrix. Find all values of k such that the rank of the matrix A = [[k, -1, 0, 0], [0, k, -1, m], [1, 0, 1, 1], [0, 0, k, -1]] is equal to 3"
+        },
+        {
+          "question_number": "7b",
+          "part": "b",
+          "text": "Find the orthogonal trajectories of the family of curves ar^2 + br + c = 0, where a, b, c are arbitrary constants and r is the parameter"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 3,
+      "subject_code": "MODE",
+      "subject_full_name_as_printed": "ENGINEERING MATHEMATICS-II",
+      "course_code_as_printed": "1201",
+      "year": 2021,
+      "month": "October",
+      "exam_session": "Regular",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 2,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "OU code 1201",
+      "source_page_start": 7,
+      "source_page_end": 8,
+      "question_count": 29,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "Find the rank of the matrix A = [1 0 1; 3 1 0]"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Check whether the following vectors are linearly dependent or not. If so, find the relation between them. x1 = (1,3,4,2), x2 = (3,-5,2,2), x3 = (2,-1,3,2)"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Find the orthogonal trajectories of the family of curves y = ce^x, c is parameter"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Show that x, x^2, x^3 are linearly independent on any interval J"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "Find the constants a, b such that the function f(z) = x - 2ay + i(bx - ay) is analytic"
+        },
+        {
+          "question_number": "1f",
+          "part": "f",
+          "text": "Expand f(z) about z = 2 in Taylor\u2019s series"
+        },
+        {
+          "question_number": "1g",
+          "part": "g",
+          "text": "Solve y''' + 2y'' + 2y' = 0"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Solve the system of equations 4x + 2y + z + 3w = 0, 6x + 3y + 4z + 7w = 0, 2x + y + w = 0"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Using Cayley-Hamilton theorem, find A^8, if A = [1 9; 1 1]"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Solve y' + 4xy + xy^2 = 0"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Find the general solution of the differential equation y' = y^2 - (2x-1)y + x^2 - x + 1, if y = x is solution of the equation"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Using the method of variation of parameters, solve y'' + y = cosec x"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "Solve (D^2 - 4)y = 2cos^2 x"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Evaluate \u222e [(2z + 1)/(z(2z^2 - 1))] dz, C: |z| = 1, using Cauchy's integral formula"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Show that u(x, y) = 2x + y^3 - 3x^2y is harmonic, find its harmonic conjugate and corresponding analytic function f(z)"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Expand f(z) = 1/(z(z-2)) in the region (i) 0 < |z-1| < 2 (ii) 1 < |z| < 2"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "Find the Bilinear Transformation which maps the points -1, 0, 1 in the z-plane onto the points 1, i, -1 in the w-plane"
+        },
+        {
+          "question_number": "7a",
+          "part": "a",
+          "text": "Evaluate the integral \u222b\u2080^{2\u03c0} d\u03b8/(1 - 2a cos\u03b8 + a^2) where a is the complex constant and (i) |a| < 1 (ii) |a| > 1"
+        },
+        {
+          "question_number": "7b",
+          "part": "b",
+          "text": "Solve 2x^2y'' + 3xy' - 3y = x^3"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 4,
+      "subject_code": "MODE",
+      "subject_full_name_as_printed": "Mathematics - II",
+      "course_code_as_printed": "15265/AICTE",
+      "year": 2021,
+      "month": "October",
+      "exam_session": "Regular",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 2,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "OU AICTE code 15265",
+      "source_page_start": 9,
+      "source_page_end": 10,
+      "question_count": 27,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "Find the rank of the matrix \\(\\begin{bmatrix}1 & 2 & 2 \\\\ 2 & 3 & 4 \\\\ 9 & 13 & 14\\end{bmatrix}\\)"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Solve \\(4z'' + 9z = e^x\\)"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Solve \\((D^2 + 9)y = \\sin 3x\\)"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Evaluate \\(\\int e^x(Q-e^x)\\,dx\\) in terms of \\(\\Gamma\\) function"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "Find \\(L\\{y'e^t + \\sin t\\}\\)"
+        },
+        {
+          "question_number": "1g",
+          "part": "g",
+          "text": "Evaluate \\(\\int_{-a}^{a} x^n P_n(x)\\,dx\\) as a polynomial of \\(x\\)"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Find the eigen values and eigen vectors of the matrix \\(A=\\begin{bmatrix}11 & -4 & -7 \\\\ 7 & -2 & -5 \\\\ 10 & -4 & -6\\end{bmatrix}\\)"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Reduce the quadratic form \\(8x_1^2 + 7x_2^2 + 3x_3^2 + 12x_1x_2 + 4x_1x_3 - 8x_2x_3\\) into canonical form"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Solve \\(p(x+y)^2dx - x^2dy = 0\\)"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Solve \\((2xy+1)dx + x(1+2xy-2y^2)dy = 0\\)"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Solve \\(y'' + 4y = x\\cos x\\)"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "Solve \\(y'' + 2y' + y = e^{-x}\\log x\\) by the method of variation of parameters"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Find the power series solution of the differential equation \\(y'' + 2xy' + y = 0\\) about the origin"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Evaluate \\(\\int_0^\\infty \\frac{dx}{(1+x^4)}\\)"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Find \\(L^{-1}\\{\\tan^{-1}(5u)\\}\\)"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "Find \\(L^{-1}\\left\\{\\frac{7}{s^2+1}\\right\\}\\)"
+        },
+        {
+          "question_number": "7a",
+          "part": "a",
+          "text": "Find the orthogonal trajectories of the family of curves \\(y^2 + 3x^2 = c\\), where \\(c\\) is arbitrary constant"
+        },
+        {
+          "question_number": "7b",
+          "part": "b",
+          "text": "Solve \\(x^2y'' - xy' - 3y = 2^x\\log x\\)"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 5,
+      "subject_code": "MODE",
+      "subject_full_name_as_printed": "Mathematics - II",
+      "course_code_as_printed": "2882/AICTE/M",
+      "year": 2020,
+      "month": "November",
+      "exam_session": "Regular",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 2,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "OU AICTE code 2882/AICTE/M",
+      "source_page_start": 11,
+      "source_page_end": 12,
+      "question_count": 34,
+      "questions": [
+        {
+          "question_number": "1",
+          "part": null,
+          "text": "Examine whether the vectors (1, 2), (3, 4), (3, 7) are linearly independent"
+        },
+        {
+          "question_number": "2",
+          "part": null,
+          "text": "If 1, -1, 2 are the eigen values of a 3 x 3 matrix A, find the eigen values of matrix A^2 - 2A + I"
+        },
+        {
+          "question_number": "3",
+          "part": null,
+          "text": "Define exact differential equation"
+        },
+        {
+          "question_number": "4",
+          "part": null,
+          "text": "Find the singular solution of the Clairaut's equation y = px + p^2"
+        },
+        {
+          "question_number": "5",
+          "part": null,
+          "text": "Find the complementary function of (D^2 + D + 1)^2 y = 0"
+        },
+        {
+          "question_number": "6",
+          "part": null,
+          "text": "Solve x^2 y'' + 2x y' = 0"
+        },
+        {
+          "question_number": "7",
+          "part": null,
+          "text": "Evaluate \\Gamma\\left(-\\frac{1}{2}\\right)"
+        },
+        {
+          "question_number": "8",
+          "part": null,
+          "text": "State Rodrigues' formula and hence find P_3(x)"
+        },
+        {
+          "question_number": "9",
+          "part": null,
+          "text": "Find L{e^t sin t cos t}"
+        },
+        {
+          "question_number": "10",
+          "part": null,
+          "text": "Evaluate \\int_0^\\infty e^{-t}\\,dt using Leibniz theorem"
+        },
+        {
+          "question_number": "11a",
+          "part": "a",
+          "text": "Test for consistency and solve the following system of equations: x_1 + 2x_2 + x_3 = 2, 3x_1 + x_2 - 2x_3 = 1, 4x_1 - 3x_2 - 4x_3 = 3, 2x_1 + 4x_2 + 4x_3 = 4"
+        },
+        {
+          "question_number": "11b",
+          "part": "b",
+          "text": "Find the characteristic equation of A = [[4, 3, 1], [2, 1, -2], [2, 1, 4]] and hence find A^{-1}"
+        },
+        {
+          "question_number": "12a",
+          "part": "a",
+          "text": "Solve (3x^2y^2 + 2xy)dx + (2x^3y + x^2)dy = 0"
+        },
+        {
+          "question_number": "12b",
+          "part": "b",
+          "text": "Find the orthogonal trajectories of the family of parabolas y^2 = 2cx + c^2"
+        },
+        {
+          "question_number": "13a",
+          "part": "a",
+          "text": "Find the general solution of the differential equation ay'' + by' + cy = e^{ax}\\tan y"
+        },
+        {
+          "question_number": "13b",
+          "part": "b",
+          "text": "Solve y'' + 2y' + 2y = e^x cos x by the method of variation of parameters"
+        },
+        {
+          "question_number": "14a",
+          "part": "a",
+          "text": "Evaluate \\int_0^1 \\sqrt{1-x}\\,dx using Beta and Gamma functions"
+        },
+        {
+          "question_number": "14b",
+          "part": "b",
+          "text": "Show that P_{2n}(0) = (-1)^n \\frac{(2n)!}{2^{2n}(n!)^2} and P_{2n+1}(0) = 0"
+        },
+        {
+          "question_number": "15a",
+          "part": "a",
+          "text": "Find the inverse Laplace transform of \\log\\left(\\frac{s}{s+6}\\right)"
+        },
+        {
+          "question_number": "15b",
+          "part": "b",
+          "text": "Apply Laplace transforms to solve y'' + y = 3\\cos 2x, y(0) = 0, y'(0) = 0"
+        },
+        {
+          "question_number": "16",
+          "part": null,
+          "text": "Reduce the quadratic form Q = 2(xy + yz + zx) to canonical form using orthogonal transformation"
+        },
+        {
+          "question_number": "17a",
+          "part": "a",
+          "text": "Show that \\Gamma\\left(\\frac{1}{2}\\right) = \\sqrt{\\pi}"
+        },
+        {
+          "question_number": "17b",
+          "part": "b",
+          "text": "Apply convolution theorem to find L^{-1}\\left\\{\\frac{1}{(s^2+1)(s-1)}\\right\\}"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 6,
+      "subject_code": "MODE",
+      "subject_full_name_as_printed": "Engineering Mathematics - II",
+      "course_code_as_printed": "11377/CBCS",
+      "year": 2018,
+      "month": "Nov/Dec",
+      "exam_session": "Supplementary",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 3,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "OU CBCS code 11377",
+      "source_page_start": 13,
+      "source_page_end": 14,
+      "question_count": 34,
+      "questions": [
+        {
+          "question_number": "1",
+          "part": null,
+          "text": "Solve ydy/dx = gx"
+        },
+        {
+          "question_number": "2",
+          "part": null,
+          "text": "Find the orthogonal trajectories of the family of curves r = c\u03b8?"
+        },
+        {
+          "question_number": "3",
+          "part": null,
+          "text": "Solve x\u00b2y'' + xy' - y = 0"
+        },
+        {
+          "question_number": "4",
+          "part": null,
+          "text": "Find a particular integral of (D\u00b3 + p)y = x?"
+        },
+        {
+          "question_number": "5",
+          "part": null,
+          "text": "Using power series method, find the general solution of y' = xy about the origin"
+        },
+        {
+          "question_number": "6",
+          "part": null,
+          "text": "Evaluate \u222b x\u00b0 P\u209a(x) dx"
+        },
+        {
+          "question_number": "7",
+          "part": null,
+          "text": "Prove that B(m, n) = 2 \u222b cos^{2m-1} \u03b8 sin^{2n-1} \u03b8 d\u03b8"
+        },
+        {
+          "question_number": "8",
+          "part": null,
+          "text": "Evaluate \u222b x\u00b0 J\u209a(x) dx in terms of Bessel\u2019s functions"
+        },
+        {
+          "question_number": "9",
+          "part": null,
+          "text": "Find L{sin 2 cosh 2}"
+        },
+        {
+          "question_number": "10",
+          "part": null,
+          "text": "Obtain the inverse Laplace transform of s\u03b3/(s\u03b1 + ...)"
+        },
+        {
+          "question_number": "11a",
+          "part": "a",
+          "text": "Solve xydx + (x\u00b2 + 2y\u00b2 + 2h)y = 0, y(0) = 1"
+        },
+        {
+          "question_number": "11b",
+          "part": "b",
+          "text": "Find the general solution of the Riccati\u2019s equation dy/dx = 3y\u00b2 + (1 + 6x)y + 3x\u00b2 + x + 1 if y = x is a particular solution"
+        },
+        {
+          "question_number": "12a",
+          "part": "a",
+          "text": "Solve the initial problem y''' + 4y'' - 2y = 0, y(0) = 2, y'(0) = 2, y''(0) = -3"
+        },
+        {
+          "question_number": "12b",
+          "part": "b",
+          "text": "Solve y'' + 4y' + 4y = e^{7x} sin x by the method of variation of parameters"
+        },
+        {
+          "question_number": "13a",
+          "part": "a",
+          "text": "Prove that P\u2099(x) = 1/(2\u207f n!) d\u207f/dx\u207f (x\u00b2 - 1)\u207f"
+        },
+        {
+          "question_number": "13b",
+          "part": "b",
+          "text": "Using the generating function of Legendre polynomial, prove that P\u2082\u2099(0) = (-1)\u207f\u00b71,3,5.../(2,4,6...2n) and P\u2082\u2099\u208a\u2081(0) = 0"
+        },
+        {
+          "question_number": "14a",
+          "part": "a",
+          "text": "Prove that \u222b_{-1}^{1} y^{2n}/\u221a(1 - y\u00b2) dy = (2n)! \u03c0 / (2^{2n} (n!)\u00b2), n is a positive integer"
+        },
+        {
+          "question_number": "14b",
+          "part": "b",
+          "text": "Express J_{-5/2}(x) in terms of sine and cosine functions"
+        },
+        {
+          "question_number": "15a",
+          "part": "a",
+          "text": "Evaluate \u222b\u2080^\u221e"
+        },
+        {
+          "question_number": "15b",
+          "part": "b",
+          "text": "Find L^{-1}[ e^{-as} / \u221a(s\u00b2 - 4) ] using convolution theorem"
+        },
+        {
+          "question_number": "16a",
+          "part": "a",
+          "text": "If the temperature of the air is 30\u00b0C and the substance cools from 100\u00b0C to 70\u00b0C in 15 minutes, then find the time at which the temperature will be 40\u00b0C"
+        },
+        {
+          "question_number": "16b",
+          "part": "b",
+          "text": "Solve (D - 1)\u00b2 y = e^x"
+        },
+        {
+          "question_number": "17a",
+          "part": "a",
+          "text": "Prove that"
+        },
+        {
+          "question_number": "17b",
+          "part": "b",
+          "text": "Find L{f(t)}, where f(t) = x\u00b2 + cos 2x, 0 < t < 2 and f(t + 2) = f(t), t > 0"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 7,
+      "subject_code": "MODE",
+      "subject_full_name_as_printed": "MATRICES AND ORDINARY DIFFERENTIAL EQUATIONS",
+      "course_code_as_printed": "U25BSN01MT",
+      "year": 2026,
+      "month": "February",
+      "exam_session": "Regular",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": 3,
+      "max_marks": 60,
+      "regime": "Matrusri Autonomous",
+      "regime_evidence": "R25 / U25BSN01MT / MATRUSRI ENGINEERING COLLEGE (Autonomous)",
+      "source_page_start": 15,
+      "source_page_end": 16,
+      "question_count": 24,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "Check whether the vectors (1,2,3), (2,4,0), (3,0,9) are linearly independent"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "If A = [1 2 -3; 0 3 2; 0 0 -2], find the eigenvalues of A^4 + 5A^3 - 6A + 2I"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Find the integrating factor of the differential equation (2x^3y + y^4)dx + x^4dy = 0"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Solve the differential equation x - ye^y = 0"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "State second shifting property"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Reduce the following matrix to its echelon form and hence find its rank: A = [1 -2 0 1; 2 0 1 0; 3 1 -3 4; -1 -1 -1 1]"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Solve the following system using the LU decomposition method: 3x + y + 2z = 3, 2x - 3y - z = -3, x + 2y + z = 4"
+        },
+        {
+          "question_number": "2c",
+          "part": "c",
+          "text": "Discuss for what values of \u03bb, \u03bc the simultaneous equations: x + y + z = 6, x + 2y + 3z = 10, x + 2y + \u03bbz = \u03bc has no solution, has a unique solution, has infinitely many solutions"
+        },
+        {
+          "question_number": "2d",
+          "part": "d",
+          "text": "Examine whether the following system of equations is consistent: 5x + 2y + z = 0, x + 4y + z = 0, 2x + y + 4z = 0. If the system is consistent, find its solution"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "State Cayley-Hamilton theorem. Verify the Cayley-Hamilton theorem for the matrix A = [4 4 1; 2 1 -1; 1 2 1] and hence find A^-1 and A^4"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Reduce the quadratic form 2x^2 + 2y^2 + 2z^2 - 2xy - 2xz - 2yz to sum of squares form by orthogonal transformation. Also find its rank, index, signature and nature"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Solve (x^2D^2 - xD + 1)y = e^x, where D = d/dx"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "A copper ball is heated to a temperature of 80\u00b0C at t = 0 and is placed in water which is maintained at 30\u00b0C. If at time t = 3 minutes, the temperature of the ball is reduced to 50\u00b0C, find the time at which the temperature of the ball is 40\u00b0C"
+        },
+        {
+          "question_number": "4c",
+          "part": "c",
+          "text": "Find the orthogonal trajectories of the family of curves y^2 = ax^3, a being a parameter"
+        },
+        {
+          "question_number": "4d",
+          "part": "d",
+          "text": "Solve dy/dx + y/x = x^2y^2"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Solve the differential equation (D^2 - 2D + 1)y = e^x"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Solve differential equation by the method of variation of parameters: (D^2 + 4)y = tan 2x"
+        },
+        {
+          "question_number": "5c",
+          "part": "c",
+          "text": "Solve differential equation (D^2 + 1)y = x^2 + sin x"
+        },
+        {
+          "question_number": "5d",
+          "part": "d",
+          "text": "Solve differential equation by the method of variation of parameters: y'' + y = cosec x"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Find the Laplace transform of the function f(t) = (e^t + 1)^2"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "Evaluate L^-1{1/(s^2(s^2 + a^2))} using convolution theorem"
+        },
+        {
+          "question_number": "6c",
+          "part": "c",
+          "text": "Evaluate L^-1{1/(s^2 + a^2)^2}"
+        },
+        {
+          "question_number": "6d",
+          "part": "d",
+          "text": "Evaluate L^-1{1/(s^2 - 1)}"
+        },
+        {
+          "question_number": "7a",
+          "part": "a",
+          "text": "Solve the initial value problem y'' - 2y' + y = e^x with y(0) = 2 and y'(0) = -1 using Laplace transform"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 8,
+      "subject_code": "MODE",
+      "subject_full_name_as_printed": "MATRICES AND ORDINARY DIFFERENTIAL EQUATIONS",
+      "course_code_as_printed": "U25BSN01MT",
+      "year": 2026,
+      "month": "July",
+      "exam_session": "Regular",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 3,
+      "max_marks": 60,
+      "regime": "Matrusri Autonomous",
+      "regime_evidence": "R25 / U25BSN01MT / MATRUSRI ENGINEERING COLLEGE (Autonomous)",
+      "source_page_start": 17,
+      "source_page_end": 18,
+      "question_count": 24,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "State whether the following vectors are linearly independent"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "If 2, 3, 4 are the eigenvalues of a square matrix A, then find the eigenvalue of adj(A)"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Test whether the differential equation (2xy + y^2) dx + (x^2 + 2xy) dy = 0 is exact"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Find the particular integral of (D^2 + 1)y = e^x"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "Define unit step function"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Examine whether the following system of equations have a non-trivial solution and solve them: 4x + 2y + z + 3w = 0, 2x + y + w = 0"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Diagonalize the matrix A = [[-2, 6, 2], [6, 3, -2], [2, -2, 7]] by an orthogonal transformation"
+        },
+        {
+          "question_number": "2c",
+          "part": "c",
+          "text": "State Cayley-Hamilton theorem. Verify the Cayley-Hamilton theorem for the matrix A = [[...]] and hence find A^-1 and A^4"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Prove that the family of parabolas y^2 = 4a(x + a), a \u2208 R, forms a self-orthogonal system"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Solve (1 + y^2) dx + (1 - x^2)e^y dy = 0"
+        },
+        {
+          "question_number": "3c",
+          "part": "c",
+          "text": "A body is originally at 80\u00b0C and cools down to 60\u00b0C in 20 minutes. If the temperature of the air is 40\u00b0C, find the temperature of the body after 40 minutes"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Solve the differential equation (D^2 + 4)y = sin dx"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Solve the differential equation (D^2 - D)y = cosh 2x"
+        },
+        {
+          "question_number": "5d",
+          "part": "d",
+          "text": "Solve by the method of variation of parameters (D^2 - 2D)y = e^x sin x"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Evaluate L^{-1}{...}"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "Solve y'' + ay = cos 2t, given"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 9,
+      "subject_code": "PHYSICS",
+      "subject_full_name_as_printed": "Engineering Physics",
+      "course_code_as_printed": "15166/AICTE",
+      "year": 2021,
+      "month": "July",
+      "exam_session": "Regular",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": 2,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "OU AICTE code 15166",
+      "source_page_start": 19,
+      "source_page_end": 19,
+      "question_count": 15,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "Define the term of \u2018Space lattice\u2019 and Unit cell"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "What are the applications of Hall effect?"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Define ionic polarization of a dielectric material"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "State the relationship between D, E, P"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "Give few applications of superconductors"
+        },
+        {
+          "question_number": "1f",
+          "part": "f",
+          "text": "What are the applications of Lasers?"
+        },
+        {
+          "question_number": "1g",
+          "part": "g",
+          "text": "Define Numerical Aperture"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Classify crystal imperfections"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Obtain an expression for concentration of Schottky defects in the case of ionic crystals"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "What are salient features of Kronig\u2013Penney model?"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Explain the formation of allowed and forbidden energy bands based on Kronig-Penney model"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Deduce an expression for electronic polarizability"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "Describe the experimental determination of dielectric constant of dielectric material by Schering Bridge method"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Give the basic laws of Electricity and Magnetism"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Deduce Maxwell's equations in differential form"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Give an account of Weiss Molecular field theory of Ferro Magnetism"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "Explain Type-I and Type-II superconductors"
+        },
+        {
+          "question_number": "7a",
+          "part": "a",
+          "text": "Explain construction and working of Ruby Laser"
+        },
+        {
+          "question_number": "7b",
+          "part": "b",
+          "text": "Discuss the fibre drawing process (double crucible method)"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 10,
+      "subject_code": "PHYSICS",
+      "subject_full_name_as_printed": "Engineering Physics - 1",
+      "course_code_as_printed": "2504/CBCS/BL",
+      "year": 2020,
+      "month": "October",
+      "exam_session": "Backlog",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": 2,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "OU CBCS code 2504",
+      "source_page_start": 20,
+      "source_page_end": 20,
+      "question_count": 34,
+      "questions": [
+        {
+          "question_number": "1",
+          "part": null,
+          "text": "What are coherent and non-coherent sources of light?"
+        },
+        {
+          "question_number": "2",
+          "part": null,
+          "text": "What is the difference between interference and diffraction?"
+        },
+        {
+          "question_number": "3",
+          "part": null,
+          "text": "Explain about optical activity"
+        },
+        {
+          "question_number": "4",
+          "part": null,
+          "text": "Define holography and what are its applications?"
+        },
+        {
+          "question_number": "5",
+          "part": null,
+          "text": "What are different types of optical fibers?"
+        },
+        {
+          "question_number": "6",
+          "part": null,
+          "text": "Explain the piezoelectric effect"
+        },
+        {
+          "question_number": "7",
+          "part": null,
+          "text": "Explain Boltzmann's theorem on entropy and probability"
+        },
+        {
+          "question_number": "8",
+          "part": null,
+          "text": "Discuss about ensembles in thermodynamics"
+        },
+        {
+          "question_number": "9",
+          "part": null,
+          "text": "Explain de-Broglie's concept of matter waves"
+        },
+        {
+          "question_number": "10",
+          "part": null,
+          "text": "State the Poynting theorem"
+        },
+        {
+          "question_number": "11",
+          "part": "a",
+          "text": "Explain the Fraunhofer single slit diffraction"
+        },
+        {
+          "question_number": "11",
+          "part": "b",
+          "text": "Explain about Nicol's prism"
+        },
+        {
+          "question_number": "12",
+          "part": "a",
+          "text": "Explain the quarter and half wave plate"
+        },
+        {
+          "question_number": "12",
+          "part": "b",
+          "text": "Explain the production mechanism of He-Ne laser"
+        },
+        {
+          "question_number": "13",
+          "part": "a",
+          "text": "Explain about numerical aperture (NA)"
+        },
+        {
+          "question_number": "13",
+          "part": "b",
+          "text": "How can you find wavelength of ultrasonics by Debye-Sears method?"
+        },
+        {
+          "question_number": "14",
+          "part": "a",
+          "text": "Explain about Maxwell's Boltzmann statistics"
+        },
+        {
+          "question_number": "14",
+          "part": "b",
+          "text": "Derive Rayleigh-Jeans and Wien's law from Planck's law"
+        },
+        {
+          "question_number": "15",
+          "part": null,
+          "text": "Find wavelength of O2 molecule in your exam hall if room temperature is 27\u00b0C. [1 amu = 1.6 x 10^-27 kg, k = 1.38 x 10^-23 J/K] [h = 6.625 x 10^-34 J s]"
+        },
+        {
+          "question_number": "16",
+          "part": "a",
+          "text": "Find the energy of 1 A\u00b0 photon"
+        },
+        {
+          "question_number": "16",
+          "part": "b",
+          "text": "Explain about B.E. statistics"
+        },
+        {
+          "question_number": "17",
+          "part": "a",
+          "text": "Write Maxwell's equations in differential form"
+        },
+        {
+          "question_number": "17",
+          "part": "b",
+          "text": "Solve particle in a box problem with Schrodinger equation"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 11,
+      "subject_code": "PHYSICS",
+      "subject_full_name_as_printed": "Physics",
+      "course_code_as_printed": "2957/AICTE/M",
+      "year": 2020,
+      "month": "December",
+      "exam_session": "Regular",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 2,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "OU AICTE code 2957/AICTE/M",
+      "source_page_start": 21,
+      "source_page_end": 21,
+      "question_count": 34,
+      "questions": [
+        {
+          "question_number": "1",
+          "part": null,
+          "text": "Draw a plane"
+        },
+        {
+          "question_number": "2",
+          "part": null,
+          "text": "What is Burgers vector?"
+        },
+        {
+          "question_number": "3",
+          "part": null,
+          "text": "Explain the concept of a hole"
+        },
+        {
+          "question_number": "4",
+          "part": null,
+          "text": "What is a ferroelectric material, and mention their applications?"
+        },
+        {
+          "question_number": "5",
+          "part": null,
+          "text": "Write the physical significance of wave function"
+        },
+        {
+          "question_number": "6",
+          "part": null,
+          "text": "What are D, E and P and write the relation between them?"
+        },
+        {
+          "question_number": "7",
+          "part": null,
+          "text": "Distinguish between soft and hard magnetic materials"
+        },
+        {
+          "question_number": "8",
+          "part": null,
+          "text": "Prove that superconductor is a diamagnetic material"
+        },
+        {
+          "question_number": "9",
+          "part": null,
+          "text": "What is population inversion? Explain"
+        },
+        {
+          "question_number": "10",
+          "part": null,
+          "text": "Define acceptance angle and numerical aperture in fiber optics"
+        },
+        {
+          "question_number": "11",
+          "part": null,
+          "text": "Derive an equation for concentration of Frenkel defects in an ionic crystal"
+        },
+        {
+          "question_number": "12",
+          "part": null,
+          "text": "Define Hall effect and derive an equation for Hall coefficient"
+        },
+        {
+          "question_number": "13",
+          "part": null,
+          "text": "Apply Schrodinger equation to particle in one-dimensional box, and find its energy"
+        },
+        {
+          "question_number": "14",
+          "part": null,
+          "text": "Explain ferromagnetism and molecular field theory"
+        },
+        {
+          "question_number": "15",
+          "part": null,
+          "text": "Discuss the properties of superconductors and discuss BCS theory"
+        },
+        {
+          "question_number": "16",
+          "part": null,
+          "text": "Explain the construction and production mechanism of Ruby Laser"
+        },
+        {
+          "question_number": "17",
+          "part": null,
+          "text": "Derive an equation for electromagnetic wave in free space and explain Poynting theorem"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 12,
+      "subject_code": "PHYSICS",
+      "subject_full_name_as_printed": "Engineering Physics \u2013 II",
+      "course_code_as_printed": "11378/CBCS/BL",
+      "year": 2019,
+      "month": "May/June",
+      "exam_session": "Backlog",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 3,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "OU CBCS code 11378",
+      "source_page_start": 22,
+      "source_page_end": 22,
+      "question_count": 27,
+      "questions": [
+        {
+          "question_number": "1",
+          "part": null,
+          "text": "Define Space Lattice and Unit Cell"
+        },
+        {
+          "question_number": "2",
+          "part": null,
+          "text": "Classify the conductors, semiconductors and insulators based on Band theory"
+        },
+        {
+          "question_number": "3",
+          "part": null,
+          "text": "Explain the concept of magnetic domain"
+        },
+        {
+          "question_number": "4",
+          "part": null,
+          "text": "Write applications of superconductors"
+        },
+        {
+          "question_number": "5",
+          "part": null,
+          "text": "Explain the concept of hole formation"
+        },
+        {
+          "question_number": "6",
+          "part": null,
+          "text": "Give various types of polarizations in dielectric medium"
+        },
+        {
+          "question_number": "7",
+          "part": null,
+          "text": "Define fluorescence phenomenon"
+        },
+        {
+          "question_number": "8",
+          "part": null,
+          "text": "Distinguish between bulk, thin films and nanomaterials"
+        },
+        {
+          "question_number": "9",
+          "part": null,
+          "text": "Explain the concept of quantum confinement"
+        },
+        {
+          "question_number": "10",
+          "part": null,
+          "text": "Give various methods in bottom-up process of nanomaterials"
+        },
+        {
+          "question_number": "11",
+          "part": null,
+          "text": "Estimate the equilibrium concentration of Schottky defects"
+        },
+        {
+          "question_number": "12",
+          "part": null,
+          "text": "Give the concept of Band formation. Explain the Kronig-Penney Model of Band formation quantitatively"
+        },
+        {
+          "question_number": "13",
+          "part": null,
+          "text": "Explain the Weiss molecular field theory of ferromagnetism"
+        },
+        {
+          "question_number": "14",
+          "part": null,
+          "text": "Explain the Hall effect. Deduce the expression for Hall Coefficient"
+        },
+        {
+          "question_number": "15",
+          "part": null,
+          "text": "Explain various types of thermal evaporation methods for thin film formation"
+        },
+        {
+          "question_number": "16",
+          "part": null,
+          "text": "Why are nanomaterials significant? Discuss the synthesis of nanomaterials by Sol-Gel process"
+        },
+        {
+          "question_number": "17",
+          "part": null,
+          "text": "Define type-I and type-II superconductors. Explain the BCS theory of superconductors qualitatively"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 13,
+      "subject_code": "PHYSICS",
+      "subject_full_name_as_printed": "Engineering Physics - II",
+      "course_code_as_printed": "11378",
+      "year": 2018,
+      "month": "Nov/Dec",
+      "exam_session": "Supplementary",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 3,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "OU CBCS code 11378",
+      "source_page_start": 23,
+      "source_page_end": 23,
+      "question_count": 34,
+      "questions": [
+        {
+          "question_number": "1",
+          "part": null,
+          "text": "Calculate the longest wavelength that can be analyzed by rock-salt crystal of spacing 2.5 A in the first order"
+        },
+        {
+          "question_number": "2",
+          "part": null,
+          "text": "Define space lattice. How is it helpful to describe a crystal structure?"
+        },
+        {
+          "question_number": "3",
+          "part": null,
+          "text": "What are ferrites?"
+        },
+        {
+          "question_number": "4",
+          "part": null,
+          "text": "Define critical transition temperature and critical field for superconductors"
+        },
+        {
+          "question_number": "5",
+          "part": null,
+          "text": "Calculate the Hall coefficient of a specimen whose electrical conductivity is 2.12 ohm/m and charge carrier mobility is 0.3 m\u00b2/V.sec"
+        },
+        {
+          "question_number": "6",
+          "part": null,
+          "text": "Discuss the important applications of ferro-electric materials"
+        },
+        {
+          "question_number": "7",
+          "part": null,
+          "text": "Distinguish between bulk, thin films and nano materials"
+        },
+        {
+          "question_number": "8",
+          "part": null,
+          "text": "What are the applications of AFM?"
+        },
+        {
+          "question_number": "9",
+          "part": null,
+          "text": "Discuss the effect of surface to volume ratio in nano materials"
+        },
+        {
+          "question_number": "10",
+          "part": null,
+          "text": "Mention the optical and magnetic properties of nano materials"
+        },
+        {
+          "question_number": "11a",
+          "part": "a",
+          "text": "Distinguish solid materials based on band theory of solids"
+        },
+        {
+          "question_number": "11b",
+          "part": "b",
+          "text": "Discuss the seven crystal systems in terms of lattice parametric consideration and type of Bravais lattice"
+        },
+        {
+          "question_number": "12a",
+          "part": "a",
+          "text": "What are magnetic domains? Explain the hysteresis loop of ferromagnetic material"
+        },
+        {
+          "question_number": "12b",
+          "part": "b",
+          "text": "Write a note on high temperature superconductors and their applications"
+        },
+        {
+          "question_number": "13a",
+          "part": "a",
+          "text": "How is the P-N junction formed? Explain V-I characteristic graph of forward and reverse bias phenomenon in PN junction diode"
+        },
+        {
+          "question_number": "13b",
+          "part": "b",
+          "text": "How do you determine the dielectric constant by capacitance bridge method?"
+        },
+        {
+          "question_number": "14a",
+          "part": "a",
+          "text": "Explain the principle and applications of X-ray fluorescence"
+        },
+        {
+          "question_number": "14b",
+          "part": "b",
+          "text": "Explain in detail about thermal evaporation technique to prepare thin films"
+        },
+        {
+          "question_number": "15a",
+          "part": "a",
+          "text": "What are nano materials? Why do they exhibit different properties?"
+        },
+        {
+          "question_number": "15b",
+          "part": "b",
+          "text": "Discuss the ball milling synthesis of nano materials"
+        },
+        {
+          "question_number": "16a",
+          "part": "a",
+          "text": "Discuss the free electron theory of metals"
+        },
+        {
+          "question_number": "16b",
+          "part": "b",
+          "text": "Write a note on Type-I and Type-II superconductors. Explain their importance"
+        },
+        {
+          "question_number": "17a",
+          "part": "a",
+          "text": "Explain the phenomenon of ferro electricity and discuss how dielectric constant of Barium Titanate changes with temperature"
+        },
+        {
+          "question_number": "17b",
+          "part": "b",
+          "text": "Describe the working of a thin film solar cell"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 14,
+      "subject_code": "PHYSICS",
+      "subject_full_name_as_printed": "ENGINEERING PHYSICS",
+      "course_code_as_printed": "U25BSN01PH",
+      "year": 2026,
+      "month": "July",
+      "exam_session": "Regular",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 3,
+      "max_marks": 60,
+      "regime": "Matrusri Autonomous",
+      "regime_evidence": "R25 / U25BSN01PH / MATRUSRI ENGINEERING COLLEGE (Autonomous)",
+      "source_page_start": 24,
+      "source_page_end": 24,
+      "question_count": 26,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "What is the principle involved in LED? (2) 1 2"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Define (i) population inversion (ii) pumping (2) 3 J"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Show hysteresis curve of ferromagnetic materials (2) 2 2"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Give the expression of de Broglie\u2019s wavelength (2) 4 1"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "What is quantum confinement? (2) 5 1 2 (a) Obtain an expression for electron concentration in intrinsic semiconductors. (7) 1 3"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Distinguish intrinsic semiconductors & extrinsic semiconductors. (3) 1 (OR)"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "What is Hall effect? Derive an expression for Hall coefficient (A~1 3"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Mention the applications of Hall effect G3) 1 1 3 (a) What is dielectric polarization? Discuss different dielectric polarization (5) 2 3 \u201c mechanisms :"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Compare ferroelectricity and piezoelectricity? (5) 2 2 (OR)"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Classify magnetic materials (7) 2 3"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Mention the applications of superconductors 3) 2 1 4 (a) How does population inversion achieved in He- Ne laser? (7) 3 #1"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Distinguish between spontaneous and stimulated emissions. G3) 3 3 (OR)"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Derive the expressions for numerical aperture and acceptance angle of an (7) 3 3 optical fiber"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Categorize optical fibers based on refractive index profile GB) 3 3 5 (a) Discuss a particle in a one-dimensional potential box. Obtain the energy 7) 4 4 values and wave functions"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Explain the physical significance of the wave function in quantum mechanics (3) 4 2 (OR)"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Derive Schr\u00e9dinger\u2019s time-dependent wave equation. (1) 4 3"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "State and explain the No-Cloning theorem qualitatively. 3) 4 2 6 (a) Explain the ball milling method used in the top-down approach of (5) 5 2 nanomaterial fabrication"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Explain surface-to-volume ratio in nanomaterials. 6) 5 2 (OR)"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Differentiate between SEM and TEM. (5) 5 3"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Briefly describe X-ray Photoelectron Spectroscopy (XPS) and its use in (5) 5 2 material characterization KKRKKK Dace 1 nf4"
+        }
+      ],
+      "extraction_method": "regex"
+    },
+    {
+      "paper_index": 15,
+      "subject_code": "PHYSICS",
+      "subject_full_name_as_printed": "ENGINEERING PHYSICS",
+      "course_code_as_printed": "U25BSN01PH",
+      "year": 2026,
+      "month": "February",
+      "exam_session": "Regular",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": 3,
+      "max_marks": 60,
+      "regime": "Matrusri Autonomous",
+      "regime_evidence": "R25 / U25BSN01 / MATRUSRI ENGINEERING COLLEGE (Autonomous)",
+      "source_page_start": 25,
+      "source_page_end": 25,
+      "question_count": 24,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "Whatis the principle invotved in solar cell? (2) 1"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "= What are the characteristics of laser? (2) 3"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Plot the M vs H graph for type | and Type- 1 superconductors. (2) 2"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "What is quantum teleportation? (2) 4"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "Define nanomaterials and how they differ from bulk materials. (2) 5 2 (a) Obtain an expression for conductivity in intrinsic (7) 1 semiconductors"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Distinguish solids based on band theory. Q) 1 (OR)"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Explain the | V characteristics of p-n junction diode, (3) ]"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Distinguish direct and indirect band gap semiconductors . (3) ! 3 (a) Whatis dielectric polarization? Discuss different dielectnc (5) 2 polarization mechanisms"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Compare Ferroclectricity and Piezoelectricity? (5) 2 (OR)"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "What is Hysteresis? Explain Hysteresis curve ofa (5) 2 ferromagnetic material"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "What is Meissner effect? Explain briefly. (5) 2"
+        },
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "Construct Ruby laser. Describe its working principle with neat \u2014 (7) 3 energy level diagram"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Mention the applications of laser. 3) 3 (OR)"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Explain the propagation of light through optical fiber. (7) 3"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Categorize optical fibers based on modes of propagation. (3) 3"
+        },
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "Describe the Davisson-Germer experiment. (7)"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Explain the physical significance of the wave function in (3) 4 quantum mechanics. (OR)"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Derive Schr\u00e9dinger\u2019s time-independent wave equations. (7) 4"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Differentiate between classical bits and quantum bits, with (3) 4 examples"
+        },
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "Describe the sol-gel method used in the bottom-up approach. (5) 5"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Write a short nole on carbon nanotubes (CNTs). (5) a (OR)"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Discuss the unique properties of nanomatenals. (5) 5"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Mention the applications of nanomaterials. (5) 5 BT Levels 2 1 3 I 2"
+        }
+      ],
+      "extraction_method": "regex"
+    },
+    {
+      "paper_index": 16,
+      "subject_code": "PPS-PY",
+      "subject_full_name_as_printed": "PROGRAMMING FOR PROBLEM SOLVING USING PYTHON",
+      "course_code_as_printed": "U25ESN02CS",
+      "year": 2026,
+      "month": "July",
+      "exam_session": "Regular",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 3,
+      "max_marks": 60,
+      "regime": "Matrusri Autonomous",
+      "regime_evidence": "R25 / U25ESN02CS / MATRUSRI ENGINEERING COLLEGE (Autonomous)",
+      "source_page_start": 26,
+      "source_page_end": 27,
+      "question_count": 24,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "Define Variable and Identifier in Python"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "What is a module in Python?"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "What is a nested list?"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "What is a NumPy array?"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Explain logical and membership operators with examples"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Demonstrate if-else statement with syntax and example"
+        },
+        {
+          "question_number": "2c",
+          "part": "c",
+          "text": "Illustrate while loop with syntax and example"
+        },
+        {
+          "question_number": "2d",
+          "part": "d",
+          "text": "Explain the break, continue statements with examples"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Explain command line arguments with suitable program"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Explain advantages and disadvantages of recursion"
+        },
+        {
+          "question_number": "3c",
+          "part": "c",
+          "text": "Define anonymous functions in Python"
+        },
+        {
+          "question_number": "3d",
+          "part": "d",
+          "text": "Write a Python program to find sum of given numbers using recursion"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Explain string methods and functions"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "Write a Python program to perform various string operations"
+        },
+        {
+          "question_number": "4c",
+          "part": "c",
+          "text": "Compare map(), filter(), and reduce() functions"
+        },
+        {
+          "question_number": "4d",
+          "part": "d",
+          "text": "Explain index() and count() methods of tuples"
+        },
+        {
+          "question_number": "4e",
+          "part": "e",
+          "text": "Explain mathematical set operations in Python"
+        },
+        {
+          "question_number": "4f",
+          "part": "f",
+          "text": "Build a Python program for dictionary creation and accessing values"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Explain types and views with an example"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Write the difference between copy and view with an example"
+        },
+        {
+          "question_number": "5c",
+          "part": "c",
+          "text": "Explain the choice() and randrange() functions"
+        },
+        {
+          "question_number": "5d",
+          "part": "d",
+          "text": "Explain how to read CSV files using Pandas"
+        },
+        {
+          "question_number": "5e",
+          "part": "e",
+          "text": "Explain how to draw histogram with an example plot"
+        },
+        {
+          "question_number": "5f",
+          "part": "f",
+          "text": "Explain bar chart and pie chart"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 17,
+      "subject_code": "PPS-PY",
+      "subject_full_name_as_printed": "Programming for Problem Solving Using Python",
+      "course_code_as_printed": "U25ESN02CS",
+      "year": 2026,
+      "month": "February",
+      "exam_session": "Regular",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": 3,
+      "max_marks": 60,
+      "regime": "Matrusri Autonomous",
+      "regime_evidence": "R25 / U25ESN02CS / MATRUSRI ENGINEERING COLLEGE (Autonomous)",
+      "source_page_start": 27,
+      "source_page_end": 27,
+      "question_count": 24,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "What are identity operators?"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Differentiate between local and global variables"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "How are strings created in Python?"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "What is a tuple? How do you create a tuple?"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "List any two applications of Matplotlib"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Explain while loop and for loop with syntax and programs"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Explain arithmetic and comparison operators with examples"
+        },
+        {
+          "question_number": "2c",
+          "part": "c",
+          "text": "Explain the if-elif-else statement with a suitable program"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Explain command line arguments with suitable program"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Explain advantages and need of recursion"
+        },
+        {
+          "question_number": "3c",
+          "part": "c",
+          "text": "Define functions. Explain built-in functions in Python"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Write a Python program to find the factorial of a given number using recursion"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "Explain the steps involved in creating your own module"
+        },
+        {
+          "question_number": "4c",
+          "part": "c",
+          "text": "Explain membership operators (in, not in) with strings"
+        },
+        {
+          "question_number": "4d",
+          "part": "d",
+          "text": "Write a Python program to demonstrate string slicing"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Explain list methods with suitable examples"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Compare map(), filter() and reduce() functions"
+        },
+        {
+          "question_number": "5c",
+          "part": "c",
+          "text": "Explain mutable set methods and operators"
+        },
+        {
+          "question_number": "5d",
+          "part": "d",
+          "text": "Explain built-in dictionary functions and methods"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Explain the shape and reshape of NumPy arrays"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "Write a program demonstrating basic NumPy array operations"
+        },
+        {
+          "question_number": "6c",
+          "part": "c",
+          "text": "Write a program to demonstrate multiple plots using Matplotlib"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 18,
+      "subject_code": "ENGLISH",
+      "subject_full_name_as_printed": "English",
+      "course_code_as_printed": "E-5609/N/AICTE",
+      "year": 2023,
+      "month": "February/March",
+      "exam_session": "Regular",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": 3,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "OU AICTE code E-5609/N/AICTE",
+      "source_page_start": 28,
+      "source_page_end": 32,
+      "question_count": 49,
+      "questions": [
+        {
+          "question_number": "1i",
+          "part": "i",
+          "text": "The family has never been to Alps before. (article) (ii) John eats fruits in your garden. (article) (iii) Parents often insist ___ good manners. (Preposition) (iv) We should not put __with this kind of nuisance. (Preposition) tJ Fill in the blanks with appropriate affixes"
+        },
+        {
+          "question_number": "1i",
+          "part": "i",
+          "text": "He spent half an hour himself with the building. (familiar) (ii) The rate of in Brazil has been rising steadily. (employment) (iii) | told him my plan but he was very ___. (interested) (iv) This word is very difficult to spell, and even worse, it is . (pronounced) 6yGive the constituent words of the compound nouns"
+        },
+        {
+          "question_number": "1i",
+          "part": "i",
+          "text": "butterflies (ii) footprints dy Give the blends of the following words"
+        },
+        {
+          "question_number": "1i",
+          "part": "i",
+          "text": "Cyborg (ii) glimmer @)-Choose the appropriate transitions to complete the sentence"
+        },
+        {
+          "question_number": "1i",
+          "part": "i",
+          "text": "Most of the class said Friday was their favorite day of the week. ,asmall group of students reported that Wednesday is their favorite weekday. Fill in the blanks with appropriate connectives. (ii) | like to bake cakes they taste delicious. f\u00a5Thoose the correct synonym for the underlined word"
+        },
+        {
+          "question_number": "1i",
+          "part": "i",
+          "text": "Fortunately, the explosion diverted the asteroid from a course that would have sent it hurdling into our planet. rv.) change the direction of (B) look for (C) jump into (D) look through. Choose the correct antonym for the underlined word. (ii) She detests government jobs"
+        },
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "Adores (B) Approves of (C) Is fond of (Of is interested in g)/Transform the following sentences"
+        },
+        {
+          "question_number": "1i",
+          "part": "i",
+          "text": "Latha said to Hari \u201cI was waiting for the bus when he arrived.\"(Change into indirect speech) (ii) People throw away tones of rubbish every day.(Convert into passive voice)  --- PAGE 29 --- Code No: E-5609/N/AIc}, -2- (24) Read the passage and answer the questions that follow \u201cThinking Muni to be the owner of the horse statue. the American offers a one hundred rupee note to buy it. Realising that some financial element has entered the talk, Muni thinks that the man wants to buy his goats. In fact. he has always dreamt of selling his goats at a good price and setting up a small shop with the money someday. Muni is happy that he has sold his goat for one hundred rupees and the American is happy that he has bought the horse statue.\u201d"
+        },
+        {
+          "question_number": "1i",
+          "part": "i",
+          "text": "Muni is the owner of the horse statue. (TRUE / FALSE) (ii) How much money did the American offer Muni? (iii) What was Muni\u2019s dream? (iv) What made Muni and the American happy? (v) Write a short note on the author of the passage in 80 words"
+        },
+        {
+          "question_number": "4",
+          "part": null,
+          "text": "Write a paragraph in 200 words On Adventure There are activities that can be adventurous -and the benefits of it- Rock Climbing activities are a part Adventures-It brings the adventurer the thrill of physical engagement"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Read the passage and answer the questions that follow. \u201cAnd as we walk, we must make the pledge that we shail ahvays march ahead. We cannot tum back. There are those who are asking the devotees of civil nghts. \u201cWhen will you be satisfied?\u201d We can never be satisfied as long as the Negro is the victim of the unspeakable horrors of police brutality. We can never be satisfied as long as our bodies, heavy with the fatigue of travel, cannot gain lodging in the motels of the highways and the hotels of the cities. We cannol be satisfied as long as the Negro's basic mobility is from a smaller ghetto to a larger one. We can never be satisfied as long as our children are stripped of their selfhood and robbed of their dignity by signs Staling for whites only.\u201d"
+        },
+        {
+          "question_number": "3i",
+          "part": "i",
+          "text": "What is the \u201cpledge of Negroes\"? (ii) When will the Negroes get satisfaction? (iii) Give the antonym of \u201cfatigue\u201d. (iv) Give the synonym of \u201cbrutality\u201d. (v) Identify the lines and explain its significance in 60 words"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Write a Paragraph on Pollution in 200 words, demonstrating the essential structure and organisation of a paragraph. Aa Read the lines, identify the writer, the poem and answer the questions that follow. And both that moming equally lay In leaves no step had trodden black. Oh, | kept the first for another day! Yet knowing how way leads on to way, ! doubted if | should ever come back"
+        },
+        {
+          "question_number": "3i",
+          "part": "i",
+          "text": "For the poet, how do both the paths look that morning? (ii) What is the meaning of 'trodden'? (iii) Why does the poet keep the first path for another day? (iv) What is the poet's doubt? 4  --- PAGE 30 --- Code No: E-5609/N/AICTE -3- wf Write a comprehensive report on your college Sports day"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Read the passage, identify the writer, the central theme and answer the questions: If you wanted to add to the vast fund of ill-will existing in the world at this moment, you could hardly do it better than by a series of football matches behveen Jews and Arabs, Germans and Czechs, Indians and Brilish, Russians and Poles, and Italians and Jugoslavs, each match to be watched by a mixed audience of100,000 spectators. Ido not, of course, suggest that sport is one of the main causes of intemational rivalry"
+        },
+        {
+          "question_number": "5i",
+          "part": "i",
+          "text": "What will happen if a series of football matches is conducted between Indians and British? {ii) Give the meaning of \u2018rivalry\u2019. (iii) Pick out the one-word substitute for the phrase \u2018a person who watches at a show, game, or other event\u2019. (iv) The author suggests that sport is one of the main causes of international rivalry. True / False"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "What is an SOP? Outline the salient features of a winning sop. \u201c6. a) Find one word that is applicable to both the phrases in each set of items below and use them in sentences of your own"
+        },
+        {
+          "question_number": "5i",
+          "part": "i",
+          "text": "to go under a liquid (ii) an open container in the kitchen for washing dishes choose the correct word (iii) Nobody (kn\u00e9ws, nose) what you are thinking. (iv) | have (for, four, fore) dollars in my pocket. (v) | need to take a (break, brake) from this exercise! Give a formal expression of these words (vi) Sister/Brother (vii) Heavy or overweight 45f Correct the following sentences if necessary and rewrite them"
+        },
+        {
+          "question_number": "5i",
+          "part": "i",
+          "text": "My father asked why | am late. (ii) Our teacher told us. that the earth moved round the sun. (iii) Newton discovered that the force of gravitation made apples fall. (iv) He walks carefully lest he falls. (v) Sudhir said to me that he had purchased a car. (vi) | said that | had met the officer only yesterday. (vii) The teacher is taking examination. % ay Re-Arrange the jumbled sentences in the following paragraph to make a meaningful paragraph"
+        },
+        {
+          "question_number": "5i",
+          "part": "i",
+          "text": "Whatever the cause, the consequences are terrible, resulting in bodily and mental A problems such as sleeplessness, hypertension, and nervous breakdown, among others.  --- PAGE 31 --- Code No: E-S609/NIAIC), -4- (ii) According to psychologists, fear stems from a lack of experience, hardship, isolation, and a sense of inadequacy. (iii) The fact that \u2018stress\u2019 or \u2018mental pressure\u2019 has emerged as a fatal and silent killer for today\u2019s youngsters is cause for significant alarm. (iv) Children must be taught to \u2018de-stress\u2019 themselves through meditation or cultural activities in order to prevent these devastating diseases. This will install sentiments of self-confidence in them and inspire them to better face the realities of life. (v) If they are closely studied, this is due to undue mental stress"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Read the passage given below and answer the questions that follow. Air pollution is an issue which concerns us all alike. One can willingly choose or reject a food, a drink or a life comfort, but unfortunately there is little choice for the air we breathe. All, what is there in the air is inhaled by one and all living in those surroundings. @ir pollutant is defined as a substance which is present while normally it is not there or present in an amount exceeding the normal concentrations\\ It could either be gaseous _or a particulate matter. The important and harmful polluting gases are carbon monoxide, carbon dioxide, ozone and oxides of sulphur and nitrogen. The common particulate pollutants are the dusts of various inorganic or organic origins. Although we often talk of the outdoor air pol"
+        },
+        {
+          "question_number": "5i",
+          "part": "i",
+          "text": "What is an air pollutant? (ii) In what forms are the air pollutants present? (iii) Why do we feel suffocated in a closed environment? {iv) What is sick building syndrome? How is it increasing? (v) How is indoor smoking very hazardous? (vi) How can one overcome the dangers of indoor air pollution? (vii) Find the words from the above Passage which mean the same as the following:"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "giddiness Ax3n7neg"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "constant poutslen t"
+        }
+      ],
+      "extraction_method": "regex_weak"
+    },
+    {
+      "paper_index": 19,
+      "subject_code": "ENGLISH",
+      "subject_full_name_as_printed": "English",
+      "course_code_as_printed": "D-2332/N/AICTE",
+      "year": 2022,
+      "month": "September/October",
+      "exam_session": "Regular",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 3,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "OU AICTE code D-2332/N/AICTE",
+      "source_page_start": 33,
+      "source_page_end": 37,
+      "question_count": 47,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "Correct the following sentences. i. Mr. Smith is a European. ii. There is a temple besides my house"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Choose the correct alternative to fill in the blank. i. You are not eligible for a subsidized bus pass ___ you are a full-time student. (unless / moreover / although) ii. The train was delayed ___ bad weather. (in view of / because of / resulting)"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "Convert the passage into Passive voice. My uncle painted this picture. Someone has offered him a lot of money for it. He will deliver the painting tomorrow"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "Convert the sentences into reported speech. i. I said to her, \"Please come early.\" ii. The principal said, \"What were you doing when I saw you?\""
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "Write the correct form of the verb supplied. i. Robin (sell) his car by next Sunday. ii. At this time tomorrow morning, they (begin) working"
+        },
+        {
+          "question_number": "1f",
+          "part": "f",
+          "text": "Give gender-neutral expressions for the following nouns. i. Housewife ii. Freshman iii. Negro iv. Policeman"
+        },
+        {
+          "question_number": "1g",
+          "part": "g",
+          "text": "Give the equivalents of the following. i. emoticon ii. education + entertainment iii. differently abled iv. economically marginalized"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "Read the passage and answer the questions that follow. His wife lit the domestic fire at dawn, boiled water in a mud pot, threw a handful of millet flour, added salt, and gave him his first nourishment for the day. When he started out she would put in his hand a packed lunch, once again the same millet cooked in a ball, which he could swallow with a raw onion at midday. She was old, but he was older and needed all the attention she could give him in order to be kept alive. (i) What did Muni's wife do early in the morning? (ii) After boiling the water in a mud pot, she added some rice. (TRUE / FALSE) (iii) Give the one-word substitute of the phrase \u2018the food necessary for growth, health, and good condition\u2019. (iv) Why does she give so much attention to him?"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Write a paragraph in about 200 words from the given hint and give a suitable title. Junk food --- nutritional value --- is marketed --- healthy --- are high in saturated fats --- sugar components --- excess of salts --- lack any fiber --- popularity --- ready to eat --- cook"
+        },
+        {
+          "question_number": "3",
+          "part": null,
+          "text": "Explain the following processes of Word formation in English, with adequate examples in 150 words. i. Compounding ii. Contractions"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Read the passage and answer the questions that follow. I say to you today, my friends, so even though we face the difficulties of today and tomorrow I still have a dream. It is a dream deeply rooted in the American dream. I have a dream that one day this nation will rise up and live out the true meaning of its creed: \"We hold these truths to be self-evident, that all men are created equal.\" (i) What do you mean by the \"American Dream\"? (ii) What is the meaning of \u2018creed\u2019? (iii) What difficulties were faced by the Negroes? (iv) What is Martin Luther King\u2019s dream?"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "\"If-\" contains a multitude of characteristics deemed essential to the ideal man. List them"
+        },
+        {
+          "question_number": "4c",
+          "part": "c",
+          "text": "Write a letter requesting for Internship to the HR department, Levera E-solutions, Ltd, Hyderabad, stating why you should be hired for the internship and how you will be benefiting the Organisation"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Read the lines and answer the questions that follow. I shall be telling this with a sigh Somewhere ages and ages hence: Two roads diverged in a wood, and I- I took the one less traveled by, And that has made all the difference. (i) Give the synonym of \u2018sigh\u2019. (ii) What does the poet refer to when he says \u2018ages and ages hence\u2019? (iii) Why does the poet repeat the lines \u2018Two roads......less traveled by,\u2019 in the fourth stanza? (iv) What is the message given by the poet?"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "What is a formal report? Describe its structure and components"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Read the passage and answer the questions that follow. Dr. Arnold, generally regarded as the founder of the Modern public school, looked on games as simply a waste of time. Then, chiefly in England and the United States, games were built up into a heavily-financed activity, capable of attracting vast crowds and rousing savage passions, and the infection spread from country to country. It is the most violently combative sports, football and boxing, that have spread the widest. (i) What is Dr. Arnold's opinion about games? (ii) Give the synonym of \u2018vast\u2019. (iii) According to the passage, games were built up into a heavily-financed activity in Russia. (True / False) (iv) Which two sports are mentioned by the author as the most violently combative sports?"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "What is an SoP? Briefly describe its objective, form and structure"
+        },
+        {
+          "question_number": "7a",
+          "part": "a",
+          "text": "Read the passage and answer the questions that follow. Marie Curie was one of the most accomplished scientists in history. Together with her husband, Pierre, she discovered radium, an element widely used for treating cancer, and studied uranium and other radioactive substances. Pierre and Marie's amicable collaboration later helped to unlock the secrets of the atom. Marie was born in 1867 in Warsaw, Poland, where her father was a professor of physics. At an early age, she displayed a brilliant mind and a blithe personality. Her great exuberance for learning prompted her to continue with her studies after high school. She became disgruntled, however, when she learned that the university in Warsaw was closed to women. Determined to receive a higher education, she defiantly left Poland and en"
+        },
+        {
+          "question_number": "7b",
+          "part": "b",
+          "text": "Rearrange the following sentences to make a meaningful paragraph. A. While their trappings and forms and authority are sought to be zealously protected, their spirit and substance have been steadily slipping. B. Perceived to be corrupt, arrogant, self serving and insensitive, the executive has become the butt of ridicule. C. Our parliamentary democracy has come under heavy stress and strain often leading us to wonder what is becoming of our hallowed institutions of governance. D. The Legislature, the Executive and the Judiciary have been part of the process of decay often competing with each other in destroying the spirit of parliamentary democracy. E. Perpetuating unconscionable delays in administering justice, caught in archaic processes of its own making and turf war. F. The judiciary t"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 20,
+      "subject_code": "ENGLISH",
+      "subject_full_name_as_printed": "English",
+      "course_code_as_printed": "15279/AICTE",
+      "year": 2021,
+      "month": "September",
+      "exam_session": "Regular",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 2,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "OU AICTE code 15279",
+      "source_page_start": 38,
+      "source_page_end": 40,
+      "question_count": 21,
+      "questions": [
+        {
+          "question_number": "3i",
+          "part": "i",
+          "text": "In the fi \u2019 it iSiclaimed\u2019 becau ) \u20ac first sentence, the writer says it sone grees with the statement d a He agrees with the statement _(bheve tem item ) he wants to distance himself % the start of television (b) has been popular Some people insist on the s __ from the statement. 4 (ii) Reality television \u2018"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Has been popular sings since well before u 5008 {2) has only been __ approximately sj . (ul) Reality TV appeaig to'some because it"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Shows eligible males dating women (b) uses exotic locations (Cc) shows average people in exceptional circumstances (\u00a2) can turn ordinary People into celebrities. https:/www.osmaniaonline.com (iv) The participants in the reality show are (4), Professional actors {2) ordinary people Se el\u00e9brities. vi) Why does the author feel that reality television is an inaccurate se\u201d description? ce 2000 (d) has been popular"
+        },
+        {
+          "question_number": "3c",
+          "part": "c",
+          "text": "comedians (d) national"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Rearrange the following sentences to make a meaningful paragraph"
+        },
+        {
+          "question_number": "3i",
+          "part": "i",
+          "text": "In the west, Allied Forces had fought their way through southern Italy as far as Rome. {ii) In june 1944, Germany\u2019s military position in World War II appeared hopeless. (iii) In Britain, the task of amassing men and materials for the liberation of Northern Europe had completed. {iv) The Red Army was poised to drive the Nazis back through Poland. (v) The situation on the Eastern front was catastrophic"
+        }
+      ],
+      "extraction_method": "regex_weak"
+    },
+    {
+      "paper_index": 21,
+      "subject_code": "ENGLISH",
+      "subject_full_name_as_printed": "English",
+      "course_code_as_printed": "2881/AICTE/M",
+      "year": 2020,
+      "month": "November",
+      "exam_session": "Regular",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 2,
+      "max_marks": 70,
+      "regime": "Osmania University affiliated",
+      "regime_evidence": "OU AICTE code 2881/AICTE/M",
+      "source_page_start": 41,
+      "source_page_end": 44,
+      "question_count": 40,
+      "questions": [
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "Parents often insist good manner?\u2019 (preposition)"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "| like many of her songs, but not \\>f them are good (determiners)"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "The teacher gave of the st ents a piece of paper. (determiners) i a"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "elect +---\u2014"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "punctual +------ Cc. -\u2014--- + lock d--\u2014---+charge a"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Give the constituent words of the comp\u00e9und words: *"
+        },
+        {
+          "question_number": "3i",
+          "part": "i",
+          "text": "Webinar A ii. Smog ( )"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Give the blends of the following :"
+        },
+        {
+          "question_number": "3i",
+          "part": "i",
+          "text": "breath+ analyser ii. entertainment + educatiog \u00ab ~ sag w"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "Choose the appropriate transitions t complete the sentences: \u00abi. He was an absolute failure in meee so he decided to try aw - A} therefore B) instead C) nonetheless D) however ii. Reading ts aii cxcelient way to increa' , it can also help you improve your grammar"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "infact B) as. ) Since D) hence bd. Fill inthe flanks with appropriate Cohnectives given below: Cty? R) whereas \u2018S) since D) despite E) due to"
+        },
+        {
+          "question_number": "4i",
+          "part": "i",
+          "text": "They bought him a gift it was hi\u2019 birthday. ii. Brian is good at maths his sister is good at science your vocabulary"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Choose the correct synonym for the underlined word:"
+        },
+        {
+          "question_number": "5i",
+          "part": "i",
+          "text": "! find his views repugnant"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "amiable (3) repulsive C) amoral (D) apolitical bj Choose the correct antonym for the underlined word:"
+        },
+        {
+          "question_number": "5i",
+          "part": "i",
+          "text": "The wise say that life is meant not merely to accumulate wealth but for self-realisation"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "amass (B) produce (C) scatter J\u00ae) gather"
+        },
+        {
+          "question_number": "5c",
+          "part": "c",
+          "text": "Give a one-word substitute:"
+        },
+        {
+          "question_number": "5j",
+          "part": "j",
+          "text": "Someone who is greedy for money ii . One who travels on foot"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "She cast a beautiful spell on me. (con sert into passive)"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "East is where the sun rises from. (con vert into Active)  WOO sUTTUORTURLUSO' MMM //:Sd}Y --- PAGE 42 --- WOOD oUTTUORIURUSO\u2019 MMM //:Sd}Y"
+        },
+        {
+          "question_number": "7a",
+          "part": "a",
+          "text": "Can you please help me? (chang? into Indirect speech)"
+        },
+        {
+          "question_number": "7b",
+          "part": "b",
+          "text": "He asked me if | would like to eat'home cupcakes. (change into Direct speech) n"
+        },
+        {
+          "question_number": "8a",
+          "part": "a",
+          "text": "The constantly changing is Cyiving us crazy A)Whether .8)Weather"
+        },
+        {
+          "question_number": "8b",
+          "part": "b",
+          "text": "Which is the correct word? { will be a lot to eat at the par y tonight. Ajthere B)their C)they're"
+        },
+        {
+          "question_number": "8",
+          "part": null,
+          "text": "Fill in the blanks with the correct form \\of the verbs given in the brackets: i.. Good boys _ (obey) their eders. it. Our country (make) steacy progress under the present government A0. Match the following words in Column A with related words in\u2018Column B: 4 A B he . \u201c 1 freshman a Economical 2 chairman b Died s 3 cheap c Steward \u201cy 4 waiter / waitress d Pagsed,dway e Chairoerson f Firstar U.(a) \"A Horse and Tw . & communicate. ied (o) Expand the outli \u201cgiven below and Wite a Paragraph \u201con a moming walk\u201d in about 150 words : . good for exercise... canals... =e\""
+        },
+        {
+          "question_number": "12a",
+          "part": "a",
+          "text": "R@d the lines and explain them briefly in 150 words: \u201cIf you can fill the unforgiving minute With sixty seconds\u2019 worth of distance run, Yours is the Earth and everything that's in it, And\u2014which is more\u2014you'll be a Man, my son!\u201d \u00ab(b) Write a paragraph in about 150 words \u00bbn \u201cOnline Education\u201d is an afhusing tale about a failure to * student ex a (4xt5=60 Marks)"
+        },
+        {
+          "question_number": "13a",
+          "part": "a",
+          "text": "Explain the significance of metaphors such as \u201cmanacles of segregation\" and \u201cchains of discrimination.\" in Martin Luther King's speech \u201c! Have a Dream\u201d. , (b) Write a letter to The Municipal Commissioner, Hyderabad complaining about the \u201cbad condition of roads in your area. * * roy 14(a) Write a report on the cultural fest held in our college"
+        },
+        {
+          "question_number": "13b",
+          "part": "b",
+          "text": "Id not travel both the roads?  Code No:2881 / AICTE/M WOO sUTTUORTURLUSO' MMM //:Sd}Y --- PAGE 43 --- Woo oul[UORTURLUSO' MMM //:sdy1y4 \\?"
+        },
+        {
+          "question_number": "15b",
+          "part": "b",
+          "text": "Write a Statement of Purpose in ab? ut 150 words to the admissions committee of a reputed University, seeking admis sion into a post graduate course. i"
+        },
+        {
+          "question_number": "16a",
+          "part": "a",
+          "text": "Answer in about 150 words each!"
+        },
+        {
+          "question_number": "16i",
+          "part": "i",
+          "text": "Why did the poet get more fascin: ted with the second road than the first one in \"The Road Not Taken\"? ) - ii.\u201cT have a dream that one day evel the state of Mississippi, a state swelling with the heat of justice, sweltering wit! the heat of oppression, will be transformed into an oasis of freedom and justise.\u201d What does Martin Lu ing express in these lines? ' = , tO"
+        },
+        {
+          "question_number": "16b",
+          "part": "b",
+          "text": "Answer in about 150 words each: ; ew 3"
+        },
+        {
+          "question_number": "16i",
+          "part": "i",
+          "text": "How does George Orwell distinguish between Sports Played for Exercise and Sports played for Prestige? KR p playe estige _ OR \u00bb ii. What impression do you get from Muni's words about his wife? 4 AT. (a) Arrange the following jumbled sentences, t0 Make a meaningful paragraph. Identify the correct order from tn@ options given below:"
+        },
+        {
+          "question_number": "16a",
+          "part": "a",
+          "text": "The global location of automotive production, including that by Japanese companies, has become increatingfy dispersed in recent years"
+        },
+        {
+          "question_number": "16b",
+          "part": "b",
+          "text": "Indeed, even as the cajidpse in \u00a9 omestic production levels of the two major Japanese car prodypec began ty ease in May, their overseas production weaken considerably"
+        },
+        {
+          "question_number": "16c",
+          "part": "c",
+          "text": "Inthe atermat rip tra di:aSters jin Japan, it is clear that this has been the case. Fe, \u201cs. ;"
+        },
+        {
+          "question_number": "16d",
+          "part": "d",
+          "text": "The growth and*changing locatid\u2019: of foreign production thus means that a temporarysupply-chain description from Japan could now have large direct spillover effects in other countries that would have previously been the case"
+        },
+        {
+          "question_number": "16e",
+          "part": "e",
+          "text": "The mgst notable change over th2 past decade has been the increasing f \u2018ShaP\u00e9of final assembly undertak\u00e9n in China. + iAACBDE ii. BEACD ii. DEACB iv.ABCDE {b) Read the passage and answer the tjuestions that follow: As the rulers of the planet , humans like io think that it is the large creatures that will emerge victorious from the struggle for s.irvival. However nature teaches us the opposite, it is often the smallest species |hat are the toughest and the most adaptable. A perfect example is the Hum ning bird which is found in America. One species of the humming bird known as the bee humming bird ranks as the world's smatlest and lightest bird and is barely visible when it is in flight. Humming birds are the only birds that cary fly backwards. They feed mainly on the nectar of flowers, a "
+        },
+        {
+          "question_number": "16d",
+          "part": "d",
+          "text": "Itescapes our sight when itis in Yan i Hummingbirds need a lot of onergy |p order to a sustain a steady thythm of heart-Seat"
+        },
+        {
+          "question_number": "16b",
+          "part": "b",
+          "text": "win w the struggle for survival \u2018 Code No:2881 / AICTE/M \u00bb\u00a2c. maintain their body metabolism |"
+        },
+        {
+          "question_number": "16d",
+          "part": "d",
+          "text": "flap thei wings and tly backward? ii. The hummingbirds are exclusive in Me sense that a_ they consume half their body we [yh everyday \u00ab b. they can fly backwards p"
+        },
+        {
+          "question_number": "16c",
+          "part": "c",
+          "text": "they subsist only on nectat"
+        },
+        {
+          "question_number": "16d",
+          "part": "d",
+          "text": "their pulse rate Is 1000per min iv The word \u2018incredible\u2019 in the passage means: a unbelievable b phenomenal"
+        },
+        {
+          "question_number": "16c",
+          "part": "c",
+          "text": "tremendous \u00a2 d. inexhaustible * v. Nature has made man realize the fact thal \u2018"
+        },
+        {
+          "question_number": "16a",
+          "part": "a",
+          "text": "humans who rule the planet are tne most powerful"
+        },
+        {
+          "question_number": "16b",
+          "part": "b",
+          "text": "the smallest and the largest are equally tough and strong"
+        },
+        {
+          "question_number": "16c",
+          "part": "c",
+          "text": "the large creatures emerge victorivus from the struggle for survival .d. the smallest creatures aro the most toughest and most aduptabie. | ' baaamomwaeee \u2018  Whatsapp @ 9300930012 Send your old paper & get 10/- aaa aaTet Gos Sar ZIT 10 Soe aT, Paytm or Google Pay &  WOO sUTTUORTURLUSO' MMM //:Sd}4"
+        }
+      ],
+      "extraction_method": "regex"
+    },
+    {
+      "paper_index": 22,
+      "subject_code": "ENGLISH",
+      "subject_full_name_as_printed": "BASIC ENGLISH LANGUAGE SKILLS",
+      "course_code_as_printed": "U25HSN01EG",
+      "year": 2026,
+      "month": "February",
+      "exam_session": "Regular",
+      "exam_type": "End Semester",
+      "semester": 1,
+      "duration_hours": 3,
+      "max_marks": 60,
+      "regime": "Matrusri Autonomous",
+      "regime_evidence": "R25 / U25HSN01EG / MATRUSRI ENGINEERING COLLEGE (Autonomous)",
+      "source_page_start": 45,
+      "source_page_end": 48,
+      "question_count": 26,
+      "questions": [
+        {
+          "question_number": "1a(i)",
+          "part": "a",
+          "text": "_____ society encourages tolerance, mutual respect, and social harmony. (Root word: culture, add affixes)"
+        },
+        {
+          "question_number": "1a(ii)",
+          "part": "a",
+          "text": "The machine has unique design that prevents it from overheating. (Fill in with a suitable article)"
+        },
+        {
+          "question_number": "1b(i)",
+          "part": "b",
+          "text": "The workers took a _____. (Choose the suitable compound word.) I) lunch-break II) lunch break III) lunchbreak"
+        },
+        {
+          "question_number": "1b(ii)",
+          "part": "b",
+          "text": "He is rich. he is not content. (Use a suitable transition word)"
+        },
+        {
+          "question_number": "1c(i)",
+          "part": "c",
+          "text": "There was abundant evidence to support the claim. (Write both synonym and antonym for the underlined word.)"
+        },
+        {
+          "question_number": "1c(ii)",
+          "part": "c",
+          "text": "They are waiting for the train. (Change to past perfect continuous tense)"
+        },
+        {
+          "question_number": "1d(i)",
+          "part": "d",
+          "text": "He needs one minute to close the speech. In his speech a minute change took place. Identify the underlined word: Homophone/ Homonym/Homograph"
+        },
+        {
+          "question_number": "1d(ii)",
+          "part": "d",
+          "text": "The old man could not ___ the pain after the surgery. (bare / bear)"
+        },
+        {
+          "question_number": "1e(i)",
+          "part": "e",
+          "text": "Bob said, \"Study well for the examination\" (Change to Indirect Speech)"
+        },
+        {
+          "question_number": "1e(ii)",
+          "part": "e",
+          "text": "The teacher asked him what his name was. (Change to Direct speech)"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "\"Good manners are the small change of social intercourse.\" a) What are referred to as the \u201csmall change\u201d of social life? b) Why does the author consider good manners essential in daily interactions?"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Develop the given hints into a meaningful paragraph in about 150 words with a suitable title: Impatience -> inability to wait calmly for rewards -> today\u2019s youth lacks patience -> fast-paced lifestyles -> excessive dependence on technology -> instant access to information -> addiction to social media -> reduced tolerance -> struggle with concentration -> lack of emotional control -> negative effect on studies -> poor relationships -> need for long-term success -> building discipline and self-control -> encouragement from parents and teachers"
+        },
+        {
+          "question_number": "2c",
+          "part": "c",
+          "text": "\u201cGood manners are a reflection of one\u2019s inner character.\u201d Discuss this statement in the light of the essay"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Summarize the given passage and suggest a suitable title: There was once a young man who was strong and healthy and enjoyed his work. In every way he felt on top of life, and had no sympathy for the uninteresting folk who seemed to form such a large proportion of the population. One day he got an attack of influenza. He had had it before and paid little attention to it but this time he developed pneumonia and was dangerously ill. When he recovered he could only move slowly. He was easily tired and life became difficult for him. When he was well enough to go to work he found the journey home very tiring. He looked at the strong young men sitting comfortably in the train or bus, and then, feeling tired himself, noticed how tired some of the older people were who were standing beside him. Gra"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Compare and contrast the personalities of Lomov and Natalya. How do their interactions provide both conflict and comedy in \u201cThe Proposal\u201d?"
+        },
+        {
+          "question_number": "3c",
+          "part": "c",
+          "text": "Bring out the element of humour in the one-act play \u201cThe Proposal.\u201d"
+        },
+        {
+          "question_number": "3d",
+          "part": "d",
+          "text": "Write a coherent paragraph on \u201cImportance of time management\u201d"
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "How does Greta Thunberg use the metaphor of a \u201cHouse on Fire\u201d to convey the urgency of climate change? Explain with examples from the speech"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "Assume that you are Madhav Rao, a student of BE 1st year at RV Engineering College, Amberpet. You have noticed that the classrooms in your college are poorly maintained, with broken furniture, inadequate lighting, and unhygienic conditions. Write a formal letter to the Principal of your college lodging a complaint and requesting necessary action"
+        },
+        {
+          "question_number": "4c",
+          "part": "c",
+          "text": "\u201cOur civilization is being sacrificed for the opportunity of a very small number of people to continue making enormous amounts of money.\u201d What does this line reveal about Greta Thunberg\u2019s critique of economic priorities over environmental concerns?"
+        },
+        {
+          "question_number": "5",
+          "part": null,
+          "text": "Read the following passage and answer the following questions: Lomov: I've come to ask the hand of your daughter, Natalya Stepanovna, in marriage. Chubukov: [Joyfully] By Jove! Ivan Vassilevitch! Say it again \u2014 I didn't hear it all! Lomov: I have the honour to ask... Chubukov: [Interrupting] My dear fellow... I'm so glad, and so on, and all that sort of thing. [Embraces and kisses Lomov] I've been hoping for it for a long time. It's been my continual desire. [Sheds a tear] And I've always loved you, my angel, as if you were my own son. What am I behaving in this idiotic way for? I'm off my balance with joy, absolutely off my balance! Questions: 1. What does Lomov ask Chubukov for? 2. How does Chubukov react when he heard Lomov's request? 3. What is Chubukov\u2019s wish for a long time? 4. How d"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "\u201cSympathy is a virtue that must be cultivated, not ignored\u201d. How does this statement summarize the moral of the story, \"The School for Sympathy\"? How is it relevant to everyday life?"
+        },
+        {
+          "question_number": "6b(i)",
+          "part": "b",
+          "text": "He hits the ball. (Change to passive voice)"
+        },
+        {
+          "question_number": "6b(ii)",
+          "part": "b",
+          "text": "Do the task. (Change to passive voice)"
+        },
+        {
+          "question_number": "6b(iii)",
+          "part": "b",
+          "text": "A project has been accomplished by the team. (Change to Active voice)"
+        },
+        {
+          "question_number": "6b(iv)",
+          "part": "b",
+          "text": "Don\u2019t cry over spilled milk, let\u2019s focus on fixing the problem. (Write the meaning of the underlined idiom.)"
+        },
+        {
+          "question_number": "6b(v)",
+          "part": "b",
+          "text": "Your explanation has hit the nail on the head. (Write the meaning of the underlined idiom.)"
+        },
+        {
+          "question_number": "6c",
+          "part": "c",
+          "text": "\u201cBy the end of the lesson, the boys had learned more than they realized.\u201d How does Lucas show the effect of the headmaster\u2019s method? What does this tell us about experiential learning?"
+        },
+        {
+          "question_number": "6d",
+          "part": "d",
+          "text": "Read the passage given below carefully and write a pr\u00e9cis with a suitable title. Gratitude is one of the most valuable human virtues, yet it is often overlooked in modern life. In the constant pursuit of success and material comfort, people tend to take relationships, opportunities, and basic necessities for granted. Gratitude encourages individuals to acknowledge the support and kindness they receive from others, fostering humility and emotional well-being. It strengthens relationships by promoting mutual respect and understanding. Studies have shown that grateful individuals experience lower stress levels and greater life satisfaction. Moreover, gratitude helps people face difficulties with a positive attitude, enabling them to grow emotionally and morally. Teaching gratitude from an ear"
+        },
+        {
+          "question_number": "7a",
+          "part": "a",
+          "text": "\u201cThe dentist smiled a reassuring smile.\u201d How does the reassurance contrast with the child\u2019s fear, and how does this contrast contribute to the humor of the poem \u201cThis Is Just Going to Hurt a Little Bit\u201d?"
+        },
+        {
+          "question_number": "7b",
+          "part": "b",
+          "text": "Match A to B of the following words: 1. Between the jobs \u2014 c. Unemployed 2. Passed away \u2014 d. Kick the bucket 3. Vertically challenged \u2014 e. Short person 4. Actor/Actress \u2014 a. Performer/Artist 5. Fireman \u2014 b. Firefighter"
+        },
+        {
+          "question_number": "7c",
+          "part": "c",
+          "text": "The poem, \u201cThis Is Just Going to Hurt a Little Bit\u201d presents a common childhood experience. Discuss how Ogden Nash makes this experience universal and relatable"
+        },
+        {
+          "question_number": "7d",
+          "part": "d",
+          "text": "Paraphrase the following passage: Civic sense refers to the awareness and responsibility of individuals toward society and public spaces. It involves obeying laws, maintaining cleanliness, respecting public property, and showing consideration for others. Civic sense plays a vital role in creating a disciplined and harmonious society. When people follow traffic rules, avoid littering, and respect civic institutions, public life becomes safer and more organized. Unfortunately, lack of civic sense leads to chaos, pollution, and social conflict. Therefore, civic sense should be cultivated from an early age through education, awareness, and good role models to ensure responsible citizenship and national development"
+        }
+      ],
+      "extraction_method": "llm"
+    },
+    {
+      "paper_index": 23,
+      "subject_code": "ENGLISH",
+      "subject_full_name_as_printed": "BASIC ENGLISH LANGUAGE SKILLS",
+      "course_code_as_printed": "U25HSN01EG",
+      "year": 2026,
+      "month": "July",
+      "exam_session": "Regular",
+      "exam_type": "End Semester",
+      "semester": 2,
+      "duration_hours": 3,
+      "max_marks": 60,
+      "regime": "Matrusri Autonomous",
+      "regime_evidence": "R25 / U25HSN01EG / MATRUSRI ENGINEERING COLLEGE (Autonomous)",
+      "source_page_start": 49,
+      "source_page_end": 52,
+      "question_count": 26,
+      "questions": [
+        {
+          "question_number": "1a",
+          "part": "a",
+          "text": "Despite economic growth, ______ is still a reality in rural India. (Root word: nutrition; add a suitable prefix)"
+        },
+        {
+          "question_number": "1b",
+          "part": "b",
+          "text": "_____ students must submit the assignment by tomorrow. (Fill in the blank with an apt determiner)"
+        },
+        {
+          "question_number": "1c",
+          "part": "c",
+          "text": "_____ most welcome to my house. (Choose the suitable word)"
+        },
+        {
+          "question_number": "1d",
+          "part": "d",
+          "text": "The team is optimistic that the project will succeed. (Write both synonym and antonym for the underlined word.)"
+        },
+        {
+          "question_number": "1e",
+          "part": "e",
+          "text": "They're / their / they're / there"
+        },
+        {
+          "question_number": "1f",
+          "part": "f",
+          "text": "He did not attend the interview. He was unaware of the schedule. (Combine with a suitable connective)"
+        },
+        {
+          "question_number": "1g",
+          "part": "g",
+          "text": "When he reached station, the train ______. (leave). (Change to a suitable tense)"
+        },
+        {
+          "question_number": "1h",
+          "part": "h",
+          "text": "A word that sounds the same as another word but has a different spelling and meaning is known as a ______"
+        },
+        {
+          "question_number": "1i",
+          "part": "i",
+          "text": "The speaker made a strong ______ on climate change. (allusion / illusion)"
+        },
+        {
+          "question_number": "1j",
+          "part": "j",
+          "text": "The teacher said, \"Honesty is the best policy.\" (Change to Indirect speech)"
+        },
+        {
+          "question_number": "1k",
+          "part": "k",
+          "text": "She told her mother that she would not go to school the next day. (Change to Direct speech)"
+        },
+        {
+          "question_number": "2a",
+          "part": "a",
+          "text": "\"They cost nothing, but they buy everything.\" a) What does the word 'they' refer to in this sentence? b) How can good manners \"buy everything\" according to the author?"
+        },
+        {
+          "question_number": "2b",
+          "part": "b",
+          "text": "Expand the given cues into a meaningful paragraph with a suitable title. Education -> knowledge and skills -> character building -> awareness and responsibility -> employability -> economic development -> social equality -> national progress"
+        },
+        {
+          "question_number": "2c",
+          "part": "c",
+          "text": "Explain the relevance of good manners in modern society with reference to J. C. Hill's ideas"
+        },
+        {
+          "question_number": "3a",
+          "part": "a",
+          "text": "Develop the given outline into a coherent paragraph with an appropriate title. Stress -> causes -> academic pressure -> lack of rest -> mental fatigue -> impact on performance -> need for stress management"
+        },
+        {
+          "question_number": "3b",
+          "part": "b",
+          "text": "Explain the importance of topic sentence and coherence in paragraph writing"
+        },
+        {
+          "question_number": "3c",
+          "part": "c",
+          "text": "Read the passage and answer the questions followed: Lomov: \"It's cold. I'm trembling all over, just as if I'd got an examination before me. The great thing is, I must have my mind made up. If I give myself time to think, to hesitate, to talk a lot, to look for an ideal, or for real love, then I'll never get married. Brrr! It's cold! Natalya Stepanovna is an excellent housekeeper, not bad-looking, well-educated... What more do I want? But I'm getting a noise in my ears from excitement. (Drinks) And it's impossible for me not to marry... In the first place, I ought to lead a quiet and regular life. I suffer from palpitations, I'm excitable and always getting awfully upset. At this very moment my lips are trembling, and there's a twitch in my right eyebrow... But the very worst of all is the "
+        },
+        {
+          "question_number": "3d",
+          "part": "d",
+          "text": "Describe the character of Ivan Vassilevitch Lomov. How do his personality traits contribute to the comedy of the play, \"The Proposal?\""
+        },
+        {
+          "question_number": "3e",
+          "part": "e",
+          "text": "Write an impactful paragraph on \"Impact of social media on today's youth\""
+        },
+        {
+          "question_number": "4a",
+          "part": "a",
+          "text": "How does Greta Thunberg address the responsibility of the younger generation in combating climate change? Illustrate with examples from the speech"
+        },
+        {
+          "question_number": "4b",
+          "part": "b",
+          "text": "Explain the main features and structure of a formal letter"
+        },
+        {
+          "question_number": "4c",
+          "part": "c",
+          "text": "What message does Greta Thunberg convey about the urgency of the climate crisis? What persuasive effect does it have on the audience?"
+        },
+        {
+          "question_number": "4d",
+          "part": "d",
+          "text": "You are a student of Maturi Sagar College of Engineering in Mushirabad. You came to know that MSE Finland Pvt. Ltd. is organizing a communication skills event. Write a letter to the Coordinator of the event requesting details about the event and relevant instructions regarding participation"
+        },
+        {
+          "question_number": "5a",
+          "part": "a",
+          "text": "Assess the character of the headmaster in \"The School for Sympathy\". How do his beliefs and methods reflect the moral lessons of the play?"
+        },
+        {
+          "question_number": "5b",
+          "part": "b",
+          "text": "Read the passage given below carefully and write a pr\u00e9cis with a suitable title. In today's fast-paced and competitive world, moral values appear to be steadily declining. Qualities such as honesty, empathy, respect, and integrity are often ignored in the pursuit of personal success and material gain. Many individuals prioritize self-interest over social responsibility, leading to unethical practices in education, business, and public life. The influence of social media, peer pressure, and imitation of western lifestyles has further weakened traditional values. As a result, relationships have become fragile, trust has diminished, and society faces increasing instances of corruption, violence, and intolerance. Moral education, once imparted at home and reinforced in schools, is now neglecte"
+        },
+        {
+          "question_number": "5c",
+          "part": "c",
+          "text": "\"A man who cannot sympathize with another is the same as a tree without shade.\" What does this metaphor convey about the value of sympathy? How does it reflect the headmaster's unique teaching style?"
+        },
+        {
+          "question_number": "5d",
+          "part": "d",
+          "text": "i) Preeti prepared the chart. (Change to passive voice) ii) She is writing a letter. (Change to passive voice) iii) Let the door be closed. (Change to active voice)"
+        },
+        {
+          "question_number": "5e",
+          "part": "e",
+          "text": "Write the meanings of the underlined idioms. i) The mathematics problem was a piece of cake"
+        },
+        {
+          "question_number": "6a",
+          "part": "a",
+          "text": "Analyze the theme of fear versus reality in the poem, \"Phobia\". Using the poet's use of vivid imagery and metaphors, how does the poet present fear as more powerful than reality?"
+        },
+        {
+          "question_number": "6b",
+          "part": "b",
+          "text": "Discuss the importance of inclusive language and politeness with a minimum of two examples from each"
+        },
+        {
+          "question_number": "6c",
+          "part": "c",
+          "text": "\"I could feel my courage slipping away.\" How does this line show the growing fear of the child? How does Ogden Nash take fear humorously?"
+        },
+        {
+          "question_number": "6d",
+          "part": "d",
+          "text": "Paraphrase the following passage: Academic excellence is not merely the achievement of high grades but the development of critical thinking, discipline, and a passion for learning. It requires consistent effort, effective time management, and the ability to apply knowledge in real-life situations. Students who strive for academic excellence actively engage in the learning process, seek guidance when needed, and continuously work to improve their skills. Support from teachers, access to resources, and a positive learning environment further contribute to academic success. Ultimately, academic excellence prepares individuals to face professional challenges with confidence, competence, and ethical responsibility"
+        }
+      ],
+      "extraction_method": "llm"
+    }
+  ]
+}

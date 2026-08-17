@@ -1,0 +1,36 @@
+{
+  "summary": "Frontend validation for UniMind AI Predict page, Previous Papers browser, and Admin Dashboard. All three new UI surfaces render correctly, are wired to real APIs, and integrate cleanly. Student login, dashboard modules, prediction run (LLM candidate generation), papers filtering, and admin flows all pass. Minor UI issues (HTML entity escaping in ingest instructions, hydration warning caused by Emergent dev instrumentation on <option>, admin routed via /onboarding first) noted but not blocking.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "AdminDashboard - Ingestion tab", "issue": "Path text renders raw HTML entities: '/app/ingest_data/pdf&lbrace;1,2&rbrace;_pyqs.json' instead of '/app/ingest_data/pdf{1,2}_pyqs.json'. Likely a dangerouslySetInnerHTML/escape mistake or curly braces incorrectly encoded in JSX.", "selector": "Ingestion tab body copy", "priority": "LOW"},
+      {"component": "Ingestion result feedback", "issue": "After clicking 'Run PYQ ingestion' the page does not visibly show the API response summary (papers_created / skipped counts). Body did contain the word 'skipped' but no visible toast was captured with counts. Add a clear success toast or inline result banner showing papers_created & skipped numbers.", "selector": "Run PYQ ingestion button / toast area", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "Admin login redirect", "issue": "Logging in as admin (olympiadcampus011@gmail.com) redirects to /onboarding first (admin account context is incomplete). Manually navigating to /admin then works. Consider bypassing onboarding for role=admin.", "affected_selectors": ["post-login redirect"]}
+    ],
+    "design_issues": [
+      {"screen": "Predict page + Previous Papers page", "issues": ["React hydration warning: <span> cannot be a child of <option>. This originates from Emergent's dev instrumentation wrapping dynamic text in <span x-source-...>. It pollutes the console with errors on both pages. If instrumentation is unavoidable, consider strip-instrumenting <option> children."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Fix HTML entity escaping on Ingestion tab description ('{1,2}' rendered as '&lbrace;1,2&rbrace;')",
+    "Add visible toast/banner with papers_created and skipped counts after successful /api/admin/ingest/pyqs call",
+    "Skip onboarding redirect for admin role so /admin is directly reachable after admin login",
+    "Investigate hydration <span> in <option> warning (Emergent instrumentation wrapping option text)"
+  ],
+  "critical_code_review_comments": [
+    "App.js is very large (>1500 lines with AiPaperPrediction ~913, PreviousPapers ~1050, AdminDashboard near end). Split each screen into /screens/*.jsx modules for maintainability.",
+    "Ingest 'Idempotent: ...' copy uses literal '{1,2}' inside JSX text — must be either a template string or single string; current output shows HTML entities which suggests double-encoding.",
+    "Ensure prediction Run button shows a loading state during the 20-60s LLM call (verify a spinner / disabled state is present)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a (skipped)", "frontend": "95%"},
+  "test_credentials": "Student: firstyear@example.com / Password123! ; Admin: olympiadcampus011@gmail.com / (ADMIN_PASSWORD from backend/.env)",
+  "seed_data_creation": "None (used existing seeded data - 49 ingested papers, 4 first-year subjects).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Predict page fully works — CHEM/DCVC/PPS-C/BEE subjects show correct counts; Run prediction on PPS-C returned 5 ranked units (1 HIGH, 2 MEDIUM, 2 LOW) with AI candidate questions on the HIGH unit within ~30s. Previous Papers filter Matrusri Autonomous narrows 7 papers -> 2 correctly. Admin dashboard shows 49 papers total, 32 OU, 16 Matrusri; regime filter reduces to 16 rows. Ingest button responds (body contains 'skipped'). Hydration warnings from Emergent instrumentation on <option> are noise, not app bugs.",
+  "rca of the issue": "1) Ingest tab HTML entity bug: JSX likely contains something like <code>{'/app/ingest_data/pdf&lbrace;1,2&rbrace;_pyqs.json'}</code>. Should be <code>/app/ingest_data/pdf{'{1,2}'}_pyqs.json</code>. 2) Admin redirect to /onboarding: RequireAuth or post-login navigate handler checks context_complete for all users; add role==='admin' shortcut. 3) Hydration warning: caused by build-time source instrumentation injecting <span data-ve-dynamic> inside <option>; unrelated to app logic."
+}

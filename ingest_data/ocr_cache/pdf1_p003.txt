@@ -1,0 +1,60 @@
+WOOD oUTTUORIURUSO’ MMM //:Sd}Y
+
+15. Explain the
+
+Code No: 2502/CBCS/BL
+
+FACULTY OF ENGINEERING a!
+BE I-Semester (CBCS) (Backlog) Examination, October 2020
+
+Subject: Computer Programming & Problem Solving
+Time: 2 Hours Max. Marks: 70
+
+PART-A
+
+Note: Answer any five questions. (5x2 = 10 Marks)
+1) Convert 110110.11 to Decimal system.
+
+2) What are variables and constants? Give examples.
+3) Define Bitwise operators and give example.
+
+4) Wnite a program to find factorial of a given number.
+5) What are pre-processors? Give examples.
+
+6) Define an array. Write its applications.
+
+7) Write a program to add two matrices of 2 x 2 order.
+8) What is a pointer? Write its applications.
+
+9) What do you mean by a Union? Give example.
+
+10) Give the description of self Referential structuies.
+
+PART-B \
+
+Note: Answer any four questions. NY, (4x15 = 60 Marks)
+11.a) What are precedence and Associatively gf Operators? Explain.
+b) Discuss about type conversions with suitable exainple.
+12. a) Write a program to find the sum offirst an natural numbers using for-loop.
+b) Write a program to find reverse‘of.a given number using while loop.
+13. a) What is two dimensional aifay? Write a program to multiply two 2x2 matrices.
+b) Explain about Bubble with,example.
+
+14. a) What are Lvalue and Rvalue? Explain about pointers to void.
+b) Give the outling of stng manipulations functions.
+
+a) Structu ) Typedef statement
+
+16. a) Differentiate between call-by-value and call-by-reference with example.
+b) What are storage classes? Explain.
+
+17. Write about
+
+a) Files handling operations inC
+b) Writ a program to convert the given number into binary form.
+
+eaeereteenee
+
+https://www.osmaniaonline.com
+
+WOO sUTTUORTURLUSO' MMM //:Sd}Y

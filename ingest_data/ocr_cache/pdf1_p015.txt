@@ -1,0 +1,64 @@
+WOOD oUTTUORIURUSO’ MMM //:Sd}Y
+
+; Cole No. 2960/AICTEIM
+
+eries RLC circuit containing a resistance of 12, an inductance of 0.15H
+
+and a capacitor of 100uF are con
+supply. Calculate the total circuit im
+factor and draw the voltage phasor dia
+
+RRR OY t = 0.15H c = 100uF
+- -{] -
+
+i uw MTT _ve_|
+
+___
+Ve = 100V, SOHZ
+
+(b) As
+nected in series across a 100V, 50Hz
+
+pedance, the circuits current, power
+
+~
+
+and NS losses are 350W
+gh unity power factor at (a)
+
+gram.
+
+44.(a) Derive the emf equation of 1 - transformer.
+(b) In a 25 kVA, 2Q00/200V transformer, the iron
+and 400W respectively. Calculate the efficency
+full load (b) half full load.
+14. Explain in detail constructional deiails
+15.(a) Describe different types of cables
+(b) What do you ‘ecu factor? Explain the necessity of
+improving power factor”.
+16, (a) Calculate the waar sistance of the following'combination of resistances
+and the enah ta ss each resistance when a potential difference of
+
+60 volts is coped Swe n points A and B.
+
+ts a ee “ni 3
+tL
+| te ig) gn
+ee
+st
+
+a ()
+(b) S for current in 3 ohm resistance in the circuit shown below using
+Thevenins theorem.
+
+on fe of oneration D.C Generator.
+
+for domestic wiring.
+
+17.(a) The current in a series circuit of R=15Q and L=30mH and C=20pF
+Determine the source frequency and impedance Z. |
+(b) What do you mean by 3- balanced load?
+
+https://www.osmaniaonline.com
+
+WOO sUTTUORTURLUSO' MMM //:Sd}Y

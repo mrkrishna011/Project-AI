@@ -4,6 +4,7 @@ import {
   ArrowRight, ArrowLeft, BookOpen, Brain, Check, ChevronRight, CircleHelp, Clock3, Home,
   Menu, UserRound, Sparkles, Target, BarChart3, Send, LogOut, Loader2, AlertCircle, X, MessageCircle,
   GraduationCap, Building2, School, FileText, BarChartBig, Search,
+  ChevronDown, Filter, TrendingUp, ShieldCheck, RefreshCcw, Layers,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,7 +13,7 @@ import { Switch } from "@/components/ui/switch";
 import { toast, Toaster } from "sonner";
 import BRAND from "@/brand";
 import { AuthProvider, useAuth } from "@/auth-context";
-import { academicApi, tutorApi, meApi, onboardingApi, apiErrorMessage } from "@/api";
+import { academicApi, tutorApi, meApi, onboardingApi, predictionApi, papersApi, adminApi, apiErrorMessage } from "@/api";
 import "@/App.css";
 
 // ============================================================================
@@ -197,6 +198,8 @@ function RequireAuth({ children, requireContext = true }) {
   const location = useLocation();
   if (initializing || user === null) return <LoadingState label="Preparing your learning space…" testId="app-loading" />;
   if (!user) return <Navigate to="/auth?mode=signin" replace />;
+  // Admins bypass onboarding (they administrate; they don't consume student context).
+  if (user.role === "admin") return children;
   // Force onboarding when context is incomplete — except while already on the onboarding screen.
   if (requireContext && !user.context_complete && !location.pathname.startsWith("/onboarding")) {
     return <Navigate to="/onboarding" replace />;
@@ -908,38 +911,256 @@ function Profile() {
 }
 
 // ============================================================================
-// AI Paper Prediction & Previous Papers (placeholders — real analysis in next phase)
+// AI Paper Prediction & Previous Papers
 // ============================================================================
+function PriorityPill({ level }) {
+  const map = {
+    HIGH: { cls: "priority-pill priority-pill--high", label: "HIGH" },
+    MEDIUM: { cls: "priority-pill priority-pill--medium", label: "MEDIUM" },
+    LOW: { cls: "priority-pill priority-pill--low", label: "LOW" },
+  };
+  const cfg = map[level] || map.LOW;
+  return <span className={cfg.cls} data-testid={`priority-${level?.toLowerCase()}`}>{cfg.label}</span>;
+}
+
 function AiPaperPrediction() {
+  const [subjects, setSubjects] = useState(null);
+  const [selectedId, setSelectedId] = useState("");
+  const [running, setRunning] = useState(false);
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState("");
+  const [genCandidates, setGenCandidates] = useState(true);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const d = await predictionApi.subjects();
+        setSubjects(d.subjects);
+        const first = d.subjects.find((s) => s.ready) || d.subjects[0];
+        if (first) setSelectedId(first.id);
+      } catch (e) { setError(apiErrorMessage(e)); }
+    })();
+  }, []);
+
+  const runPredict = async () => {
+    if (!selectedId) return;
+    setRunning(true); setError(""); setResult(null);
+    try {
+      const d = await predictionApi.generate({ subject_id: selectedId, generate_candidates: genCandidates });
+      setResult(d);
+    } catch (e) { setError(apiErrorMessage(e)); }
+    finally { setRunning(false); }
+  };
+
   return (
     <div data-testid="prediction-screen">
       <PageHeading
         eyebrow="AI Paper Prediction"
         title="Evidence-based next-paper predictions."
-        body="Predictions are grounded in the verified university syllabus and previous-year question papers. External educational sources (NPTEL, IIT, SWAYAM, OpenStax) support the AI Tutor's understanding, but they can never introduce an out-of-syllabus topic into a prediction."
+        body="Grounded in the verified Matrusri R25 syllabus + 49 ingested PYQs. Ranked HIGH / MEDIUM / LOW with the exact evidence trail. Recent Matrusri Autonomous papers (2023+) are weighted higher than legacy OU-affiliated papers."
       />
-      <div className="coming-soon" data-testid="prediction-placeholder">
-        <div className="coming-icon"><BarChartBig size={24} /></div>
-        <h2>Waiting for verified syllabus &amp; previous papers</h2>
-        <p>The verified Matrusri R25 first-year syllabus and 49 previous-year question papers (32 Osmania-affiliated + 16 Matrusri-Autonomous + 1 needs-review) are now ingested. This module will surface topic frequency, unit weightage, question-type recurrence, difficulty trends and recency signals — then rank likely questions as High / Medium / Low priority, each with a clear evidence trail. Every prediction is an AI recommendation based on historical evidence, never a guarantee of the actual future paper.</p>
-      </div>
+
+      {!subjects && !error && <LoadingState label="Loading subjects…" testId="prediction-loading-subjects" />}
+      {error && <ErrorState message={error} onRetry={() => window.location.reload()} testId="prediction-error" />}
+
+      {subjects && (
+        <div className="predict-controls" data-testid="predict-controls">
+          <label className="predict-field">
+            <span>Subject</span>
+            <select
+              value={selectedId}
+              onChange={(e) => { setSelectedId(e.target.value); setResult(null); }}
+              data-testid="predict-subject-select"
+            >
+              {subjects.map((s) => (
+                <option key={s.id} value={s.id} disabled={!s.ready}>
+                  {s.short_code || s.code} — {s.name} {s.ready ? `(${s.papers} papers · ${s.mapped_questions}/${s.questions} mapped)` : "(no papers)"}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="predict-toggle">
+            <input type="checkbox" checked={genCandidates} onChange={(e) => setGenCandidates(e.target.checked)} data-testid="predict-candidates-toggle" />
+            <span>Generate AI candidate questions for HIGH units</span>
+          </label>
+          <Button onClick={runPredict} disabled={!selectedId || running} data-testid="predict-run-button">
+            {running ? <><Loader2 size={16} className="spin" /> Analysing…</> : <><TrendingUp size={16} /> Run prediction</>}
+          </Button>
+        </div>
+      )}
+
+      {result && (
+        <div className="predict-result" data-testid="predict-result">
+          <div className="predict-summary" data-testid="predict-summary">
+            <div><strong>{result.totals.papers_analyzed}</strong><span>papers analysed</span></div>
+            <div><strong>{result.totals.mapped_questions_available}</strong><span>mapped questions</span></div>
+            <div><strong>{result.totals.units_ranked}</strong><span>units ranked</span></div>
+          </div>
+          <p className="predict-disclaimer" data-testid="predict-disclaimer">
+            <ShieldCheck size={14} /> {result.disclaimer}
+          </p>
+
+          <ol className="predict-rankings" data-testid="predict-rankings">
+            {result.rankings.map((r, idx) => (
+              <li key={r.unit_id} className="predict-unit" data-testid={`predict-unit-${idx}`}>
+                <header>
+                  <div>
+                    <span className="predict-unit-order">Unit {r.unit_order}</span>
+                    <h3>{r.unit_name}</h3>
+                  </div>
+                  <div className="predict-unit-meta">
+                    <PriorityPill level={r.priority} />
+                    <span className="predict-score" data-testid={`predict-unit-score-${idx}`}>{(r.score * 100).toFixed(1)}%</span>
+                  </div>
+                </header>
+                <div className="predict-evidence" data-testid={`predict-evidence-${idx}`}>
+                  <span><Layers size={12} /> {r.evidence.mapped_question_count} qs</span>
+                  <span>· {r.evidence.contributing_paper_count} papers</span>
+                  <span>· OU {r.evidence.OU_affiliated_papers} · AUT {r.evidence.Autonomous_papers}</span>
+                  <span>· years {r.evidence.years_covered.join(", ") || "—"}</span>
+                </div>
+                <div className="predict-components">
+                  <span title="Frequency component">Freq {(r.components.frequency * 100).toFixed(0)}%</span>
+                  <span title="Recency component">Recency {(r.components.recency * 100).toFixed(0)}%</span>
+                  <span title="Regime weight">Regime {(r.components.regime * 100).toFixed(0)}%</span>
+                </div>
+                {r.candidate_questions?.length > 0 && (
+                  <div className="predict-candidates" data-testid={`predict-candidates-${idx}`}>
+                    <strong>AI-generated candidate questions</strong>
+                    <ul>
+                      {r.candidate_questions.map((q, i) => (
+                        <li key={i}>{q}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
     </div>
   );
 }
 
 function PreviousPapers() {
+  const [subjects, setSubjects] = useState(null);
+  const [selectedId, setSelectedId] = useState("");
+  const [papers, setPapers] = useState(null);
+  const [summary, setSummary] = useState(null);
+  const [regime, setRegime] = useState("all");
+  const [year, setYear] = useState("all");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const d = await predictionApi.subjects();
+        setSubjects(d.subjects);
+        const first = d.subjects.find((s) => s.ready) || d.subjects[0];
+        if (first) setSelectedId(first.id);
+      } catch (e) { setError(apiErrorMessage(e)); }
+    })();
+  }, []);
+
+  useEffect(() => {
+    if (!selectedId) return;
+    (async () => {
+      setError(""); setPapers(null); setSummary(null);
+      try {
+        const [p, s] = await Promise.all([papersApi.bySubject(selectedId), papersApi.summary(selectedId)]);
+        setPapers(Array.isArray(p) ? p : (p.papers || []));
+        setSummary(s);
+      } catch (e) { setError(apiErrorMessage(e)); }
+    })();
+  }, [selectedId]);
+
+  const filtered = (papers || []).filter((p) => {
+    if (regime !== "all" && p.regime !== regime) return false;
+    if (year !== "all" && String(p.year) !== year) return false;
+    return true;
+  });
+
+  const years = Array.from(new Set((papers || []).map((p) => p.year).filter(Boolean))).sort((a, b) => b - a);
+
   return (
     <div data-testid="previous-papers-screen">
       <PageHeading
         eyebrow="Previous Papers"
-        title="Browse verified past question papers."
-        body="These verified previous-year question papers power the AI Paper Prediction engine. Uploaded and reviewed by the ingestion pipeline."
+        title="Verified past question papers."
+        body="Regime-tagged: Osmania University affiliated (up to 2023) vs Matrusri Autonomous (2023+). Every paper links to its source PDF and page range."
       />
-      <div className="coming-soon" data-testid="previous-papers-placeholder">
-        <div className="coming-icon"><FileText size={24} /></div>
-        <h2>No papers uploaded yet</h2>
-        <p>The Matrusri R25 first-year PYQ bundle (49 papers, ~1,292 questions across 8 theory subjects) has been ingested. A dedicated browser with per-paper filtering, full text search, and topic mapping per question is arriving in the next phase.</p>
-      </div>
+
+      {!subjects && !error && <LoadingState label="Loading subjects…" testId="papers-loading-subjects" />}
+      {error && <ErrorState message={error} testId="papers-error" />}
+
+      {subjects && (
+        <div className="papers-controls" data-testid="papers-controls">
+          <label className="predict-field">
+            <span>Subject</span>
+            <select value={selectedId} onChange={(e) => setSelectedId(e.target.value)} data-testid="papers-subject-select">
+              {subjects.map((s) => (
+                <option key={s.id} value={s.id} disabled={!s.ready}>
+                  {s.short_code || s.code} — {s.name} ({s.papers} papers)
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="predict-field">
+            <span>Regime</span>
+            <select value={regime} onChange={(e) => setRegime(e.target.value)} data-testid="papers-regime-select">
+              <option value="all">All</option>
+              <option value="Osmania University affiliated">Osmania University (up to 2023)</option>
+              <option value="Matrusri Autonomous">Matrusri Autonomous (2023+)</option>
+              <option value="Needs Review">Needs Review</option>
+            </select>
+          </label>
+          <label className="predict-field">
+            <span>Year</span>
+            <select value={year} onChange={(e) => setYear(e.target.value)} data-testid="papers-year-select">
+              <option value="all">All</option>
+              {years.map((y) => (<option key={y} value={String(y)}>{y}</option>))}
+            </select>
+          </label>
+        </div>
+      )}
+
+      {summary && (
+        <div className="papers-summary" data-testid="papers-summary">
+          <div><strong>{summary.total_papers}</strong><span>total papers</span></div>
+          <div><strong>{summary.total_questions}</strong><span>questions</span></div>
+          <div><strong>{summary.OU?.papers || 0}</strong><span>OU papers</span></div>
+          <div><strong>{summary.AUT?.papers || 0}</strong><span>Autonomous papers</span></div>
+        </div>
+      )}
+
+      {papers && (
+        <div className="papers-list" data-testid="papers-list">
+          {filtered.length === 0 && <div className="empty-panel" data-testid="papers-empty"><FileText size={20} /><p>No papers match the current filters.</p></div>}
+          {filtered.map((p, i) => (
+            <article key={p.id || i} className="paper-card" data-testid={`paper-card-${i}`}>
+              <header>
+                <div>
+                  <span className={`regime-tag regime-tag--${(p.regime || "").replace(/\s+/g, "-").toLowerCase()}`} data-testid={`paper-regime-${i}`}>
+                    {p.regime === "Matrusri Autonomous" ? "Autonomous" : p.regime === "Osmania University affiliated" ? "OU" : "Review"}
+                  </span>
+                  <h3>{p.subject_name_printed || p.subject_id}</h3>
+                </div>
+                <div className="paper-year"><Clock3 size={12} /> {p.month || ""} {p.year}</div>
+              </header>
+              <ul className="paper-meta">
+                <li><strong>Code</strong> {p.course_code_printed || "—"}</li>
+                <li><strong>Type</strong> {p.exam_type || "—"} {p.exam_session ? `(${p.exam_session})` : ""}</li>
+                <li><strong>Semester</strong> {p.semester || "—"}</li>
+                <li><strong>Marks</strong> {p.max_marks || "—"}</li>
+                <li><strong>Duration</strong> {p.duration_hours ? `${p.duration_hours} h` : "—"}</li>
+                <li><strong>Questions</strong> {p.question_count || 0}</li>
+              </ul>
+              {p.regime_evidence && <p className="paper-evidence" data-testid={`paper-evidence-${i}`}><ShieldCheck size={12} /> {p.regime_evidence}</p>}
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -1140,12 +1361,190 @@ function Onboarding() {
 }
 
 // ============================================================================
+// Admin Dashboard (role='admin' required)
+// ============================================================================
+function RequireAdmin({ children }) {
+  const { user, initializing } = useAuth();
+  const location = useLocation();
+  if (initializing || user === null) return <LoadingState label="Loading admin…" testId="admin-loading" />;
+  if (!user) return <Navigate to="/auth?mode=signin" replace />;
+  if (user.role !== "admin") return <Navigate to="/app" replace />;
+  return children;
+}
+
+function AdminDashboard() {
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+  const [tab, setTab] = useState("papers");
+  const [subjects, setSubjects] = useState(null);
+  const [summary, setSummary] = useState(null);
+  const [papers, setPapers] = useState(null);
+  const [filterSubject, setFilterSubject] = useState("");
+  const [filterRegime, setFilterRegime] = useState("");
+  const [ingestBusy, setIngestBusy] = useState(false);
+  const [ingestResult, setIngestResult] = useState(null);
+  const [error, setError] = useState("");
+
+  const loadAll = useCallback(async () => {
+    setError("");
+    try {
+      const [subs, sum] = await Promise.all([adminApi.subjects(), adminApi.papersSummary()]);
+      setSubjects(subs);
+      setSummary(sum);
+    } catch (e) { setError(apiErrorMessage(e)); }
+  }, []);
+
+  useEffect(() => { loadAll(); }, [loadAll]);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const params = {};
+        if (filterSubject) params.subject_id = filterSubject;
+        if (filterRegime) params.regime = filterRegime;
+        const d = await adminApi.papers(params);
+        setPapers(Array.isArray(d) ? d : (d.papers || []));
+      } catch (e) { setError(apiErrorMessage(e)); }
+    })();
+  }, [filterSubject, filterRegime]);
+
+  const runIngest = async () => {
+    setIngestBusy(true);
+    try {
+      const r = await adminApi.ingest();
+      setIngestResult(r);
+      toast.success(`Ingestion complete — created ${r.papers_created ?? 0}, skipped ${r.papers_skipped ?? 0}`);
+      await loadAll();
+    } catch (e) { toast.error(apiErrorMessage(e)); }
+    finally { setIngestBusy(false); }
+  };
+
+  return (
+    <div className="admin-shell" data-testid="admin-shell">
+      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
+        <div>
+          <span className="section-kicker">Admin</span>
+          <h1 data-testid="admin-title">UniMind Admin Dashboard</h1>
+        </div>
+        <div style={{ display: "flex", gap: 8 }}>
+          <Button variant="outline" onClick={() => navigate("/app")} data-testid="admin-back-to-app"><ArrowLeft size={14} /> Back to App</Button>
+          <Button variant="outline" onClick={async () => { await logout(); window.location.assign("/"); }} data-testid="admin-signout">Sign out</Button>
+        </div>
+      </header>
+
+      {error && <ErrorState message={error} onRetry={loadAll} testId="admin-error" />}
+
+      <div className="admin-tabs" data-testid="admin-tabs">
+        <button className={tab === "papers" ? "active" : ""} onClick={() => setTab("papers")} data-testid="admin-tab-papers">Papers</button>
+        <button className={tab === "structure" ? "active" : ""} onClick={() => setTab("structure")} data-testid="admin-tab-structure">Academic Structure</button>
+        <button className={tab === "ingest" ? "active" : ""} onClick={() => setTab("ingest")} data-testid="admin-tab-ingest">Ingestion</button>
+      </div>
+
+      {tab === "papers" && (
+        <div data-testid="admin-papers-panel">
+          {summary && (
+            <div className="predict-summary" style={{ marginBottom: 16 }} data-testid="admin-papers-summary">
+              <div><strong>{summary.reduce((n, r) => n + (r.OU?.papers || 0) + (r.AUT?.papers || 0) + (r.REV?.papers || 0), 0)}</strong><span>total papers</span></div>
+              <div><strong>{summary.reduce((n, r) => n + (r.OU?.questions || 0) + (r.AUT?.questions || 0) + (r.REV?.questions || 0), 0)}</strong><span>questions</span></div>
+              <div><strong>{summary.reduce((n, r) => n + (r.OU?.papers || 0), 0)}</strong><span>OU papers</span></div>
+              <div><strong>{summary.reduce((n, r) => n + (r.AUT?.papers || 0), 0)}</strong><span>Autonomous</span></div>
+            </div>
+          )}
+          <div className="papers-controls" data-testid="admin-papers-filters">
+            <label className="predict-field">
+              <span>Subject</span>
+              <select value={filterSubject} onChange={(e) => setFilterSubject(e.target.value)} data-testid="admin-filter-subject">
+                <option value="">All subjects</option>
+                {(subjects || []).map((s) => (<option key={s.id} value={s.id}>{s.code} — {s.name}</option>))}
+              </select>
+            </label>
+            <label className="predict-field">
+              <span>Regime</span>
+              <select value={filterRegime} onChange={(e) => setFilterRegime(e.target.value)} data-testid="admin-filter-regime">
+                <option value="">All</option>
+                <option value="Osmania University affiliated">Osmania University</option>
+                <option value="Matrusri Autonomous">Matrusri Autonomous</option>
+                <option value="Needs Review">Needs Review</option>
+              </select>
+            </label>
+          </div>
+
+          <div style={{ overflowX: "auto" }}>
+            <table className="admin-table" data-testid="admin-papers-table">
+              <thead><tr>
+                <th>Year</th><th>Subject</th><th>Code</th><th>Regime</th><th>Type</th><th>Marks</th><th>Qs</th><th>Verification</th>
+              </tr></thead>
+              <tbody>
+                {(papers || []).map((p, i) => (
+                  <tr key={p.id || i} data-testid={`admin-paper-row-${i}`}>
+                    <td>{p.month || ""} {p.year || ""}</td>
+                    <td>{p.subject_name_printed || "—"}</td>
+                    <td>{p.course_code_printed || "—"}</td>
+                    <td><span className={`regime-tag regime-tag--${(p.regime || "").replace(/\s+/g, "-").toLowerCase()}`}>{p.regime === "Matrusri Autonomous" ? "AUT" : p.regime === "Osmania University affiliated" ? "OU" : "REV"}</span></td>
+                    <td>{p.exam_type || "—"}</td>
+                    <td>{p.max_marks || "—"}</td>
+                    <td>{p.question_count || 0}</td>
+                    <td>{p.verification_status || "—"}</td>
+                  </tr>
+                ))}
+                {papers && papers.length === 0 && <tr><td colSpan={8} style={{ textAlign: "center", padding: 20, color: "var(--muted)" }}>No papers match the current filters.</td></tr>}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {tab === "structure" && (
+        <div data-testid="admin-structure-panel">
+          <table className="admin-table">
+            <thead><tr><th>Subject</th><th>Code</th><th>Semester</th><th>Department</th></tr></thead>
+            <tbody>
+              {(subjects || []).map((s) => (
+                <tr key={s.id} data-testid={`admin-subject-row-${s.id}`}>
+                  <td>{s.name}</td>
+                  <td>{s.code}</td>
+                  <td>{s.semester?.name || "—"}</td>
+                  <td>{s.department?.code || "shared"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {tab === "ingest" && (
+        <div data-testid="admin-ingest-panel" style={{ background: "#fff", border: "1px solid var(--line)", padding: 20 }}>
+          <h2 style={{ marginTop: 0, fontSize: 16, fontWeight: 700 }}>PYQ Ingestion</h2>
+          <p style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5 }}>
+            Idempotent: re-running only adds new papers detected in{" "}
+            <code>{"/app/ingest_data/pdf{1,2}_pyqs.json"}</code>.
+            Existing papers are skipped via dedup keys.
+          </p>
+          <Button onClick={runIngest} disabled={ingestBusy} data-testid="admin-run-ingest">
+            {ingestBusy ? <><Loader2 size={14} className="spin" /> Ingesting…</> : <><RefreshCcw size={14} /> Run PYQ ingestion</>}
+          </Button>
+          {ingestResult && (
+            <div className="predict-summary" style={{ marginTop: 16, gridTemplateColumns: "repeat(4,1fr)" }} data-testid="admin-ingest-result">
+              <div><strong>{ingestResult.papers_created ?? 0}</strong><span>papers created</span></div>
+              <div><strong>{ingestResult.papers_skipped ?? 0}</strong><span>papers skipped</span></div>
+              <div><strong>{ingestResult.needs_review_papers ?? 0}</strong><span>needs review</span></div>
+              <div><strong>{(ingestResult.anomalies || []).length}</strong><span>anomalies</span></div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ============================================================================
 // Root
 // ============================================================================
 function RootGate() {
   const { user, initializing } = useAuth();
   if (initializing) return <LoadingState label="Starting UniMind AI…" testId="root-loading" />;
-  return user ? <Navigate to="/app" replace /> : <Welcome />;
+  if (!user) return <Welcome />;
+  return <Navigate to={user.role === "admin" ? "/admin" : "/app"} replace />;
 }
 
 export default function App() {
@@ -1158,6 +1557,7 @@ export default function App() {
           <Route path="/auth" element={<AuthScreen />} />
           <Route path="/onboarding" element={<RequireAuth requireContext={false}><Onboarding /></RequireAuth>} />
           <Route path="/app/*" element={<RequireAuth><Shell /></RequireAuth>} />
+          <Route path="/admin/*" element={<RequireAdmin><AdminDashboard /></RequireAdmin>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

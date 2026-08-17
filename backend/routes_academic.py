@@ -175,10 +175,14 @@ async def list_subject_papers(subject_id: str, current: User = Depends(get_curre
             "exam_type": d.get("exam_type"),
             "exam_session": d.get("exam_session"),
             "regime": d.get("regime"),
+            "regime_evidence": d.get("regime_evidence"),
             "max_marks": d.get("max_marks"),
             "duration_hours": d.get("duration_hours"),
             "question_count": d.get("question_count", 0),
             "verification_status": d.get("verification_status"),
+            "semester": d.get("semester"),
+            "subject_name_printed": d.get("subject_name_printed"),
+            "course_code_printed": d.get("course_code_printed"),
         }
         for d in docs
     ]

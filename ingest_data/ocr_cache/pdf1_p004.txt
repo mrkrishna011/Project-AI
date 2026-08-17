@@ -1,0 +1,61 @@
+WOOD oUTTUORIURUSO’ MMM //:Sd}Y
+
+Gode No. 2959/M
+FACULTY OF ENGINEERING
+B. E. (ECE/M/P/AE/CSE/CME/IT) Il — Semester (AICTE)
+(Main & Backlog) Examination, December 2020
+Sub: Programming for Problem Solving
+Time: 2 Hours Max. Marks: 70
+Note: (Missing data if, any can be assumed suitabie).
+
+PART-A
+
+Answer any five questions. (5x2 "10 Marks)
+
+&
+1) Define an algorithm. Write an algorithm for sum of individual digiisipra’ given
+number.
+.2) Write the difference between object code and executable » cofie?
+83) Compare and contrast “while” and “do-while” loop. A =
+4) Write the characteristics of array in C. .
+5) What does “extern” mean in a function declaration? va
+6) Write the algorithm for linear search.
+7) Define recursion, with an example.
+
+8) What is Bit field in structures?
+ig .
+
+A) \s null pointer same as uninitialized poi
+40) What is a file? What are file operations*
+
+& “RART-B
+Answer any four auestiong. <=" (4 x 15 = 60 Marks)
+
+b) Write an algorith tint the numbers that do not appear in the Fibonacci
+
+tal
+11. a) What are the acrgrlag disadvantages of structured programming?
+series.
+
+12. a) What are,the &i fferent types of operators that are included in C. Give example
+for e an
+
+t sara to add the prime numbers of a certain range (0 to 10)
+13:a) =e
+
+program to find the determinant of a matrix.
+b) How arrays are passed to a functions with an example.
+
+14. Declare a structure to store the following information of an employee-
+employee code, employee name, salary, Department number. Write a
+C program to store the data of 'n' employees where n is given by user
+and use a function to display the employee information getting the
+maximum and minimum salary.
+
++15. a) What is pointer variable? Give example? And what are the arithmetic
+operations that can be performed.
+b) Explain the linked list using example.
+
+https://www.osmaniaonline.com
+
+WOO sUTTUORTURLUSO' MMM //:Sd}Y

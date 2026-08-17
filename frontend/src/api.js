@@ -69,3 +69,25 @@ export const meApi = {
   continueLearning: () => api.get("/me/continue-learning").then((r) => r.data),
   updateContext: (payload) => api.put("/me/context", payload).then((r) => r.data),
 };
+
+// --- Prediction ---
+export const predictionApi = {
+  subjects: () => api.get("/prediction/subjects").then((r) => r.data),
+  generate: (payload) => api.post("/prediction/generate", payload).then((r) => r.data),
+  runs: (subject_id) => api.get("/prediction/runs", { params: { subject_id } }).then((r) => r.data),
+};
+
+// --- Papers (for Previous Papers browser) ---
+export const papersApi = {
+  bySubject: (subjectId) => api.get(`/academic/subjects/${subjectId}/papers`).then((r) => r.data),
+  summary: (subjectId) => api.get(`/academic/subjects/${subjectId}/papers/summary`).then((r) => r.data),
+};
+
+// --- Admin ---
+export const adminApi = {
+  subjects: () => api.get("/admin/subjects").then((r) => r.data),
+  papersSummary: () => api.get("/admin/question-papers/summary").then((r) => r.data),
+  papers: (params) => api.get("/admin/question-papers", { params }).then((r) => r.data),
+  ingest: () => api.post("/admin/ingest/pyqs").then((r) => r.data),
+  subjectSources: (id) => api.get(`/admin/subjects/${id}/sources`).then((r) => r.data),
+};

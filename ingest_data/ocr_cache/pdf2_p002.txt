@@ -1,0 +1,35 @@
+Code No. E-5612/N/BL/AICTE
+-2-
+
+d?y dy _ 25- :
+4. (a) Solve — +5 7 + 4y = 3e *+2x+4sinx.
+
+(b) Solve oy + y = tanx by the method of variation of parameters.
+
+T'(m) U(n)
+T(m+n)_
+(b) State Rodrigue's formula and hence find Po(x), P; (x), P,(x) and P;(x).
+
+6. (a) Find (i) L{“} and (ii) L{e~* sin? ¢} we
+(b) Using Laplace transforms, solve #2 + 25y = 10 cosSt, 5 * y'(0) = 0.
+
+5. (a) Prove that (m,n) =
+
+7. (a) Find the values of 2 and y for which the system equations x+y +z = 3,
+x+2y+2z=6, x+y +3z = uhas (i) no solution (ii)’a unique solution and
+
+(iii) infinite number of solutions.
+
+KS %
+
+. “th, ]
+
+(b) Using convolution theorem, find L~? {—-}. or
+s(s3+4)
+
+~My gt
+*
+4
+a
+
+https://www.osmaniaonline.com

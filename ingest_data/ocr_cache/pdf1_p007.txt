@@ -1,0 +1,6 @@
+Discuss various file handling methods brief.
+le a program in ©t0 write some text matter into a file
+sle.txt” and the: read this text matter and display
+
+ng £ ing. methods. <s
+

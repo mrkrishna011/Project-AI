@@ -1,0 +1,25 @@
+Code No.: U25ESNOICS
+
+] heel j
+5 (a) What is structure? Explain the C syntax of structure declaration (6) 1 3 7 tL
+_| with exacaple
+(b) _Define nested structure explain with i in an example ; (6) 3 ] L2
+(OR) — ca
+(c) Define pointer in C programming. Explain how the pointer variable (5) 5 a 5
+“4 _ declared and initialized with an example program.
+(d) Discuss dynamic memory allocation. Explain calloc(), malloc(), (5S) | 5 | At
+_Fealloc() and free() functions with suitable example, a ee Oe)
+|
+6 (a) Discuss the following string functions in C with suitable code 5) | 4003
+J snippet: 1) streat ii) strlen ili) strepy
+(5) \ Define String? how to declare and initialize string explain wilh
+example?
+(OR) |
+(c) Why are preprocessor required? Explain any two
+_ directives. .-
+
+(d) Explain different file opening modes. Write a progi
+contents of any file and display the number
+
+thatfile ce <<
+

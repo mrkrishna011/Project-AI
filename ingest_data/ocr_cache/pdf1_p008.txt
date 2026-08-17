@@ -1,0 +1,45 @@
+MATRUSRI ENGINEERING COLLEGE (Autor
+B.E I Semester (Branch: CE, FFI » TT, MECH, CSE(DS), !
+Main Examination, February 2026
+
+PROGRAMMING FOR PROBLEM SOLVING Ux,
+
+Max. Mark
+
+Time : 3 hours
+Note i) FLRST Question is compulsory and answer al] questions from
+the remaining five questions. Fach question carries 10 Marks
+ii) Answers to cach question must be written at one place only and in the s
+order as they occur in the question paper
+ili) Missing data, if any, may suitably be assumed
+
+Define operator Precedence and Associativity 2) 2
+Compare 1D array and 2D array (2) 3
+What is void return type indicate? (2 3 Ll
+Differentiate between structure and union (2)™ 4 L4
+Difference between text file and binary file ‘ (2) Ps] L4
+2 fa¥ Define algorithm. Write the algorithm for the greatest.of three » (5) l L1
+numbers and Draw its flow chart.
+{b) | Write a program to discuss the use of break in Switth Statement (5) Z L3
+(OR)
+/ (c) Differentiate between object.code and executablécode in the (5) 2 LZ
+: context of compiling a program
+- (d) | Discuss the different types Ofloops in.C programming. (3) 2 L2
+3 (a) Write a program for bubble sort. (5) 3 L3
+(b) , Distinguish bétween linear search and binary search with an (5) 3 L4
+example
+a - (OR)
+plc) § Write ac program to perform addition of two matrices (5) 4 L3
+Ad) Define anarray. Disbuss the different ways of initializing 1D arrays | (5) 4{ tw
+with examples:
+: 4 (a), Demonstrate the useof at least two functions from the math.h (5) | 4 I L2
+wit header file with suitable examples,
+(b)’ Explain recursion in C. Write a program in C to find the factorial of' G) | 4 L4-
+*__, agiven number using recursive method.
+(OR)
+(c, Construct a C program to calculate the area of the square using \) Ghake 6d ata
+
+_ function without argument and with return value.
+(d) Write aC program to find the Fibonacci series for a given number, ms) fl aa L3
+
+Page 1 of 2

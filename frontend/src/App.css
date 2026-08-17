@@ -257,3 +257,64 @@
   .semester-grid{grid-template-columns:repeat(4,1fr)}
   .onboarding-body{padding:32px}
 }
+
+/* --- Predict + Previous Papers + Admin styles --- */
+.predict-controls,.papers-controls{display:grid;gap:12px;background:#fff;border:1px solid var(--line);padding:16px;border-radius:2px;margin-bottom:20px}
+.predict-field{display:grid;gap:6px}
+.predict-field span{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:700}
+.predict-field select{padding:11px 12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;border-radius:2px;color:var(--ink);cursor:pointer}
+.predict-toggle{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.predict-toggle input{width:16px;height:16px}
+.predict-summary,.papers-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.predict-summary>div,.papers-summary>div{background:#fff;border:1px solid var(--line);padding:14px;border-radius:2px}
+.predict-summary strong,.papers-summary strong{display:block;font-size:22px;font-weight:800;color:var(--ink)}
+.predict-summary span,.papers-summary span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-top:2px}
+.predict-disclaimer{display:flex;gap:6px;align-items:flex-start;font-size:11px;color:var(--muted);padding:8px 10px;background:var(--wash);border-left:2px solid var(--sky);margin-bottom:20px;line-height:1.5}
+.predict-rankings{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.predict-unit{background:#fff;border:1px solid var(--line);padding:16px;border-radius:2px}
+.predict-unit header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+.predict-unit-order{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);font-weight:800}
+.predict-unit h3{margin:4px 0 0;font-size:15px;font-weight:700;color:var(--ink);line-height:1.35}
+.predict-unit-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.predict-score{font-size:18px;font-weight:800;color:var(--ink)}
+.priority-pill{font-size:10px;font-weight:800;letter-spacing:1.2px;padding:3px 8px;border-radius:2px;text-transform:uppercase}
+.priority-pill--high{background:#fee2e2;color:#991b1b}
+.priority-pill--medium{background:#fef3c7;color:#92400e}
+.priority-pill--low{background:#e0e7ff;color:#3730a3}
+.predict-evidence{display:flex;flex-wrap:wrap;gap:6px;font-size:11px;color:var(--muted);margin-bottom:8px}
+.predict-evidence span{display:inline-flex;align-items:center;gap:3px}
+.predict-components{display:flex;gap:12px;flex-wrap:wrap;padding-top:8px;border-top:1px dashed var(--line);font-size:11px;color:var(--muted)}
+.predict-candidates{margin-top:12px;padding:10px 12px;background:var(--wash);border-radius:2px}
+.predict-candidates strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--sky);margin-bottom:6px}
+.predict-candidates ul{list-style:decimal;padding-left:18px;margin:0;font-size:13px;color:var(--ink);line-height:1.5}
+.predict-candidates li{margin-bottom:4px}
+
+.papers-list{display:grid;gap:12px}
+.paper-card{background:#fff;border:1px solid var(--line);padding:14px;border-radius:2px}
+.paper-card header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.paper-card h3{margin:6px 0 0;font-size:14px;font-weight:700;color:var(--ink);line-height:1.35}
+.regime-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1.2px;padding:3px 6px;border-radius:2px;text-transform:uppercase}
+.regime-tag--matrusri-autonomous{background:#dbeafe;color:#1e40af}
+.regime-tag--osmania-university-affiliated{background:#e5e7eb;color:#374151}
+.regime-tag--needs-review{background:#fef3c7;color:#92400e}
+.paper-year{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);white-space:nowrap}
+.paper-meta{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 12px;font-size:12px;color:var(--ink)}
+.paper-meta strong{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.paper-evidence{margin:10px 0 0;font-size:11px;color:var(--muted);display:flex;gap:4px;align-items:flex-start;line-height:1.4;padding-top:8px;border-top:1px dashed var(--line)}
+
+/* Admin */
+.admin-shell{max-width:1200px;margin:0 auto;padding:32px 24px}
+.admin-shell h1{margin:0 0 8px;font-size:28px;font-weight:800;color:var(--ink)}
+.admin-tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:20px 0 24px}
+.admin-tabs button{background:none;border:0;padding:12px 16px;font:inherit;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.admin-tabs button.active{color:var(--sky);border-bottom-color:var(--sky)}
+.admin-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:12px}
+.admin-table th,.admin-table td{padding:10px;text-align:left;border-bottom:1px solid var(--line)}
+.admin-table th{background:var(--wash);font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.admin-table tr:hover{background:var(--wash)}
+
+@media(min-width:720px){
+  .predict-controls,.papers-controls{grid-template-columns:2fr 1fr 1fr auto;align-items:end}
+  .predict-summary,.papers-summary{grid-template-columns:repeat(4,1fr)}
+  .paper-meta{grid-template-columns:repeat(3,1fr)}
+}

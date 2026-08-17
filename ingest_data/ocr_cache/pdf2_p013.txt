@@ -1,0 +1,61 @@
+Woo aUT|UORIURUISO' MMM //:dY
+
+http://www.osmaniaonline.com
+
+Code No: 11377/CBCS
+
+FACULTY OF ENGINEERING
+B.E. Il - Semester (CBCS) (Supple.) Examination, Nov./Dec. 2018
+
+Subject: Engineering Mathematics — II
+
+Time: 3 Hours Max. Marks: 70
+Note: Answer all questions from Part A and Five questions from Part B.
+
+PART — A (10x2 = 20 Marks)
+1
+
+1) Solve yy
+dx gx
+
+2) Find the orthogonal trajectories of the family of curves r = c@?
+3) Solve x?y"+xy'-y=0
+
+4) Find a particular integral of (D3 + ply = x?
+
+5) Using power series method, find the general sglution of y' = xy about the origin.
+
+6) Evaluate [x°P, (x)dx
+1
+
+p
+2 oe
+
+7) Prove that B(m, n) = 2 jx° cog eT B sin2”-! qdq
+0
+
+8) Evaluate {x°/,(x)dxin térm$ of Bessel’s functions
+
+9) Find L{sin 2 cosh 2}
+
+—ps
+10)Obtain the inVerse Laplace transform of Sy
+so +
+
+PART — B (50 Marks)
+
+11.a) Solve xydx + (x? + 2y? + 2hy =0,y(0)=1
+b) Find the general solution of the Riccati’s equation
+
+2 =3y? +(1+6x)y+3x? +x41 if y= .xis a particular solution
+x
+
+12.a) Solve the initial problem y”+4y"—2y=0 y(0)=2, y'(0)=2, y"(0)=-3
+
+b) Solve y’+4y'+4y=e7* sinx by the method of variationof parameters
+
+contd...2
+
+http://www.osmaniaonline.com
+
+WOd dUT;UORIURLISO’ MMM //:)4

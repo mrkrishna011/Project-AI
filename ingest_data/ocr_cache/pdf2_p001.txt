@@ -1,0 +1,52 @@
+Code No. E-5612/N/BL/AICTE
+
+FACULTY OF ENGINEERING
+B.E. (Common to all Branches) Il Semester (AICTE) (Main & Backlog) Examination,
+September / October 2023
+
+Subject: Mathematics-ll
+Time: 3 Hours Max. Marks: 70
+Note: (i) First question is compulsory and answer any four questions from the
+remaining six questions. Each questions carries 14 Marks.
+(ii) Answer to each question must be written at one place only and in the same
+order as they occur in the question paper.
+
+(iii) Missing data, if any, may be suitably assumed.
+lia
+5 7 3
+1. (a) If the sum of the eigen values of A=|-2 k 5] is —10,
+
+0 3 2
+
+(b) Define an exact differential equation. v7
+
+(c) Solve x?y" — 2xy' - 4y = 0.
+
+m/2
+(d) Evaluate J sin’@cos°@ d@ using Gamma and Beta functions.
+0 ww
+
+(e) Find L{e~** t?}. i
+wm
+
+(f) Find the matrix of the quadrati¢ form
+t,, eed 2
+Q= 2xP RAK, + Sxp — 6xyxz + Bx2xX3 — 10x3%,.
+
+. . K
+(g) Obtain the singular solution of y=xy'- y .
+
+#
+2 -1 3 2
+2. (a) Find the’rank ofthe matrix 4=|-4 0 3 5 lby reducing to echelon form.
+~~. 7 2 1 4
+
+3 2
+(b) Verify Cayley-Hamilton theorem for A +| ' and hence find A7!.
+
+3. (a) Solve (x? + y*)dx - xy*dy = 0,
+
+(b) Find the orthogonal trajectories of the family of circles passing through (0,2) and
+(0, -2).
+
+https://www.osmaniaonline.com

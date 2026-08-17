@@ -1,0 +1,41 @@
+Code No. D-2333/N/BL/AICTE
+-2-
+
+3,, oxy
+ata) Solve Cy -y=(e +e")
+
+JY _ y= 1
+(b) Solve x"y"-2xy +2¥ =~ Ce
+5. (a) Prove that ((m. n)=B(n.m) and B(m+i,n)+B(nt 1,m)=B(m,n).
+(b) Find the power series solution of the differential equation (I - x?) yl 2m’ +2y=0
+
+about the origin.
+
+6. (a) Evaluate [re sint dt using Laplace transform.
+
+v
+
+S$.
+Ms
+
+Mb) Apply convolution theorem to find L Wea 4. if
+ny _
+
+7. (a) Define rank of a matrix . Find all values of k such that the rank of the matrix
+
+k -) 0 0O
+0 k - 1 me”
+A= 1 0 | ‘issequal to 3.
+0 O k =t |
+-6 jl -6 Vy
+
+/ oy
+
+(b) Find the orthogonal trajectories of the family of curves
++A Ra a a
+
+parameter .
+
+we
+
+https://www.osmaniaonline.com

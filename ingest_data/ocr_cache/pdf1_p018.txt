@@ -1,0 +1,48 @@
+el Code No.: UZSESNOTER
+leoe-2 -19.9-085
+MATRUSRI ENGINEERING COLLEGE (Autonomous)
+B.E | Semester (Branch: CE, EEE, IT, MECH, CSE(DS), AIML) (Main)
+Examination, February 2026
+BASIC ELECTRICAL ENGINEERING
+Max. Marks: 60
+
+) FIRST Question is compulsory and answer all questions from
+
+the remaining five questions. Each question carries 1) Marks.
+ii) Answers to cach question must be written at one place only and in the same
+Order as they occur in the question paper.
+it) Missing data, if any, may Suitably be assumed.
+
+Time : 3 hours
+Note
+
+QNo | Marks CO | BT Levels
+1.) State Ohm's law. Write it’s limitations, miem | t.| 2
+P| Define Power factor. What is the powerfactor of a pure resistor Gal 2y 2
+cy | Define a commutator and state the materials generally to™ QF I
+make it. o : 7,
+— - - Fis | | |
+Pail Enumerate advantages of induction motors. * * ; de i
+©) _| List the drawbacks of fuse. YS uf mir; 2
+pa ee State and explain KirchholT's lqws with i el 5 Da ee
+‘QF | Determine the current | 30 stor Wsing (5) y 3
+superposition theorem in the citcuit Shown beldiqgl.
+60
+
+hrm me Sh
+. a AA ee eee - =
+() at ifepain Nonon' tbo wid an ample) G) | iy 2
+(d) Ys Musrent ji 100 resistor in the circuit shown below! (5) 1 3
+
+Ss laws |
+
+b)
+
+(5).
+
+_ Value, average value, frequepcy and time period of the | :
+ee ee ee
+t
+
+(c) | Explain steady state analysis of series R-L circuit. , | 2
+
