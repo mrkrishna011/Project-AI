@@ -921,7 +921,7 @@ function AiPaperPrediction() {
       <div className="coming-soon" data-testid="prediction-placeholder">
         <div className="coming-icon"><BarChartBig size={24} /></div>
         <h2>Waiting for verified syllabus &amp; previous papers</h2>
-        <p>Once the official CSD first-year syllabus and previous-year question papers are ingested, this module will surface topic frequency, unit weightage, question-type recurrence, difficulty trends and recency signals — then rank likely questions as High / Medium / Low priority, each with a clear evidence trail. Every prediction is an AI recommendation based on historical evidence, never a guarantee of the actual future paper.</p>
+        <p>The verified Matrusri R25 first-year syllabus and 49 previous-year question papers (32 Osmania-affiliated + 16 Matrusri-Autonomous + 1 needs-review) are now ingested. This module will surface topic frequency, unit weightage, question-type recurrence, difficulty trends and recency signals — then rank likely questions as High / Medium / Low priority, each with a clear evidence trail. Every prediction is an AI recommendation based on historical evidence, never a guarantee of the actual future paper.</p>
       </div>
     </div>
   );
@@ -938,7 +938,7 @@ function PreviousPapers() {
       <div className="coming-soon" data-testid="previous-papers-placeholder">
         <div className="coming-icon"><FileText size={24} /></div>
         <h2>No papers uploaded yet</h2>
-        <p>In the dedicated ingestion phase we'll add previous CSD question papers with OCR + question extraction so you can filter, search, and see topic mapping per question.</p>
+        <p>The Matrusri R25 first-year PYQ bundle (49 papers, ~1,292 questions across 8 theory subjects) has been ingested. A dedicated browser with per-paper filtering, full text search, and topic mapping per question is arriving in the next phase.</p>
       </div>
     </div>
   );

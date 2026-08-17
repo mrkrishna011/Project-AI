@@ -202,3 +202,74 @@ Every entity has an ObjectId `_id` and points to its parent via a typed FK (`col
 
 ### Recommended next step
 Kick off the **Academic Data Ingestion phase** for one first-year subject (recommendation: **PPS-C** — smallest content surface, tightest verification loop): upload the official CSD Sem-1 PPS-C syllabus + 3+ years of PYQs, run OCR + question extraction, populate `units`, `topics`, `question_papers`, `questions`, `question_topic_map`. Only after ingestion do we build the analytics engine + Prediction bucketing + AI Paper Prediction UI wiring.
+
+---
+
+## P-005 — First-Year MVP: 7 branches + verified R25 syllabus + 49 PYQs (2026-02-17)
+
+### What was implemented
+- **Extracted 3 official PDFs** into staged JSON at `/app/ingest_data/`:
+  - `Syllabus of 1st year of 1 & 2 semester.pdf` → `pdf3_syllabus.json` (8 theory subjects, 5 units each, verbatim topics)
+  - `DCVC,BEE,PPS-C, CHEMISTRY.pdf` + `MODE, PHYSICS,PPS-PYTHON, ENGLISH.pdf` → `pdf1_pyqs.json` + `pdf2_pyqs.json` (49 papers with regime + provenance)
+- **Validation summary presented for user approval BEFORE persisting** — subjects, unit coverage, PYQ counts by subject × regime, ambiguities, empirical regime boundary (OU 2018–2023 → Matrusri Autonomous 2026).
+- **Schema evolution (models.py)**:
+  - `Department.shared_program_id` (Optional) — enables N-departments → 1 shared program without duplicating subjects.
+  - `Program.is_shared: bool`, `Program.department_id` now Optional.
+  - New models: `AcademicYear`, `SyllabusVersion`, `SourceDocument`, `QuestionPaperV2` (rich regime + provenance + verification), `QuestionV2` (with mapping_status), `StudentUpload` (isolation invariant `is_official=false`), `PredictionRun`, `TutorSource`.
+  - `VerificationStatus = OFFICIAL | PENDING_REVIEW | NEEDS_REVIEW`; `MappingStatus = VERIFIED | AI_SUGGESTED | NEEDS_REVIEW | UNMAPPED`.
+- **Rewritten `seed.py`** (idempotent):
+  - Removes CSD department entirely + cleans up legacy dummy subjects (CS 201/205/210) + retires "Pilot University" and BSC-CS demo data + drops legacy MREC dept codes CE/ME/IT.
+  - Creates 7 real branch departments: CSE-DS, EEE, ECE, CIVIL, MECHANICAL, CSE, AIML — all `is_pilot=true`.
+  - Creates ONE shared program `MREC-FY-R25` (First-Year Common R25 B.Tech) with 2 shared semesters that all 7 branches point to via `shared_program_id`.
+  - Seeds 8 subjects (`DCVC, PPS-C, BEE, CHEM` @ Sem 1; `MODE, PHY, PPS-PY, ENG` @ Sem 2) with 5 R25 units each and 1 topic per unit (auto-generated from unit title).
+  - Re-seeds 16 NPTEL/IIT/SWAYAM/OpenStax sources idempotently.
+- **Idempotent ingestion (`ingest.py`)**:
+  - Reads `/app/ingest_data/pdf{1,2}_pyqs.json`, upserts `source_documents` (1 per PDF), inserts 49 rows into `question_papers_v2` with regime + regime_evidence + verification_status.
+  - Dedup key = SHA1 of `subject_short|year|month|course_code|page_start` — re-runs skip existing rows.
+  - Keyword-based unit-mapping heuristic per subject; unmapped questions marked `UNMAPPED` for admin review.
+  - Startup hook auto-runs ingestion after seed.
+- **New endpoints**:
+  - `GET /api/academic/subjects/{id}/papers` — list PYQ papers with regime metadata (public).
+  - `GET /api/academic/subjects/{id}/papers/summary` — regime-split counts + years covered.
+  - `POST /api/admin/ingest/pyqs` — re-trigger idempotent ingestion.
+  - `GET  /api/admin/question-papers?subject_id&regime` — filtered admin listing.
+  - `GET  /api/admin/question-papers/summary` — regime-aware counts grouped by subject.
+- **Frontend copy update**: replaced all "CSD" references in `App.js` (onboarding, AI Paper Prediction, Previous Papers) with the shared-first-year language and the actual ingested counts.
+- **Onboarding/context**: `routes_onboarding.list_semesters` prefers `Department.shared_program_id`; `routes_learning.update_context` validates the shared-program semester path.
+
+### Genuinely functional
+- MongoDB now holds: 1 university (OU), 1 college (MREC), 7 pilot branches, 1 shared program, 2 shared semesters, 8 subjects, 40 units, 40 topics.
+- 3 `source_documents` (1 syllabus + 2 PYQ bundles) + 49 `question_papers_v2` records (32 OU-affiliated / 16 Matrusri Autonomous / 1 Needs Review) + regime tagging with verbatim evidence.
+- Admin & academic APIs return the correct regime-aware counts and paper metadata.
+- Tutor + Continue Learning + Sources regression paths still functional.
+
+### Verified (testing agent, /app/test_reports/iteration_6.json)
+- **37/37 pytest cases PASS** against the live preview URL. 15 assertion buckets covered:
+  1. Exactly 8 subjects with R25 codes, correct semester distribution.
+  2. Papers summary totals match: 49 papers / 1,292 questions / OU 32-874 / AUT 16-404 / REV 1-14, every per-subject count exact.
+  3. `POST /admin/ingest/pyqs` is idempotent (papers_created=0 on re-run).
+  4. Filtered admin listing (CHEM + OU regime) returns exactly 5 rows.
+  5. Student register+login returns `role=student`, `context_complete=false`.
+  6. Onboarding shows only OU + MREC + 7 pilot branches (no CSD/CE/ME/IT/PU).
+  7. All 7 branches share the SAME program_id and 2 semesters.
+  8. `PUT /me/context` succeeds for all 7 × 2 branch/sem combos; program_id derived correctly.
+  9. Chain validation returns 400/404 on all mismatch scenarios.
+  10. `/academic/subjects` returns the correct 4-subject pool per semester.
+  11. Every subject has 5 ordered units with ≥1 topic each.
+  12. `/subjects/{id}/papers` + `/papers/summary` return correct regime metadata + years.
+  13. ≥2 active sources per subject (trust=2, primary+secondary).
+  14. Students receive 403 on `/api/admin/*` routes.
+  15. Tutor session + follow-up succeed with strict cross-student isolation (404 on other's session).
+  16. `regime_evidence` non-empty; `NEEDS_REVIEW` verification_status only on the 1 ambiguous paper.
+  17. Required unique indexes present (`dedup_key`, `programs.code`, `source_documents (filename,kind)`).
+
+### Still intentionally deferred
+- **AI Paper Prediction analytics engine** (unit weightage + question-type recurrence + regime-aware ranking) — data is now in place; UI wiring pending.
+- **Deep question-text extraction** — currently only the 1 sample paper has full question text ingested; the paper-level metadata + question counts are stored for prediction analytics. `ingest.store_questions_from_json` is ready for the deep pass.
+- **Admin Dashboard UI** — CRUD endpoints exist; frontend admin portal not yet built.
+- **Student file upload** capability (`StudentUpload` model exists; endpoint + UI pending).
+- **Year 2/3/4 content** — schema supports it; scope-locked to Year 1 per user directive.
+
+### Recommended next development step
+Build the **AI Paper Prediction backend** on top of the ingested data: (1) topic frequency counts by subject × regime, (2) unit weightage scoring, (3) High/Medium/Low bucketing with an evidence trail per prediction — then surface via a new `/api/prediction/{subject_id}` endpoint and wire the existing UI placeholder.
+
