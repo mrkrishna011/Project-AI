@@ -82,15 +82,11 @@ def _score_unit(
     """Returns dict with final score components + evidence."""
     unit_id_s = str(unit["_id"])
     unit_questions = questions_by_unit.get(unit_id_s, [])
-
-    # freq: fraction of total questions falling in this unit; if no mapped questions,
-    # fall back to paper-count proxy (every paper equally weighted across all units).
+  
     if unit_questions:
         total_qs = sum(len(v) for v in questions_by_unit.values()) or 1
         freq_raw = len(unit_questions) / total_qs
     else:
-        # Proxy: assume the unit's fair share of papers is 1/num_units, and papers themselves
-        # contribute evidence at their question_count. Normalize across all subject units.
         num_units = max(1, len(subject_paper_map.get("_units_ranked", [])) or 5)
         total_paper_qs = sum(p.get("question_count", 0) for p in subject_paper_map.get("_papers", []))
         freq_raw = (total_paper_qs / num_units) / max(1, total_paper_qs)
@@ -222,51 +218,8 @@ async def _generate_candidate_questions_llm(
     except Exception as e:  # noqa: BLE001
         logger.warning("LLM candidate generation failed: %s", e)
         return []
-
-
-async def generate_prediction(
-    subject_id: str,
-    *,
-    mode: str = "historical",
-    include_student_docs: bool = False,
-    regime_weights: Optional[dict] = None,
-    weights: Optional[dict] = None,
-    generate_candidates: bool = True,
-) -> dict:
-    """Main entry — returns HIGH/MEDIUM/LOW ranked units with evidence + candidates."""
-    db = get_db()
-    sid = ObjectId(subject_id)
-    subject = await db.subjects.find_one({"_id": sid})
-    if not subject:
-        raise ValueError("Subject not found")
-
-    weights = weights or DEFAULT_WEIGHTS
-    regime_weights = regime_weights or DEFAULT_REGIME_WEIGHTS
-    now_year = datetime.utcnow().year
-
-    papers = await _load_papers_for_subject(db, sid)
-    units = await _load_units_with_topics(db, sid)
-
-    # Load per-unit questions (may be empty until deep ingestion in Batch 2)
-    paper_ids = [p["_id"] for p in papers]
-    questions = await _load_questions_for_papers(db, paper_ids)
-    questions_by_unit: dict[str, list[dict]] = {}
-    for q in questions:
-        if q.get("unit_id"):
-            questions_by_unit.setdefault(str(q["unit_id"]), []).append(q)
-
-    subject_paper_map = {
-        "_papers": papers,
-        "_units_ranked": units,
-    }
-
-    rankings = [
-        _score_unit(u, subject_paper_map, questions_by_unit, weights, regime_weights, now_year)
-        for u in units
-    ]
-    rankings.sort(key=lambda r: r["score"], reverse=True)
-    rankings = _bucket(rankings)
-
+  
+  
     # Candidate question generation only for HIGH-priority units (bounded cost)
     if generate_candidates:
         for r in rankings:
