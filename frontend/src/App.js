@@ -14,6 +14,7 @@ import { toast, Toaster } from "sonner";
 import BRAND from "@/brand";
 import { AuthProvider, useAuth } from "@/auth-context";
 import { academicApi, tutorApi, meApi, onboardingApi, predictionApi, papersApi, adminApi, apiErrorMessage } from "@/api";
+import { Analytics } from "@vercel/analytics/react";
 import "@/App.css";
 
 // ============================================================================
@@ -1560,6 +1561,7 @@ export default function App() {
           <Route path="/admin/*" element={<RequireAdmin><AdminDashboard /></RequireAdmin>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        <Analytics />
       </BrowserRouter>
     </AuthProvider>
   );
